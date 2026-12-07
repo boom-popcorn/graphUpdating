@@ -6,6 +6,7 @@ import shutil
 import tempfile
 import threading
 import traceback
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -19,6 +20,98 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = ROOT / "web"
 LOCK = threading.RLock()
 CURRENT: dict[str, Any] = {"harness": None, "report": None, "temp": None}
+
+
+def tail_jsonl(path: Path, count: int = 20, max_bytes: int = 256 * 1024) -> list[dict]:
+    """Bound reads on large logs; ignore an unfinished trailing JSONL write."""
+    if not path.is_file():
+        return []
+    with path.open("rb") as stream:
+        stream.seek(0, 2)
+        size = stream.tell()
+        stream.seek(max(0, size - max_bytes))
+        data = stream.read(max_bytes)
+    if size > max_bytes:
+        data = data.partition(b"\n")[2]
+    lines = data.split(b"\n")[:-1]  # only complete newline-terminated records
+    result = []
+    for line in reversed(lines):
+        try:
+            value = json.loads(line)
+            if isinstance(value, dict):
+                result.append(value)
+        except (ValueError, UnicodeDecodeError):
+            continue
+        if len(result) >= count:
+            break
+    return list(reversed(result))
+
+
+def stream_metrics() -> dict:
+    configured = Path(os.environ.get("MARITIME_STREAM_OUTPUT", "reports/stream-local"))
+    output = configured if configured.is_absolute() else ROOT / configured
+    warnings = []
+
+    def optional_json(name):
+        path = output / name
+        if not path.is_file():
+            return {}
+        try:
+            value = read_json(path)
+            return value if isinstance(value, dict) else {}
+        except (OSError, ValueError, UnicodeDecodeError):
+            warnings.append(f"{name} 暂不可读，等待下次刷新")
+            return {}
+
+    telemetry = optional_json("telemetry.json")
+    summary = optional_json("summary.json")
+    live = telemetry.get("state") == "running"
+    if telemetry:
+        # Runtime counters belong to the current run; never mix an old final
+        # summary with a newly running process in the same configured directory.
+        final_summary = summary
+        summary = telemetry.get("summary", {})
+        # A final CLI summary can enrich the runtime counters (transport/broker
+        # checks), provided it was produced after this run started.
+        try:
+            final_is_current = ((output / "summary.json").stat().st_mtime >=
+                                datetime.fromisoformat(telemetry["startedAt"]).timestamp())
+        except (OSError, ValueError, KeyError, TypeError):
+            final_is_current = False
+        if not live and final_is_current:
+            summary = {**summary, **final_summary}
+    updated_at = telemetry.get("updatedAt")
+    age = None
+    if updated_at:
+        try:
+            age = max(0., (datetime.now(timezone.utc) - datetime.fromisoformat(updated_at)).total_seconds())
+        except (ValueError, TypeError):
+            warnings.append("运行状态时间无效")
+    status = ("stale" if age is None or age > 5 else "running") if live else (
+        telemetry.get("state", "archived") if summary else "empty")
+    try:
+        windows = tail_jsonl(output / "metrics.jsonl")
+        if telemetry.get("runId"):
+            windows = [w for w in windows if w.get("runId") == telemetry["runId"]]
+    except OSError:
+        windows = []
+        warnings.append("窗口指标暂不可读")
+    dictionary = telemetry.get("ontology", {})
+    if not dictionary:
+        history = summary.get("backgroundOntology", [])[-5:]
+        dictionary = {"history": history, "busy": False,
+                      "version": next((h.get("validation", {}).get("ontologyVersion")
+                                       for h in reversed(history) if h.get("status") == "published"), None)}
+    configuration = telemetry.get("configuration") or {key: summary[key] for key in
+                     ("windowSeconds", "slideSeconds", "latenessSeconds") if key in summary}
+    return {"summary": summary, "recentWindows": windows,
+            "recentMessages": telemetry.get("recentMessages", []),
+            "activeWindows": telemetry.get("activeWindows", []),
+            "ontology": dictionary, "configuration": configuration,
+            "session": {"status": status, "runId": telemetry.get("runId"),
+                        "outputDir": str(output.resolve()), "updatedAt": updated_at,
+                        "ageSeconds": age, "warnings": warnings,
+                        "historical": status in {"archived", "completed", "stopped", "failed"}}}
 
 
 def _run(mode: str = "standard", include_text: bool = True, scenario_name: str = "narrative") -> dict[str, Any]:
@@ -93,6 +186,18 @@ class Handler(BaseHTTPRequestHandler):
         if path in {"/", "/index.html"}:
             page = (WEB_ROOT / "index.html").read_bytes()
             self._send(200, page, "text/html; charset=utf-8")
+            return
+        assets = {"/stream.css": ("stream.css", "text/css; charset=utf-8"),
+                  "/stream.js": ("stream.js", "text/javascript; charset=utf-8"),
+                  "/guide-stream.png": ("guide-stream.png", "image/png"),
+                  "/guide-playback.png": ("guide-playback.png", "image/png"),
+                  "/guide": ("操作指南.html", "text/html; charset=utf-8")}
+        if path in assets:
+            filename, content_type = assets[path]
+            self._send(200, (WEB_ROOT / filename).read_bytes(), content_type)
+            return
+        if path == "/api/stream-metrics":
+            self._json(200, stream_metrics())
             return
         if path == "/api/health":
             jar = ROOT / "hermit" / "target" / "hermit-validator.jar"

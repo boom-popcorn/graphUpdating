@@ -1,0 +1,4470 @@
+{
+  "appliedPlans": {
+    "P-V-017-W-19585721cb0e7adf68ae10a6": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-W-19585721cb0e7adf68ae10a6",
+        "S-W-e44df7d2f1b0e8434d7574e0",
+        "sim-1795076192027028300-119",
+        "sim-1795076192318011700-128",
+        "sim-1795076192626242300-137",
+        "sim-1795076192917812800-146",
+        "sim-1795076193217186400-155",
+        "sim-1795076193517416600-164",
+        "sim-1795076193826701000-173"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0019",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "bca039585450b91f95dd32d24fde2522b2d893eebe957af610c36a5e85bef1d2",
+      "planId": "P-V-017-W-19585721cb0e7adf68ae10a6",
+      "registeredEvidence": 0,
+      "streamInputDigest": "e1524cc00326908d2cf9d92baf28e7c2185da17250bd9753a9f62fe2c74da644",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-017-W-2c7e05185d1a8fe5e8b98a93": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-W-2c7e05185d1a8fe5e8b98a93",
+        "S-W-3f46f0f3b8ae7f3dd36ba79b",
+        "sim-1795076188118579200-2",
+        "sim-1795076188426882600-11",
+        "sim-1795076188718022100-20",
+        "sim-1795076189028420500-29",
+        "sim-1795076189317831700-38",
+        "sim-1795076189627281500-47",
+        "sim-1795076189918699400-56",
+        "sim-1795076190226242400-65",
+        "sim-1795076190518352200-74",
+        "sim-1795076190826287100-83",
+        "sim-1795076191119735100-92",
+        "sim-1795076191427019300-101",
+        "sim-1795076191717920100-110"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0004",
+      "createdNodes": 14,
+      "createdRelations": 2,
+      "createdTypeAssertions": 14,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "92dc9d5c0a89d3def054149e7c24e7745da1430e9aa3b280f121f9df26c46dce",
+      "planId": "P-V-017-W-2c7e05185d1a8fe5e8b98a93",
+      "registeredEvidence": 20,
+      "streamInputDigest": "ce446f00e6d505d767b91cf0a60be091c114593ab71028dfdb0864186a7bd5b2",
+      "success": true,
+      "toolCalls": 53
+    },
+    "P-V-017-W-3f46f0f3b8ae7f3dd36ba79b": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-W-3f46f0f3b8ae7f3dd36ba79b",
+        "S-017-0"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0001",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "e3983ea2e9cb87a8f5b9bff82ad1cc6e51c7accecc7ca1ccc3560ca91182bd5f",
+      "planId": "P-V-017-W-3f46f0f3b8ae7f3dd36ba79b",
+      "registeredEvidence": 21,
+      "streamInputDigest": "1f235b05a1d586f7570e66c9f409bd1e35c8ca9d81a7e994b03853638c5479bf",
+      "success": true,
+      "toolCalls": 27
+    },
+    "P-V-017-W-807f68ea6e43a39f279d62e2": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-W-807f68ea6e43a39f279d62e2",
+        "S-W-dde3cba720249c48b58ae0e2",
+        "sim-1795076188118579200-2",
+        "sim-1795076188426882600-11",
+        "sim-1795076188718022100-20",
+        "sim-1795076189028420500-29",
+        "sim-1795076189317831700-38",
+        "sim-1795076189627281500-47",
+        "sim-1795076189918699400-56",
+        "sim-1795076190226242400-65",
+        "sim-1795076190518352200-74",
+        "sim-1795076190826287100-83",
+        "sim-1795076191119735100-92",
+        "sim-1795076191427019300-101",
+        "sim-1795076191717920100-110",
+        "sim-1795076192027028300-119",
+        "sim-1795076192318011700-128",
+        "sim-1795076192626242300-137",
+        "sim-1795076192917812800-146",
+        "sim-1795076193217186400-155",
+        "sim-1795076193517416600-164",
+        "sim-1795076193826701000-173"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0010",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "4e857d35076c246c5ac7b6cf62238de16914d97d691597f742922e9efacb2539",
+      "planId": "P-V-017-W-807f68ea6e43a39f279d62e2",
+      "registeredEvidence": 0,
+      "streamInputDigest": "2a7ff20c20d6d414557d9b857967b58cdc94823de940ff853f5874c16eee8afd",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-017-W-bccd2ca0eb89a46757c55acb": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-W-bccd2ca0eb89a46757c55acb",
+        "S-W-807f68ea6e43a39f279d62e2",
+        "sim-1795076188118579200-2",
+        "sim-1795076188426882600-11",
+        "sim-1795076188718022100-20",
+        "sim-1795076189028420500-29",
+        "sim-1795076189317831700-38",
+        "sim-1795076189627281500-47",
+        "sim-1795076189918699400-56",
+        "sim-1795076190226242400-65",
+        "sim-1795076190518352200-74",
+        "sim-1795076190826287100-83",
+        "sim-1795076191119735100-92",
+        "sim-1795076191427019300-101",
+        "sim-1795076191717920100-110",
+        "sim-1795076192027028300-119",
+        "sim-1795076192318011700-128",
+        "sim-1795076192626242300-137",
+        "sim-1795076192917812800-146",
+        "sim-1795076193217186400-155",
+        "sim-1795076193517416600-164",
+        "sim-1795076193826701000-173"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0013",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "2276e31178de11158bbb6e40de00ef272542356abce297d320a4b4615c6275d6",
+      "planId": "P-V-017-W-bccd2ca0eb89a46757c55acb",
+      "registeredEvidence": 0,
+      "streamInputDigest": "56f8a1bffa6eda364686641a030dd1d40d504bd6aad48bffe555e872d938981e",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-017-W-dde3cba720249c48b58ae0e2": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-W-dde3cba720249c48b58ae0e2",
+        "S-W-2c7e05185d1a8fe5e8b98a93",
+        "sim-1795076188118579200-2",
+        "sim-1795076188426882600-11",
+        "sim-1795076188718022100-20",
+        "sim-1795076189028420500-29",
+        "sim-1795076189317831700-38",
+        "sim-1795076189627281500-47",
+        "sim-1795076189918699400-56",
+        "sim-1795076190226242400-65",
+        "sim-1795076190518352200-74",
+        "sim-1795076190826287100-83",
+        "sim-1795076191119735100-92",
+        "sim-1795076191427019300-101",
+        "sim-1795076191717920100-110",
+        "sim-1795076192027028300-119",
+        "sim-1795076192318011700-128",
+        "sim-1795076192626242300-137",
+        "sim-1795076192917812800-146",
+        "sim-1795076193217186400-155",
+        "sim-1795076193517416600-164",
+        "sim-1795076193826701000-173"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0007",
+      "createdNodes": 8,
+      "createdRelations": 1,
+      "createdTypeAssertions": 8,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "225b83e08c37a75f049bc50fdaeb0f5496b6fd6fcddd0082cda91d2cab63f039",
+      "planId": "P-V-017-W-dde3cba720249c48b58ae0e2",
+      "registeredEvidence": 19,
+      "streamInputDigest": "6cb6f13d17698eab131d481680352452442a037f179f2358bc773fbfebd3f6ae",
+      "success": true,
+      "toolCalls": 39
+    },
+    "P-V-017-W-e44df7d2f1b0e8434d7574e0": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-W-e44df7d2f1b0e8434d7574e0",
+        "S-W-bccd2ca0eb89a46757c55acb",
+        "sim-1795076190226242400-65",
+        "sim-1795076190518352200-74",
+        "sim-1795076190826287100-83",
+        "sim-1795076191119735100-92",
+        "sim-1795076191427019300-101",
+        "sim-1795076191717920100-110",
+        "sim-1795076192027028300-119",
+        "sim-1795076192318011700-128",
+        "sim-1795076192626242300-137",
+        "sim-1795076192917812800-146",
+        "sim-1795076193217186400-155",
+        "sim-1795076193517416600-164",
+        "sim-1795076193826701000-173"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0016",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "837a3736e0908320a30bc10f22dff52e45acd0dfa5972a5a0c3daf16779dfef5",
+      "planId": "P-V-017-W-e44df7d2f1b0e8434d7574e0",
+      "registeredEvidence": 0,
+      "streamInputDigest": "8559696468fc8246966d63c072d9c02a70a857051a48831ac69e55003fc6fa12",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-018-W-189921587bed15b836d0012e": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-018",
+        "A-03",
+        "S-W-189921587bed15b836d0012e",
+        "S-W-dc37d036cdd2ead36676218c",
+        "sim-1795076188227414800-5",
+        "sim-1795076188518134000-14",
+        "sim-1795076188826963500-23",
+        "sim-1795076189118770300-32",
+        "sim-1795076189426794200-41",
+        "sim-1795076189718765100-50",
+        "sim-1795076190026396300-59",
+        "sim-1795076190318919900-68",
+        "sim-1795076190628217700-77",
+        "sim-1795076190918426800-86",
+        "sim-1795076191225718100-95",
+        "sim-1795076191518148300-104",
+        "sim-1795076191826496600-113",
+        "sim-1795076192118221100-122",
+        "sim-1795076192426362000-131",
+        "sim-1795076192717772200-140",
+        "sim-1795076193026849800-149",
+        "sim-1795076193318111300-158",
+        "sim-1795076193626662900-167",
+        "sim-1795076193918497900-176"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0011",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "164f1861e57d73a7e75979132052fbb87bef043e311207132ab41740c9a1d0f7",
+      "planId": "P-V-018-W-189921587bed15b836d0012e",
+      "registeredEvidence": 0,
+      "streamInputDigest": "84606dd9871f442df0cd326651cd8058256657df432818c8ebc7ddbeb842286c",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-018-W-aec759f228804eab75d7e4e4": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-018",
+        "A-03",
+        "S-W-aec759f228804eab75d7e4e4",
+        "S-W-e0f706f65b36f7a50a3aaf0e",
+        "sim-1795076190026396300-59",
+        "sim-1795076190318919900-68",
+        "sim-1795076190628217700-77",
+        "sim-1795076190918426800-86",
+        "sim-1795076191225718100-95",
+        "sim-1795076191518148300-104",
+        "sim-1795076191826496600-113",
+        "sim-1795076192118221100-122",
+        "sim-1795076192426362000-131",
+        "sim-1795076192717772200-140",
+        "sim-1795076193026849800-149",
+        "sim-1795076193318111300-158",
+        "sim-1795076193626662900-167",
+        "sim-1795076193918497900-176"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0017",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "cbef89cd15a2ffc203814ec63cb773cfe3389c18093bc3538815ce8bee5d5a6f",
+      "planId": "P-V-018-W-aec759f228804eab75d7e4e4",
+      "registeredEvidence": 0,
+      "streamInputDigest": "5d90dc399f18402758be9083c3659714566dbee834f03ea114743d160eedaa54",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-018-W-b07f541ec1e0ae74bff75749": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-018",
+        "A-03",
+        "S-W-b07f541ec1e0ae74bff75749",
+        "S-W-aec759f228804eab75d7e4e4",
+        "sim-1795076192118221100-122",
+        "sim-1795076192426362000-131",
+        "sim-1795076192717772200-140",
+        "sim-1795076193026849800-149",
+        "sim-1795076193318111300-158",
+        "sim-1795076193626662900-167",
+        "sim-1795076193918497900-176"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0020",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "3659a8cbf4d07949010263ccea67bf7c90de68ad871613a4993b10ab742239d3",
+      "planId": "P-V-018-W-b07f541ec1e0ae74bff75749",
+      "registeredEvidence": 0,
+      "streamInputDigest": "da2aaa49c8615672e4649d88ee6803d9f187143599a6bdf7c8b4d7e0f9328df1",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-018-W-dc37d036cdd2ead36676218c": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-018",
+        "A-03",
+        "S-W-dc37d036cdd2ead36676218c",
+        "S-W-e4a2023a7130a3aed687cbd0",
+        "sim-1795076188227414800-5",
+        "sim-1795076188518134000-14",
+        "sim-1795076188826963500-23",
+        "sim-1795076189118770300-32",
+        "sim-1795076189426794200-41",
+        "sim-1795076189718765100-50",
+        "sim-1795076190026396300-59",
+        "sim-1795076190318919900-68",
+        "sim-1795076190628217700-77",
+        "sim-1795076190918426800-86",
+        "sim-1795076191225718100-95",
+        "sim-1795076191518148300-104",
+        "sim-1795076191826496600-113",
+        "sim-1795076192118221100-122",
+        "sim-1795076192426362000-131",
+        "sim-1795076192717772200-140",
+        "sim-1795076193026849800-149",
+        "sim-1795076193318111300-158",
+        "sim-1795076193626662900-167",
+        "sim-1795076193918497900-176"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0008",
+      "createdNodes": 8,
+      "createdRelations": 1,
+      "createdTypeAssertions": 8,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "15de6a280da85a0393be9110ebfabe712567578a1a80f31105d6c9dca20ecb36",
+      "planId": "P-V-018-W-dc37d036cdd2ead36676218c",
+      "registeredEvidence": 21,
+      "streamInputDigest": "e57c1009d40c11f23f310e115b95419fcf39f29f0f4e6073a027dc0eaa1dd0d4",
+      "success": true,
+      "toolCalls": 41
+    },
+    "P-V-018-W-e0f706f65b36f7a50a3aaf0e": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-018",
+        "A-03",
+        "S-W-e0f706f65b36f7a50a3aaf0e",
+        "S-W-189921587bed15b836d0012e",
+        "sim-1795076188227414800-5",
+        "sim-1795076188518134000-14",
+        "sim-1795076188826963500-23",
+        "sim-1795076189118770300-32",
+        "sim-1795076189426794200-41",
+        "sim-1795076189718765100-50",
+        "sim-1795076190026396300-59",
+        "sim-1795076190318919900-68",
+        "sim-1795076190628217700-77",
+        "sim-1795076190918426800-86",
+        "sim-1795076191225718100-95",
+        "sim-1795076191518148300-104",
+        "sim-1795076191826496600-113",
+        "sim-1795076192118221100-122",
+        "sim-1795076192426362000-131",
+        "sim-1795076192717772200-140",
+        "sim-1795076193026849800-149",
+        "sim-1795076193318111300-158",
+        "sim-1795076193626662900-167",
+        "sim-1795076193918497900-176"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0014",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "a7966d99e29bcdbfca8021598483d19a68b2501ed5d7fd2a0d44f237e0f5cc11",
+      "planId": "P-V-018-W-e0f706f65b36f7a50a3aaf0e",
+      "registeredEvidence": 0,
+      "streamInputDigest": "fc381113a6f5d433ac25e728ed7b6f887d46753208bc51da9b389e5cbd5cb1d3",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-018-W-e4a2023a7130a3aed687cbd0": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-018",
+        "A-03",
+        "S-W-e4a2023a7130a3aed687cbd0",
+        "S-W-f1ddd0f14d5f351b09e3b33a",
+        "sim-1795076188227414800-5",
+        "sim-1795076188518134000-14",
+        "sim-1795076188826963500-23",
+        "sim-1795076189118770300-32",
+        "sim-1795076189426794200-41",
+        "sim-1795076189718765100-50",
+        "sim-1795076190026396300-59",
+        "sim-1795076190318919900-68",
+        "sim-1795076190628217700-77",
+        "sim-1795076190918426800-86",
+        "sim-1795076191225718100-95",
+        "sim-1795076191518148300-104",
+        "sim-1795076191826496600-113"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0005",
+      "createdNodes": 8,
+      "createdRelations": 1,
+      "createdTypeAssertions": 8,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "5b77959b7d5946d0aae393b01e512c424fa8b0b66dccb5f1627e622c88427afd",
+      "planId": "P-V-018-W-e4a2023a7130a3aed687cbd0",
+      "registeredEvidence": 19,
+      "streamInputDigest": "12773df42a281f9c218d80312748f4f8ce27f5ea835c6d8959e3425642407f58",
+      "success": true,
+      "toolCalls": 39
+    },
+    "P-V-018-W-f1ddd0f14d5f351b09e3b33a": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-018",
+        "A-03",
+        "S-W-f1ddd0f14d5f351b09e3b33a",
+        "sim-1795076188227414800-5",
+        "sim-1795076188518134000-14",
+        "sim-1795076188826963500-23",
+        "sim-1795076189118770300-32",
+        "sim-1795076189426794200-41",
+        "sim-1795076189718765100-50"
+      ],
+      "closedStates": 0,
+      "commitId": "C-0002",
+      "createdNodes": 8,
+      "createdRelations": 3,
+      "createdTypeAssertions": 8,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "a71c73f1c766c3a8675fe033aa029371ff95ed966662b86464875723785dafc7",
+      "planId": "P-V-018-W-f1ddd0f14d5f351b09e3b33a",
+      "registeredEvidence": 20,
+      "streamInputDigest": "fe3de68f99769c523a053a4a89a596262f11965409b9262257d06aced30aa946",
+      "success": true,
+      "toolCalls": 41
+    },
+    "P-V-019-W-24f6e2c13812ba129f9c09ee": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-019",
+        "A-03",
+        "S-W-24f6e2c13812ba129f9c09ee",
+        "S-W-babf9559ce1392c95a7fcbe1",
+        "sim-1795076188318284000-8",
+        "sim-1795076188625325200-17",
+        "sim-1795076188918586800-26",
+        "sim-1795076189226578200-35",
+        "sim-1795076189518354300-44",
+        "sim-1795076189822156500-53",
+        "sim-1795076190118885700-62",
+        "sim-1795076190426904500-71",
+        "sim-1795076190718434500-80",
+        "sim-1795076191026461900-89",
+        "sim-1795076191318653100-98",
+        "sim-1795076191626264800-107",
+        "sim-1795076191918468700-116",
+        "sim-1795076192226616000-125",
+        "sim-1795076192518128000-134",
+        "sim-1795076192826498300-143",
+        "sim-1795076193118573100-152",
+        "sim-1795076193426185300-161",
+        "sim-1795076193725592900-170"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0012",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "6643f3ee4ef66f77cffe391e61592feb60bb3aabb7d3aa98f46dfbfb95429a3b",
+      "planId": "P-V-019-W-24f6e2c13812ba129f9c09ee",
+      "registeredEvidence": 0,
+      "streamInputDigest": "87dc6d94c8bc8630b6a74823e4d131fcf7dbf70739c532ea8dd13c1b46d39614",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-019-W-581220cf7932ab31bd3222c8": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-019",
+        "A-03",
+        "S-W-581220cf7932ab31bd3222c8",
+        "S-W-bf80f901f74cc2cb383747f5",
+        "sim-1795076188318284000-8",
+        "sim-1795076188625325200-17",
+        "sim-1795076188918586800-26",
+        "sim-1795076189226578200-35",
+        "sim-1795076189518354300-44",
+        "sim-1795076189822156500-53",
+        "sim-1795076190118885700-62",
+        "sim-1795076190426904500-71",
+        "sim-1795076190718434500-80",
+        "sim-1795076191026461900-89",
+        "sim-1795076191318653100-98",
+        "sim-1795076191626264800-107",
+        "sim-1795076191918468700-116"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0006",
+      "createdNodes": 8,
+      "createdRelations": 1,
+      "createdTypeAssertions": 8,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "0730ec48ea097250edcd77d29d9da20db29d8a72737e94f96aeb33f31f3a3414",
+      "planId": "P-V-019-W-581220cf7932ab31bd3222c8",
+      "registeredEvidence": 21,
+      "streamInputDigest": "1775a4028ee4a481432c3ef3f2e7e0342350e65b59bac870af61f9329aa9e0ce",
+      "success": true,
+      "toolCalls": 41
+    },
+    "P-V-019-W-7942114946237589c091a12e": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-019",
+        "A-03",
+        "S-W-7942114946237589c091a12e",
+        "S-W-88cee7f767aed2ba46be53e2",
+        "sim-1795076192226616000-125",
+        "sim-1795076192518128000-134",
+        "sim-1795076192826498300-143",
+        "sim-1795076193118573100-152",
+        "sim-1795076193426185300-161",
+        "sim-1795076193725592900-170"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0021",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "355b097687090153b6a6cc7adc4fe5b2207a740161e1a0a899ea9b0a4e9ab818",
+      "planId": "P-V-019-W-7942114946237589c091a12e",
+      "registeredEvidence": 0,
+      "streamInputDigest": "171fac59e2bc2b9fbd05ebf4959afbc0006c1283e8e6fc34207a0dcc36e57997",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-019-W-88cee7f767aed2ba46be53e2": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-019",
+        "A-03",
+        "S-W-88cee7f767aed2ba46be53e2",
+        "S-W-b23ee993c8c855b8b71776ce",
+        "sim-1795076190118885700-62",
+        "sim-1795076190426904500-71",
+        "sim-1795076190718434500-80",
+        "sim-1795076191026461900-89",
+        "sim-1795076191318653100-98",
+        "sim-1795076191626264800-107",
+        "sim-1795076191918468700-116",
+        "sim-1795076192226616000-125",
+        "sim-1795076192518128000-134",
+        "sim-1795076192826498300-143",
+        "sim-1795076193118573100-152",
+        "sim-1795076193426185300-161",
+        "sim-1795076193725592900-170"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0018",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "8a7a39609dcfdba29e797037fa2791de582892aca3ce317de5bab51196361b03",
+      "planId": "P-V-019-W-88cee7f767aed2ba46be53e2",
+      "registeredEvidence": 0,
+      "streamInputDigest": "7e9570ebbc0378043410b73eea2eae8eccfa3d1fc337a8ad1d976b6123eebd08",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-019-W-b23ee993c8c855b8b71776ce": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-019",
+        "A-03",
+        "S-W-b23ee993c8c855b8b71776ce",
+        "S-W-24f6e2c13812ba129f9c09ee",
+        "sim-1795076188318284000-8",
+        "sim-1795076188625325200-17",
+        "sim-1795076188918586800-26",
+        "sim-1795076189226578200-35",
+        "sim-1795076189518354300-44",
+        "sim-1795076189822156500-53",
+        "sim-1795076190118885700-62",
+        "sim-1795076190426904500-71",
+        "sim-1795076190718434500-80",
+        "sim-1795076191026461900-89",
+        "sim-1795076191318653100-98",
+        "sim-1795076191626264800-107",
+        "sim-1795076191918468700-116",
+        "sim-1795076192226616000-125",
+        "sim-1795076192518128000-134",
+        "sim-1795076192826498300-143",
+        "sim-1795076193118573100-152",
+        "sim-1795076193426185300-161",
+        "sim-1795076193725592900-170"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0015",
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "46513d903014b7c77a8560348b628dd1a041a8e1da7999ff2b7aecac7a61ba04",
+      "planId": "P-V-019-W-b23ee993c8c855b8b71776ce",
+      "registeredEvidence": 0,
+      "streamInputDigest": "7140234a331a85dc63397689dec7af66f88bc5ba0e1d1aa0794545a0a87e39e4",
+      "success": true,
+      "toolCalls": 6
+    },
+    "P-V-019-W-babf9559ce1392c95a7fcbe1": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-019",
+        "A-03",
+        "S-W-babf9559ce1392c95a7fcbe1",
+        "S-W-581220cf7932ab31bd3222c8",
+        "sim-1795076188318284000-8",
+        "sim-1795076188625325200-17",
+        "sim-1795076188918586800-26",
+        "sim-1795076189226578200-35",
+        "sim-1795076189518354300-44",
+        "sim-1795076189822156500-53",
+        "sim-1795076190118885700-62",
+        "sim-1795076190426904500-71",
+        "sim-1795076190718434500-80",
+        "sim-1795076191026461900-89",
+        "sim-1795076191318653100-98",
+        "sim-1795076191626264800-107",
+        "sim-1795076191918468700-116",
+        "sim-1795076192226616000-125",
+        "sim-1795076192518128000-134",
+        "sim-1795076192826498300-143",
+        "sim-1795076193118573100-152",
+        "sim-1795076193426185300-161",
+        "sim-1795076193725592900-170"
+      ],
+      "closedStates": 1,
+      "commitId": "C-0009",
+      "createdNodes": 7,
+      "createdRelations": 1,
+      "createdTypeAssertions": 7,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "b33da093b1de2bf25f7a1548b3231bdabd641432ef6ad425501e22986ee694e4",
+      "planId": "P-V-019-W-babf9559ce1392c95a7fcbe1",
+      "registeredEvidence": 20,
+      "streamInputDigest": "184f96810b50e9f701ec3539165c5fdb25a878875518fd11e9ef8e2dc02fa96a",
+      "success": true,
+      "toolCalls": 38
+    },
+    "P-V-019-W-bf80f901f74cc2cb383747f5": {
+      "attachedEvidence": 0,
+      "changedSubgraph": [
+        "V-019",
+        "A-03",
+        "S-W-bf80f901f74cc2cb383747f5",
+        "sim-1795076188318284000-8",
+        "sim-1795076188625325200-17",
+        "sim-1795076188918586800-26",
+        "sim-1795076189226578200-35",
+        "sim-1795076189518354300-44",
+        "sim-1795076189822156500-53"
+      ],
+      "closedStates": 0,
+      "commitId": "C-0003",
+      "createdNodes": 8,
+      "createdRelations": 3,
+      "createdTypeAssertions": 8,
+      "failure": null,
+      "idempotentReplay": false,
+      "planDigest": "12262371ed0416ee7a612e669c0edc500599bf432edafeb8abf4aa5bacc2723d",
+      "planId": "P-V-019-W-bf80f901f74cc2cb383747f5",
+      "registeredEvidence": 18,
+      "streamInputDigest": "76080074b33408ec6d79ba777b735d2b7d1745d8ae02f54352f974e67339e940",
+      "success": true,
+      "toolCalls": 39
+    }
+  },
+  "commits": [
+    {
+      "commitId": "C-0001",
+      "planId": "P-V-017-W-3f46f0f3b8ae7f3dd36ba79b",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-W-3f46f0f3b8ae7f3dd36ba79b",
+          "S-017-0"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0001",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "e3983ea2e9cb87a8f5b9bff82ad1cc6e51c7accecc7ca1ccc3560ca91182bd5f",
+        "planId": "P-V-017-W-3f46f0f3b8ae7f3dd36ba79b",
+        "registeredEvidence": 21,
+        "streamInputDigest": "1f235b05a1d586f7570e66c9f409bd1e35c8ca9d81a7e994b03853638c5479bf",
+        "success": true,
+        "toolCalls": 27
+      }
+    },
+    {
+      "commitId": "C-0002",
+      "planId": "P-V-018-W-f1ddd0f14d5f351b09e3b33a",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-018",
+          "A-03",
+          "S-W-f1ddd0f14d5f351b09e3b33a",
+          "sim-1795076188227414800-5",
+          "sim-1795076188518134000-14",
+          "sim-1795076188826963500-23",
+          "sim-1795076189118770300-32",
+          "sim-1795076189426794200-41",
+          "sim-1795076189718765100-50"
+        ],
+        "closedStates": 0,
+        "commitId": "C-0002",
+        "createdNodes": 8,
+        "createdRelations": 3,
+        "createdTypeAssertions": 8,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "a71c73f1c766c3a8675fe033aa029371ff95ed966662b86464875723785dafc7",
+        "planId": "P-V-018-W-f1ddd0f14d5f351b09e3b33a",
+        "registeredEvidence": 20,
+        "streamInputDigest": "fe3de68f99769c523a053a4a89a596262f11965409b9262257d06aced30aa946",
+        "success": true,
+        "toolCalls": 41
+      }
+    },
+    {
+      "commitId": "C-0003",
+      "planId": "P-V-019-W-bf80f901f74cc2cb383747f5",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-019",
+          "A-03",
+          "S-W-bf80f901f74cc2cb383747f5",
+          "sim-1795076188318284000-8",
+          "sim-1795076188625325200-17",
+          "sim-1795076188918586800-26",
+          "sim-1795076189226578200-35",
+          "sim-1795076189518354300-44",
+          "sim-1795076189822156500-53"
+        ],
+        "closedStates": 0,
+        "commitId": "C-0003",
+        "createdNodes": 8,
+        "createdRelations": 3,
+        "createdTypeAssertions": 8,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "12262371ed0416ee7a612e669c0edc500599bf432edafeb8abf4aa5bacc2723d",
+        "planId": "P-V-019-W-bf80f901f74cc2cb383747f5",
+        "registeredEvidence": 18,
+        "streamInputDigest": "76080074b33408ec6d79ba777b735d2b7d1745d8ae02f54352f974e67339e940",
+        "success": true,
+        "toolCalls": 39
+      }
+    },
+    {
+      "commitId": "C-0004",
+      "planId": "P-V-017-W-2c7e05185d1a8fe5e8b98a93",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-W-2c7e05185d1a8fe5e8b98a93",
+          "S-W-3f46f0f3b8ae7f3dd36ba79b",
+          "sim-1795076188118579200-2",
+          "sim-1795076188426882600-11",
+          "sim-1795076188718022100-20",
+          "sim-1795076189028420500-29",
+          "sim-1795076189317831700-38",
+          "sim-1795076189627281500-47",
+          "sim-1795076189918699400-56",
+          "sim-1795076190226242400-65",
+          "sim-1795076190518352200-74",
+          "sim-1795076190826287100-83",
+          "sim-1795076191119735100-92",
+          "sim-1795076191427019300-101",
+          "sim-1795076191717920100-110"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0004",
+        "createdNodes": 14,
+        "createdRelations": 2,
+        "createdTypeAssertions": 14,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "92dc9d5c0a89d3def054149e7c24e7745da1430e9aa3b280f121f9df26c46dce",
+        "planId": "P-V-017-W-2c7e05185d1a8fe5e8b98a93",
+        "registeredEvidence": 20,
+        "streamInputDigest": "ce446f00e6d505d767b91cf0a60be091c114593ab71028dfdb0864186a7bd5b2",
+        "success": true,
+        "toolCalls": 53
+      }
+    },
+    {
+      "commitId": "C-0005",
+      "planId": "P-V-018-W-e4a2023a7130a3aed687cbd0",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-018",
+          "A-03",
+          "S-W-e4a2023a7130a3aed687cbd0",
+          "S-W-f1ddd0f14d5f351b09e3b33a",
+          "sim-1795076188227414800-5",
+          "sim-1795076188518134000-14",
+          "sim-1795076188826963500-23",
+          "sim-1795076189118770300-32",
+          "sim-1795076189426794200-41",
+          "sim-1795076189718765100-50",
+          "sim-1795076190026396300-59",
+          "sim-1795076190318919900-68",
+          "sim-1795076190628217700-77",
+          "sim-1795076190918426800-86",
+          "sim-1795076191225718100-95",
+          "sim-1795076191518148300-104",
+          "sim-1795076191826496600-113"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0005",
+        "createdNodes": 8,
+        "createdRelations": 1,
+        "createdTypeAssertions": 8,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "5b77959b7d5946d0aae393b01e512c424fa8b0b66dccb5f1627e622c88427afd",
+        "planId": "P-V-018-W-e4a2023a7130a3aed687cbd0",
+        "registeredEvidence": 19,
+        "streamInputDigest": "12773df42a281f9c218d80312748f4f8ce27f5ea835c6d8959e3425642407f58",
+        "success": true,
+        "toolCalls": 39
+      }
+    },
+    {
+      "commitId": "C-0006",
+      "planId": "P-V-019-W-581220cf7932ab31bd3222c8",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-019",
+          "A-03",
+          "S-W-581220cf7932ab31bd3222c8",
+          "S-W-bf80f901f74cc2cb383747f5",
+          "sim-1795076188318284000-8",
+          "sim-1795076188625325200-17",
+          "sim-1795076188918586800-26",
+          "sim-1795076189226578200-35",
+          "sim-1795076189518354300-44",
+          "sim-1795076189822156500-53",
+          "sim-1795076190118885700-62",
+          "sim-1795076190426904500-71",
+          "sim-1795076190718434500-80",
+          "sim-1795076191026461900-89",
+          "sim-1795076191318653100-98",
+          "sim-1795076191626264800-107",
+          "sim-1795076191918468700-116"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0006",
+        "createdNodes": 8,
+        "createdRelations": 1,
+        "createdTypeAssertions": 8,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "0730ec48ea097250edcd77d29d9da20db29d8a72737e94f96aeb33f31f3a3414",
+        "planId": "P-V-019-W-581220cf7932ab31bd3222c8",
+        "registeredEvidence": 21,
+        "streamInputDigest": "1775a4028ee4a481432c3ef3f2e7e0342350e65b59bac870af61f9329aa9e0ce",
+        "success": true,
+        "toolCalls": 41
+      }
+    },
+    {
+      "commitId": "C-0007",
+      "planId": "P-V-017-W-dde3cba720249c48b58ae0e2",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-W-dde3cba720249c48b58ae0e2",
+          "S-W-2c7e05185d1a8fe5e8b98a93",
+          "sim-1795076188118579200-2",
+          "sim-1795076188426882600-11",
+          "sim-1795076188718022100-20",
+          "sim-1795076189028420500-29",
+          "sim-1795076189317831700-38",
+          "sim-1795076189627281500-47",
+          "sim-1795076189918699400-56",
+          "sim-1795076190226242400-65",
+          "sim-1795076190518352200-74",
+          "sim-1795076190826287100-83",
+          "sim-1795076191119735100-92",
+          "sim-1795076191427019300-101",
+          "sim-1795076191717920100-110",
+          "sim-1795076192027028300-119",
+          "sim-1795076192318011700-128",
+          "sim-1795076192626242300-137",
+          "sim-1795076192917812800-146",
+          "sim-1795076193217186400-155",
+          "sim-1795076193517416600-164",
+          "sim-1795076193826701000-173"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0007",
+        "createdNodes": 8,
+        "createdRelations": 1,
+        "createdTypeAssertions": 8,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "225b83e08c37a75f049bc50fdaeb0f5496b6fd6fcddd0082cda91d2cab63f039",
+        "planId": "P-V-017-W-dde3cba720249c48b58ae0e2",
+        "registeredEvidence": 19,
+        "streamInputDigest": "6cb6f13d17698eab131d481680352452442a037f179f2358bc773fbfebd3f6ae",
+        "success": true,
+        "toolCalls": 39
+      }
+    },
+    {
+      "commitId": "C-0008",
+      "planId": "P-V-018-W-dc37d036cdd2ead36676218c",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-018",
+          "A-03",
+          "S-W-dc37d036cdd2ead36676218c",
+          "S-W-e4a2023a7130a3aed687cbd0",
+          "sim-1795076188227414800-5",
+          "sim-1795076188518134000-14",
+          "sim-1795076188826963500-23",
+          "sim-1795076189118770300-32",
+          "sim-1795076189426794200-41",
+          "sim-1795076189718765100-50",
+          "sim-1795076190026396300-59",
+          "sim-1795076190318919900-68",
+          "sim-1795076190628217700-77",
+          "sim-1795076190918426800-86",
+          "sim-1795076191225718100-95",
+          "sim-1795076191518148300-104",
+          "sim-1795076191826496600-113",
+          "sim-1795076192118221100-122",
+          "sim-1795076192426362000-131",
+          "sim-1795076192717772200-140",
+          "sim-1795076193026849800-149",
+          "sim-1795076193318111300-158",
+          "sim-1795076193626662900-167",
+          "sim-1795076193918497900-176"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0008",
+        "createdNodes": 8,
+        "createdRelations": 1,
+        "createdTypeAssertions": 8,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "15de6a280da85a0393be9110ebfabe712567578a1a80f31105d6c9dca20ecb36",
+        "planId": "P-V-018-W-dc37d036cdd2ead36676218c",
+        "registeredEvidence": 21,
+        "streamInputDigest": "e57c1009d40c11f23f310e115b95419fcf39f29f0f4e6073a027dc0eaa1dd0d4",
+        "success": true,
+        "toolCalls": 41
+      }
+    },
+    {
+      "commitId": "C-0009",
+      "planId": "P-V-019-W-babf9559ce1392c95a7fcbe1",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-019",
+          "A-03",
+          "S-W-babf9559ce1392c95a7fcbe1",
+          "S-W-581220cf7932ab31bd3222c8",
+          "sim-1795076188318284000-8",
+          "sim-1795076188625325200-17",
+          "sim-1795076188918586800-26",
+          "sim-1795076189226578200-35",
+          "sim-1795076189518354300-44",
+          "sim-1795076189822156500-53",
+          "sim-1795076190118885700-62",
+          "sim-1795076190426904500-71",
+          "sim-1795076190718434500-80",
+          "sim-1795076191026461900-89",
+          "sim-1795076191318653100-98",
+          "sim-1795076191626264800-107",
+          "sim-1795076191918468700-116",
+          "sim-1795076192226616000-125",
+          "sim-1795076192518128000-134",
+          "sim-1795076192826498300-143",
+          "sim-1795076193118573100-152",
+          "sim-1795076193426185300-161",
+          "sim-1795076193725592900-170"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0009",
+        "createdNodes": 7,
+        "createdRelations": 1,
+        "createdTypeAssertions": 7,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "b33da093b1de2bf25f7a1548b3231bdabd641432ef6ad425501e22986ee694e4",
+        "planId": "P-V-019-W-babf9559ce1392c95a7fcbe1",
+        "registeredEvidence": 20,
+        "streamInputDigest": "184f96810b50e9f701ec3539165c5fdb25a878875518fd11e9ef8e2dc02fa96a",
+        "success": true,
+        "toolCalls": 38
+      }
+    },
+    {
+      "commitId": "C-0010",
+      "planId": "P-V-017-W-807f68ea6e43a39f279d62e2",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-W-807f68ea6e43a39f279d62e2",
+          "S-W-dde3cba720249c48b58ae0e2",
+          "sim-1795076188118579200-2",
+          "sim-1795076188426882600-11",
+          "sim-1795076188718022100-20",
+          "sim-1795076189028420500-29",
+          "sim-1795076189317831700-38",
+          "sim-1795076189627281500-47",
+          "sim-1795076189918699400-56",
+          "sim-1795076190226242400-65",
+          "sim-1795076190518352200-74",
+          "sim-1795076190826287100-83",
+          "sim-1795076191119735100-92",
+          "sim-1795076191427019300-101",
+          "sim-1795076191717920100-110",
+          "sim-1795076192027028300-119",
+          "sim-1795076192318011700-128",
+          "sim-1795076192626242300-137",
+          "sim-1795076192917812800-146",
+          "sim-1795076193217186400-155",
+          "sim-1795076193517416600-164",
+          "sim-1795076193826701000-173"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0010",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "4e857d35076c246c5ac7b6cf62238de16914d97d691597f742922e9efacb2539",
+        "planId": "P-V-017-W-807f68ea6e43a39f279d62e2",
+        "registeredEvidence": 0,
+        "streamInputDigest": "2a7ff20c20d6d414557d9b857967b58cdc94823de940ff853f5874c16eee8afd",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0011",
+      "planId": "P-V-018-W-189921587bed15b836d0012e",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-018",
+          "A-03",
+          "S-W-189921587bed15b836d0012e",
+          "S-W-dc37d036cdd2ead36676218c",
+          "sim-1795076188227414800-5",
+          "sim-1795076188518134000-14",
+          "sim-1795076188826963500-23",
+          "sim-1795076189118770300-32",
+          "sim-1795076189426794200-41",
+          "sim-1795076189718765100-50",
+          "sim-1795076190026396300-59",
+          "sim-1795076190318919900-68",
+          "sim-1795076190628217700-77",
+          "sim-1795076190918426800-86",
+          "sim-1795076191225718100-95",
+          "sim-1795076191518148300-104",
+          "sim-1795076191826496600-113",
+          "sim-1795076192118221100-122",
+          "sim-1795076192426362000-131",
+          "sim-1795076192717772200-140",
+          "sim-1795076193026849800-149",
+          "sim-1795076193318111300-158",
+          "sim-1795076193626662900-167",
+          "sim-1795076193918497900-176"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0011",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "164f1861e57d73a7e75979132052fbb87bef043e311207132ab41740c9a1d0f7",
+        "planId": "P-V-018-W-189921587bed15b836d0012e",
+        "registeredEvidence": 0,
+        "streamInputDigest": "84606dd9871f442df0cd326651cd8058256657df432818c8ebc7ddbeb842286c",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0012",
+      "planId": "P-V-019-W-24f6e2c13812ba129f9c09ee",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-019",
+          "A-03",
+          "S-W-24f6e2c13812ba129f9c09ee",
+          "S-W-babf9559ce1392c95a7fcbe1",
+          "sim-1795076188318284000-8",
+          "sim-1795076188625325200-17",
+          "sim-1795076188918586800-26",
+          "sim-1795076189226578200-35",
+          "sim-1795076189518354300-44",
+          "sim-1795076189822156500-53",
+          "sim-1795076190118885700-62",
+          "sim-1795076190426904500-71",
+          "sim-1795076190718434500-80",
+          "sim-1795076191026461900-89",
+          "sim-1795076191318653100-98",
+          "sim-1795076191626264800-107",
+          "sim-1795076191918468700-116",
+          "sim-1795076192226616000-125",
+          "sim-1795076192518128000-134",
+          "sim-1795076192826498300-143",
+          "sim-1795076193118573100-152",
+          "sim-1795076193426185300-161",
+          "sim-1795076193725592900-170"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0012",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "6643f3ee4ef66f77cffe391e61592feb60bb3aabb7d3aa98f46dfbfb95429a3b",
+        "planId": "P-V-019-W-24f6e2c13812ba129f9c09ee",
+        "registeredEvidence": 0,
+        "streamInputDigest": "87dc6d94c8bc8630b6a74823e4d131fcf7dbf70739c532ea8dd13c1b46d39614",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0013",
+      "planId": "P-V-017-W-bccd2ca0eb89a46757c55acb",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-W-bccd2ca0eb89a46757c55acb",
+          "S-W-807f68ea6e43a39f279d62e2",
+          "sim-1795076188118579200-2",
+          "sim-1795076188426882600-11",
+          "sim-1795076188718022100-20",
+          "sim-1795076189028420500-29",
+          "sim-1795076189317831700-38",
+          "sim-1795076189627281500-47",
+          "sim-1795076189918699400-56",
+          "sim-1795076190226242400-65",
+          "sim-1795076190518352200-74",
+          "sim-1795076190826287100-83",
+          "sim-1795076191119735100-92",
+          "sim-1795076191427019300-101",
+          "sim-1795076191717920100-110",
+          "sim-1795076192027028300-119",
+          "sim-1795076192318011700-128",
+          "sim-1795076192626242300-137",
+          "sim-1795076192917812800-146",
+          "sim-1795076193217186400-155",
+          "sim-1795076193517416600-164",
+          "sim-1795076193826701000-173"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0013",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "2276e31178de11158bbb6e40de00ef272542356abce297d320a4b4615c6275d6",
+        "planId": "P-V-017-W-bccd2ca0eb89a46757c55acb",
+        "registeredEvidence": 0,
+        "streamInputDigest": "56f8a1bffa6eda364686641a030dd1d40d504bd6aad48bffe555e872d938981e",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0014",
+      "planId": "P-V-018-W-e0f706f65b36f7a50a3aaf0e",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-018",
+          "A-03",
+          "S-W-e0f706f65b36f7a50a3aaf0e",
+          "S-W-189921587bed15b836d0012e",
+          "sim-1795076188227414800-5",
+          "sim-1795076188518134000-14",
+          "sim-1795076188826963500-23",
+          "sim-1795076189118770300-32",
+          "sim-1795076189426794200-41",
+          "sim-1795076189718765100-50",
+          "sim-1795076190026396300-59",
+          "sim-1795076190318919900-68",
+          "sim-1795076190628217700-77",
+          "sim-1795076190918426800-86",
+          "sim-1795076191225718100-95",
+          "sim-1795076191518148300-104",
+          "sim-1795076191826496600-113",
+          "sim-1795076192118221100-122",
+          "sim-1795076192426362000-131",
+          "sim-1795076192717772200-140",
+          "sim-1795076193026849800-149",
+          "sim-1795076193318111300-158",
+          "sim-1795076193626662900-167",
+          "sim-1795076193918497900-176"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0014",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "a7966d99e29bcdbfca8021598483d19a68b2501ed5d7fd2a0d44f237e0f5cc11",
+        "planId": "P-V-018-W-e0f706f65b36f7a50a3aaf0e",
+        "registeredEvidence": 0,
+        "streamInputDigest": "fc381113a6f5d433ac25e728ed7b6f887d46753208bc51da9b389e5cbd5cb1d3",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0015",
+      "planId": "P-V-019-W-b23ee993c8c855b8b71776ce",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-019",
+          "A-03",
+          "S-W-b23ee993c8c855b8b71776ce",
+          "S-W-24f6e2c13812ba129f9c09ee",
+          "sim-1795076188318284000-8",
+          "sim-1795076188625325200-17",
+          "sim-1795076188918586800-26",
+          "sim-1795076189226578200-35",
+          "sim-1795076189518354300-44",
+          "sim-1795076189822156500-53",
+          "sim-1795076190118885700-62",
+          "sim-1795076190426904500-71",
+          "sim-1795076190718434500-80",
+          "sim-1795076191026461900-89",
+          "sim-1795076191318653100-98",
+          "sim-1795076191626264800-107",
+          "sim-1795076191918468700-116",
+          "sim-1795076192226616000-125",
+          "sim-1795076192518128000-134",
+          "sim-1795076192826498300-143",
+          "sim-1795076193118573100-152",
+          "sim-1795076193426185300-161",
+          "sim-1795076193725592900-170"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0015",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "46513d903014b7c77a8560348b628dd1a041a8e1da7999ff2b7aecac7a61ba04",
+        "planId": "P-V-019-W-b23ee993c8c855b8b71776ce",
+        "registeredEvidence": 0,
+        "streamInputDigest": "7140234a331a85dc63397689dec7af66f88bc5ba0e1d1aa0794545a0a87e39e4",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0016",
+      "planId": "P-V-017-W-e44df7d2f1b0e8434d7574e0",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-W-e44df7d2f1b0e8434d7574e0",
+          "S-W-bccd2ca0eb89a46757c55acb",
+          "sim-1795076190226242400-65",
+          "sim-1795076190518352200-74",
+          "sim-1795076190826287100-83",
+          "sim-1795076191119735100-92",
+          "sim-1795076191427019300-101",
+          "sim-1795076191717920100-110",
+          "sim-1795076192027028300-119",
+          "sim-1795076192318011700-128",
+          "sim-1795076192626242300-137",
+          "sim-1795076192917812800-146",
+          "sim-1795076193217186400-155",
+          "sim-1795076193517416600-164",
+          "sim-1795076193826701000-173"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0016",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "837a3736e0908320a30bc10f22dff52e45acd0dfa5972a5a0c3daf16779dfef5",
+        "planId": "P-V-017-W-e44df7d2f1b0e8434d7574e0",
+        "registeredEvidence": 0,
+        "streamInputDigest": "8559696468fc8246966d63c072d9c02a70a857051a48831ac69e55003fc6fa12",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0017",
+      "planId": "P-V-018-W-aec759f228804eab75d7e4e4",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-018",
+          "A-03",
+          "S-W-aec759f228804eab75d7e4e4",
+          "S-W-e0f706f65b36f7a50a3aaf0e",
+          "sim-1795076190026396300-59",
+          "sim-1795076190318919900-68",
+          "sim-1795076190628217700-77",
+          "sim-1795076190918426800-86",
+          "sim-1795076191225718100-95",
+          "sim-1795076191518148300-104",
+          "sim-1795076191826496600-113",
+          "sim-1795076192118221100-122",
+          "sim-1795076192426362000-131",
+          "sim-1795076192717772200-140",
+          "sim-1795076193026849800-149",
+          "sim-1795076193318111300-158",
+          "sim-1795076193626662900-167",
+          "sim-1795076193918497900-176"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0017",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "cbef89cd15a2ffc203814ec63cb773cfe3389c18093bc3538815ce8bee5d5a6f",
+        "planId": "P-V-018-W-aec759f228804eab75d7e4e4",
+        "registeredEvidence": 0,
+        "streamInputDigest": "5d90dc399f18402758be9083c3659714566dbee834f03ea114743d160eedaa54",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0018",
+      "planId": "P-V-019-W-88cee7f767aed2ba46be53e2",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-019",
+          "A-03",
+          "S-W-88cee7f767aed2ba46be53e2",
+          "S-W-b23ee993c8c855b8b71776ce",
+          "sim-1795076190118885700-62",
+          "sim-1795076190426904500-71",
+          "sim-1795076190718434500-80",
+          "sim-1795076191026461900-89",
+          "sim-1795076191318653100-98",
+          "sim-1795076191626264800-107",
+          "sim-1795076191918468700-116",
+          "sim-1795076192226616000-125",
+          "sim-1795076192518128000-134",
+          "sim-1795076192826498300-143",
+          "sim-1795076193118573100-152",
+          "sim-1795076193426185300-161",
+          "sim-1795076193725592900-170"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0018",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "8a7a39609dcfdba29e797037fa2791de582892aca3ce317de5bab51196361b03",
+        "planId": "P-V-019-W-88cee7f767aed2ba46be53e2",
+        "registeredEvidence": 0,
+        "streamInputDigest": "7e9570ebbc0378043410b73eea2eae8eccfa3d1fc337a8ad1d976b6123eebd08",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0019",
+      "planId": "P-V-017-W-19585721cb0e7adf68ae10a6",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-W-19585721cb0e7adf68ae10a6",
+          "S-W-e44df7d2f1b0e8434d7574e0",
+          "sim-1795076192027028300-119",
+          "sim-1795076192318011700-128",
+          "sim-1795076192626242300-137",
+          "sim-1795076192917812800-146",
+          "sim-1795076193217186400-155",
+          "sim-1795076193517416600-164",
+          "sim-1795076193826701000-173"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0019",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "bca039585450b91f95dd32d24fde2522b2d893eebe957af610c36a5e85bef1d2",
+        "planId": "P-V-017-W-19585721cb0e7adf68ae10a6",
+        "registeredEvidence": 0,
+        "streamInputDigest": "e1524cc00326908d2cf9d92baf28e7c2185da17250bd9753a9f62fe2c74da644",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0020",
+      "planId": "P-V-018-W-b07f541ec1e0ae74bff75749",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-018",
+          "A-03",
+          "S-W-b07f541ec1e0ae74bff75749",
+          "S-W-aec759f228804eab75d7e4e4",
+          "sim-1795076192118221100-122",
+          "sim-1795076192426362000-131",
+          "sim-1795076192717772200-140",
+          "sim-1795076193026849800-149",
+          "sim-1795076193318111300-158",
+          "sim-1795076193626662900-167",
+          "sim-1795076193918497900-176"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0020",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "3659a8cbf4d07949010263ccea67bf7c90de68ad871613a4993b10ab742239d3",
+        "planId": "P-V-018-W-b07f541ec1e0ae74bff75749",
+        "registeredEvidence": 0,
+        "streamInputDigest": "da2aaa49c8615672e4649d88ee6803d9f187143599a6bdf7c8b4d7e0f9328df1",
+        "success": true,
+        "toolCalls": 6
+      }
+    },
+    {
+      "commitId": "C-0021",
+      "planId": "P-V-019-W-7942114946237589c091a12e",
+      "summary": {
+        "attachedEvidence": 0,
+        "changedSubgraph": [
+          "V-019",
+          "A-03",
+          "S-W-7942114946237589c091a12e",
+          "S-W-88cee7f767aed2ba46be53e2",
+          "sim-1795076192226616000-125",
+          "sim-1795076192518128000-134",
+          "sim-1795076192826498300-143",
+          "sim-1795076193118573100-152",
+          "sim-1795076193426185300-161",
+          "sim-1795076193725592900-170"
+        ],
+        "closedStates": 1,
+        "commitId": "C-0021",
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "failure": null,
+        "idempotentReplay": false,
+        "planDigest": "355b097687090153b6a6cc7adc4fe5b2207a740161e1a0a899ea9b0a4e9ab818",
+        "planId": "P-V-019-W-7942114946237589c091a12e",
+        "registeredEvidence": 0,
+        "streamInputDigest": "171fac59e2bc2b9fbd05ebf4959afbc0006c1283e8e6fc34207a0dcc36e57997",
+        "success": true,
+        "toolCalls": 6
+      }
+    }
+  ],
+  "evidence": {
+    "sim-1795076188045833500-0": {
+      "confidence": 0.95,
+      "id": "sim-1795076188045833500-0",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.044597+00:00"
+    },
+    "sim-1795076188094957300-1": {
+      "confidence": 0.95,
+      "id": "sim-1795076188094957300-1",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.094957+00:00"
+    },
+    "sim-1795076188118579200-2": {
+      "confidence": 0.95,
+      "id": "sim-1795076188118579200-2",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.118579+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188149455400-3": {
+      "confidence": 0.95,
+      "id": "sim-1795076188149455400-3",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.149455+00:00"
+    },
+    "sim-1795076188193079400-4": {
+      "confidence": 0.95,
+      "id": "sim-1795076188193079400-4",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.193079+00:00"
+    },
+    "sim-1795076188227414800-5": {
+      "confidence": 0.95,
+      "id": "sim-1795076188227414800-5",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.227414+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188257076100-6": {
+      "confidence": 0.95,
+      "id": "sim-1795076188257076100-6",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.257076+00:00"
+    },
+    "sim-1795076188293693400-7": {
+      "confidence": 0.95,
+      "id": "sim-1795076188293693400-7",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.293693+00:00"
+    },
+    "sim-1795076188318284000-8": {
+      "confidence": 0.95,
+      "id": "sim-1795076188318284000-8",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.318284+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188348854500-9": {
+      "confidence": 0.95,
+      "id": "sim-1795076188348854500-9",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.348854+00:00"
+    },
+    "sim-1795076188386620900-10": {
+      "confidence": 0.95,
+      "id": "sim-1795076188386620900-10",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.386620+00:00"
+    },
+    "sim-1795076188426882600-11": {
+      "confidence": 0.95,
+      "id": "sim-1795076188426882600-11",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.426882+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188457564500-12": {
+      "confidence": 0.95,
+      "id": "sim-1795076188457564500-12",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.457564+00:00"
+    },
+    "sim-1795076188494861200-13": {
+      "confidence": 0.95,
+      "id": "sim-1795076188494861200-13",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.494861+00:00"
+    },
+    "sim-1795076188518134000-14": {
+      "confidence": 0.95,
+      "id": "sim-1795076188518134000-14",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.518134+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188548467200-15": {
+      "confidence": 0.95,
+      "id": "sim-1795076188548467200-15",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.548467+00:00"
+    },
+    "sim-1795076188587027300-16": {
+      "confidence": 0.95,
+      "id": "sim-1795076188587027300-16",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.587027+00:00"
+    },
+    "sim-1795076188625325200-17": {
+      "confidence": 0.95,
+      "id": "sim-1795076188625325200-17",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.625325+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188655928000-18": {
+      "confidence": 0.95,
+      "id": "sim-1795076188655928000-18",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.655928+00:00"
+    },
+    "sim-1795076188694265900-19": {
+      "confidence": 0.95,
+      "id": "sim-1795076188694265900-19",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.694265+00:00"
+    },
+    "sim-1795076188718022100-20": {
+      "confidence": 0.95,
+      "id": "sim-1795076188718022100-20",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.718022+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188748180100-21": {
+      "confidence": 0.95,
+      "id": "sim-1795076188748180100-21",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.748180+00:00"
+    },
+    "sim-1795076188793708900-22": {
+      "confidence": 0.95,
+      "id": "sim-1795076188793708900-22",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.793708+00:00"
+    },
+    "sim-1795076188826963500-23": {
+      "confidence": 0.95,
+      "id": "sim-1795076188826963500-23",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:28.826963+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188857505800-24": {
+      "confidence": 0.95,
+      "id": "sim-1795076188857505800-24",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.857505+00:00"
+    },
+    "sim-1795076188893370200-25": {
+      "confidence": 0.95,
+      "id": "sim-1795076188893370200-25",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.893370+00:00"
+    },
+    "sim-1795076188918586800-26": {
+      "confidence": 0.95,
+      "id": "sim-1795076188918586800-26",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:28.918586+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076188949498700-27": {
+      "confidence": 0.95,
+      "id": "sim-1795076188949498700-27",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.949498+00:00"
+    },
+    "sim-1795076188980009900-28": {
+      "confidence": 0.95,
+      "id": "sim-1795076188980009900-28",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:28.980009+00:00"
+    },
+    "sim-1795076189028420500-29": {
+      "confidence": 0.95,
+      "id": "sim-1795076189028420500-29",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.028420+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189059307300-30": {
+      "confidence": 0.95,
+      "id": "sim-1795076189059307300-30",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.059307+00:00"
+    },
+    "sim-1795076189093556100-31": {
+      "confidence": 0.95,
+      "id": "sim-1795076189093556100-31",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.093556+00:00"
+    },
+    "sim-1795076189118770300-32": {
+      "confidence": 0.95,
+      "id": "sim-1795076189118770300-32",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.118770+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189148989300-33": {
+      "confidence": 0.95,
+      "id": "sim-1795076189148989300-33",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.148989+00:00"
+    },
+    "sim-1795076189193393700-34": {
+      "confidence": 0.95,
+      "id": "sim-1795076189193393700-34",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.193393+00:00"
+    },
+    "sim-1795076189226578200-35": {
+      "confidence": 0.95,
+      "id": "sim-1795076189226578200-35",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.226578+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189257148100-36": {
+      "confidence": 0.95,
+      "id": "sim-1795076189257148100-36",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.257148+00:00"
+    },
+    "sim-1795076189291902100-37": {
+      "confidence": 0.95,
+      "id": "sim-1795076189291902100-37",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.291902+00:00"
+    },
+    "sim-1795076189317831700-38": {
+      "confidence": 0.95,
+      "id": "sim-1795076189317831700-38",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.317831+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189347404300-39": {
+      "confidence": 0.95,
+      "id": "sim-1795076189347404300-39",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.347404+00:00"
+    },
+    "sim-1795076189393489500-40": {
+      "confidence": 0.95,
+      "id": "sim-1795076189393489500-40",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.393489+00:00"
+    },
+    "sim-1795076189426794200-41": {
+      "confidence": 0.95,
+      "id": "sim-1795076189426794200-41",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.426794+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189457499300-42": {
+      "confidence": 0.95,
+      "id": "sim-1795076189457499300-42",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.457499+00:00"
+    },
+    "sim-1795076189487782700-43": {
+      "confidence": 0.95,
+      "id": "sim-1795076189487782700-43",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.487782+00:00"
+    },
+    "sim-1795076189518354300-44": {
+      "confidence": 0.95,
+      "id": "sim-1795076189518354300-44",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.518354+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189548925700-45": {
+      "confidence": 0.95,
+      "id": "sim-1795076189548925700-45",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.548925+00:00"
+    },
+    "sim-1795076189593789400-46": {
+      "confidence": 0.95,
+      "id": "sim-1795076189593789400-46",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.593789+00:00"
+    },
+    "sim-1795076189627281500-47": {
+      "confidence": 0.95,
+      "id": "sim-1795076189627281500-47",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.627281+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189658629100-48": {
+      "confidence": 0.95,
+      "id": "sim-1795076189658629100-48",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.658629+00:00"
+    },
+    "sim-1795076189691886400-49": {
+      "confidence": 0.95,
+      "id": "sim-1795076189691886400-49",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.691886+00:00"
+    },
+    "sim-1795076189718765100-50": {
+      "confidence": 0.95,
+      "id": "sim-1795076189718765100-50",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.718765+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189749034300-51": {
+      "confidence": 0.95,
+      "id": "sim-1795076189749034300-51",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.749034+00:00"
+    },
+    "sim-1795076189793442200-52": {
+      "confidence": 0.95,
+      "id": "sim-1795076189793442200-52",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.793442+00:00"
+    },
+    "sim-1795076189822156500-53": {
+      "confidence": 0.95,
+      "id": "sim-1795076189822156500-53",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:29.822156+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189852888800-54": {
+      "confidence": 0.95,
+      "id": "sim-1795076189852888800-54",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.852888+00:00"
+    },
+    "sim-1795076189893829500-55": {
+      "confidence": 0.95,
+      "id": "sim-1795076189893829500-55",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.893829+00:00"
+    },
+    "sim-1795076189918699400-56": {
+      "confidence": 0.95,
+      "id": "sim-1795076189918699400-56",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:29.918699+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076189949684300-57": {
+      "confidence": 0.95,
+      "id": "sim-1795076189949684300-57",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.949684+00:00"
+    },
+    "sim-1795076189993604000-58": {
+      "confidence": 0.95,
+      "id": "sim-1795076189993604000-58",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:29.993604+00:00"
+    },
+    "sim-1795076190026396300-59": {
+      "confidence": 0.95,
+      "id": "sim-1795076190026396300-59",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.026396+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190056996600-60": {
+      "confidence": 0.95,
+      "id": "sim-1795076190056996600-60",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.056996+00:00"
+    },
+    "sim-1795076190086304800-61": {
+      "confidence": 0.95,
+      "id": "sim-1795076190086304800-61",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.086304+00:00"
+    },
+    "sim-1795076190118885700-62": {
+      "confidence": 0.95,
+      "id": "sim-1795076190118885700-62",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.118885+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190148944100-63": {
+      "confidence": 0.95,
+      "id": "sim-1795076190148944100-63",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.148944+00:00"
+    },
+    "sim-1795076190194334000-64": {
+      "confidence": 0.95,
+      "id": "sim-1795076190194334000-64",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.194334+00:00"
+    },
+    "sim-1795076190226242400-65": {
+      "confidence": 0.95,
+      "id": "sim-1795076190226242400-65",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.226242+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190256849900-66": {
+      "confidence": 0.95,
+      "id": "sim-1795076190256849900-66",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.256849+00:00"
+    },
+    "sim-1795076190292411900-67": {
+      "confidence": 0.95,
+      "id": "sim-1795076190292411900-67",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.292411+00:00"
+    },
+    "sim-1795076190318919900-68": {
+      "confidence": 0.95,
+      "id": "sim-1795076190318919900-68",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.318919+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190349176800-69": {
+      "confidence": 0.95,
+      "id": "sim-1795076190349176800-69",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.349176+00:00"
+    },
+    "sim-1795076190387182800-70": {
+      "confidence": 0.95,
+      "id": "sim-1795076190387182800-70",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.387182+00:00"
+    },
+    "sim-1795076190426904500-71": {
+      "confidence": 0.95,
+      "id": "sim-1795076190426904500-71",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.426904+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190456857900-72": {
+      "confidence": 0.95,
+      "id": "sim-1795076190456857900-72",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.456857+00:00"
+    },
+    "sim-1795076190487205100-73": {
+      "confidence": 0.95,
+      "id": "sim-1795076190487205100-73",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.487205+00:00"
+    },
+    "sim-1795076190518352200-74": {
+      "confidence": 0.95,
+      "id": "sim-1795076190518352200-74",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.518352+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190548887700-75": {
+      "confidence": 0.95,
+      "id": "sim-1795076190548887700-75",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.548887+00:00"
+    },
+    "sim-1795076190580035700-76": {
+      "confidence": 0.95,
+      "id": "sim-1795076190580035700-76",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.580035+00:00"
+    },
+    "sim-1795076190628217700-77": {
+      "confidence": 0.95,
+      "id": "sim-1795076190628217700-77",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.628217+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190658824100-78": {
+      "confidence": 0.95,
+      "id": "sim-1795076190658824100-78",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.658824+00:00"
+    },
+    "sim-1795076190689177400-79": {
+      "confidence": 0.95,
+      "id": "sim-1795076190689177400-79",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.689177+00:00"
+    },
+    "sim-1795076190718434500-80": {
+      "confidence": 0.95,
+      "id": "sim-1795076190718434500-80",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.718434+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190749015000-81": {
+      "confidence": 0.95,
+      "id": "sim-1795076190749015000-81",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.749015+00:00"
+    },
+    "sim-1795076190793852600-82": {
+      "confidence": 0.95,
+      "id": "sim-1795076190793852600-82",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.793852+00:00"
+    },
+    "sim-1795076190826287100-83": {
+      "confidence": 0.95,
+      "id": "sim-1795076190826287100-83",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:30.826287+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190857385700-84": {
+      "confidence": 0.95,
+      "id": "sim-1795076190857385700-84",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.857385+00:00"
+    },
+    "sim-1795076190889330800-85": {
+      "confidence": 0.95,
+      "id": "sim-1795076190889330800-85",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.889330+00:00"
+    },
+    "sim-1795076190918426800-86": {
+      "confidence": 0.95,
+      "id": "sim-1795076190918426800-86",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:30.918426+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076190948640800-87": {
+      "confidence": 0.95,
+      "id": "sim-1795076190948640800-87",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.948640+00:00"
+    },
+    "sim-1795076190993373000-88": {
+      "confidence": 0.95,
+      "id": "sim-1795076190993373000-88",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:30.993373+00:00"
+    },
+    "sim-1795076191026461900-89": {
+      "confidence": 0.95,
+      "id": "sim-1795076191026461900-89",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.026461+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191057606800-90": {
+      "confidence": 0.95,
+      "id": "sim-1795076191057606800-90",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.057606+00:00"
+    },
+    "sim-1795076191089111200-91": {
+      "confidence": 0.95,
+      "id": "sim-1795076191089111200-91",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.089111+00:00"
+    },
+    "sim-1795076191119735100-92": {
+      "confidence": 0.95,
+      "id": "sim-1795076191119735100-92",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.119735+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191151107200-93": {
+      "confidence": 0.95,
+      "id": "sim-1795076191151107200-93",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.151107+00:00"
+    },
+    "sim-1795076191193511500-94": {
+      "confidence": 0.95,
+      "id": "sim-1795076191193511500-94",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.193511+00:00"
+    },
+    "sim-1795076191225718100-95": {
+      "confidence": 0.95,
+      "id": "sim-1795076191225718100-95",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.225718+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191256632000-96": {
+      "confidence": 0.95,
+      "id": "sim-1795076191256632000-96",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.256632+00:00"
+    },
+    "sim-1795076191293377100-97": {
+      "confidence": 0.95,
+      "id": "sim-1795076191293377100-97",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.293377+00:00"
+    },
+    "sim-1795076191318653100-98": {
+      "confidence": 0.95,
+      "id": "sim-1795076191318653100-98",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.318653+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191349752500-99": {
+      "confidence": 0.95,
+      "id": "sim-1795076191349752500-99",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.349752+00:00"
+    },
+    "sim-1795076191386290700-100": {
+      "confidence": 0.95,
+      "id": "sim-1795076191386290700-100",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.386290+00:00"
+    },
+    "sim-1795076191427019300-101": {
+      "confidence": 0.95,
+      "id": "sim-1795076191427019300-101",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.427019+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191458065000-102": {
+      "confidence": 0.95,
+      "id": "sim-1795076191458065000-102",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.458065+00:00"
+    },
+    "sim-1795076191488320300-103": {
+      "confidence": 0.95,
+      "id": "sim-1795076191488320300-103",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.488320+00:00"
+    },
+    "sim-1795076191518148300-104": {
+      "confidence": 0.95,
+      "id": "sim-1795076191518148300-104",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.518148+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191548225100-105": {
+      "confidence": 0.95,
+      "id": "sim-1795076191548225100-105",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.548225+00:00"
+    },
+    "sim-1795076191594030900-106": {
+      "confidence": 0.95,
+      "id": "sim-1795076191594030900-106",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.594030+00:00"
+    },
+    "sim-1795076191626264800-107": {
+      "confidence": 0.95,
+      "id": "sim-1795076191626264800-107",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.626264+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191656996900-108": {
+      "confidence": 0.95,
+      "id": "sim-1795076191656996900-108",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.656996+00:00"
+    },
+    "sim-1795076191693483800-109": {
+      "confidence": 0.95,
+      "id": "sim-1795076191693483800-109",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.693483+00:00"
+    },
+    "sim-1795076191717920100-110": {
+      "confidence": 0.95,
+      "id": "sim-1795076191717920100-110",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.717920+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191748471800-111": {
+      "confidence": 0.95,
+      "id": "sim-1795076191748471800-111",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.748471+00:00"
+    },
+    "sim-1795076191780291400-112": {
+      "confidence": 0.95,
+      "id": "sim-1795076191780291400-112",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.780291+00:00"
+    },
+    "sim-1795076191826496600-113": {
+      "confidence": 0.95,
+      "id": "sim-1795076191826496600-113",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:31.826496+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191857436000-114": {
+      "confidence": 0.95,
+      "id": "sim-1795076191857436000-114",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.857436+00:00"
+    },
+    "sim-1795076191888217700-115": {
+      "confidence": 0.95,
+      "id": "sim-1795076191888217700-115",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.888217+00:00"
+    },
+    "sim-1795076191918468700-116": {
+      "confidence": 0.95,
+      "id": "sim-1795076191918468700-116",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:31.918468+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076191948484400-117": {
+      "confidence": 0.95,
+      "id": "sim-1795076191948484400-117",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.948484+00:00"
+    },
+    "sim-1795076191993669200-118": {
+      "confidence": 0.95,
+      "id": "sim-1795076191993669200-118",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:31.993669+00:00"
+    },
+    "sim-1795076192027028300-119": {
+      "confidence": 0.95,
+      "id": "sim-1795076192027028300-119",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.027028+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192057723200-120": {
+      "confidence": 0.95,
+      "id": "sim-1795076192057723200-120",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.057723+00:00"
+    },
+    "sim-1795076192088838800-121": {
+      "confidence": 0.95,
+      "id": "sim-1795076192088838800-121",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.088838+00:00"
+    },
+    "sim-1795076192118221100-122": {
+      "confidence": 0.95,
+      "id": "sim-1795076192118221100-122",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.118221+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192148853100-123": {
+      "confidence": 0.95,
+      "id": "sim-1795076192148853100-123",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.148853+00:00"
+    },
+    "sim-1795076192178877700-124": {
+      "confidence": 0.95,
+      "id": "sim-1795076192178877700-124",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.178877+00:00"
+    },
+    "sim-1795076192226616000-125": {
+      "confidence": 0.95,
+      "id": "sim-1795076192226616000-125",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.226616+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192256588300-126": {
+      "confidence": 0.95,
+      "id": "sim-1795076192256588300-126",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.256588+00:00"
+    },
+    "sim-1795076192289764100-127": {
+      "confidence": 0.95,
+      "id": "sim-1795076192289764100-127",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.289764+00:00"
+    },
+    "sim-1795076192318011700-128": {
+      "confidence": 0.95,
+      "id": "sim-1795076192318011700-128",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.318011+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192348724800-129": {
+      "confidence": 0.95,
+      "id": "sim-1795076192348724800-129",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.348724+00:00"
+    },
+    "sim-1795076192386942300-130": {
+      "confidence": 0.95,
+      "id": "sim-1795076192386942300-130",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.386942+00:00"
+    },
+    "sim-1795076192426362000-131": {
+      "confidence": 0.95,
+      "id": "sim-1795076192426362000-131",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.426362+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192458230500-132": {
+      "confidence": 0.95,
+      "id": "sim-1795076192458230500-132",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.458230+00:00"
+    },
+    "sim-1795076192491771800-133": {
+      "confidence": 0.95,
+      "id": "sim-1795076192491771800-133",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.491771+00:00"
+    },
+    "sim-1795076192518128000-134": {
+      "confidence": 0.95,
+      "id": "sim-1795076192518128000-134",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.518128+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192548132100-135": {
+      "confidence": 0.95,
+      "id": "sim-1795076192548132100-135",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.548132+00:00"
+    },
+    "sim-1795076192593534300-136": {
+      "confidence": 0.95,
+      "id": "sim-1795076192593534300-136",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.593534+00:00"
+    },
+    "sim-1795076192626242300-137": {
+      "confidence": 0.95,
+      "id": "sim-1795076192626242300-137",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.626242+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192656397000-138": {
+      "confidence": 0.95,
+      "id": "sim-1795076192656397000-138",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.656397+00:00"
+    },
+    "sim-1795076192686772500-139": {
+      "confidence": 0.95,
+      "id": "sim-1795076192686772500-139",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.686772+00:00"
+    },
+    "sim-1795076192717772200-140": {
+      "confidence": 0.95,
+      "id": "sim-1795076192717772200-140",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.717772+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192748151800-141": {
+      "confidence": 0.95,
+      "id": "sim-1795076192748151800-141",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.748151+00:00"
+    },
+    "sim-1795076192793658900-142": {
+      "confidence": 0.95,
+      "id": "sim-1795076192793658900-142",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.793658+00:00"
+    },
+    "sim-1795076192826498300-143": {
+      "confidence": 0.95,
+      "id": "sim-1795076192826498300-143",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:32.826498+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192857870600-144": {
+      "confidence": 0.95,
+      "id": "sim-1795076192857870600-144",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.857870+00:00"
+    },
+    "sim-1795076192888932000-145": {
+      "confidence": 0.95,
+      "id": "sim-1795076192888932000-145",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.888932+00:00"
+    },
+    "sim-1795076192917812800-146": {
+      "confidence": 0.95,
+      "id": "sim-1795076192917812800-146",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:32.917812+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076192948584800-147": {
+      "confidence": 0.95,
+      "id": "sim-1795076192948584800-147",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.948584+00:00"
+    },
+    "sim-1795076192993535000-148": {
+      "confidence": 0.95,
+      "id": "sim-1795076192993535000-148",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:32.993535+00:00"
+    },
+    "sim-1795076193026849800-149": {
+      "confidence": 0.95,
+      "id": "sim-1795076193026849800-149",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.026849+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193057941100-150": {
+      "confidence": 0.95,
+      "id": "sim-1795076193057941100-150",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.057941+00:00"
+    },
+    "sim-1795076193093912100-151": {
+      "confidence": 0.95,
+      "id": "sim-1795076193093912100-151",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.093912+00:00"
+    },
+    "sim-1795076193118573100-152": {
+      "confidence": 0.95,
+      "id": "sim-1795076193118573100-152",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.118573+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193148566400-153": {
+      "confidence": 0.95,
+      "id": "sim-1795076193148566400-153",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.148566+00:00"
+    },
+    "sim-1795076193193010700-154": {
+      "confidence": 0.95,
+      "id": "sim-1795076193193010700-154",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.193010+00:00"
+    },
+    "sim-1795076193217186400-155": {
+      "confidence": 0.95,
+      "id": "sim-1795076193217186400-155",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.217186+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193248159700-156": {
+      "confidence": 0.95,
+      "id": "sim-1795076193248159700-156",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.248159+00:00"
+    },
+    "sim-1795076193279194200-157": {
+      "confidence": 0.95,
+      "id": "sim-1795076193279194200-157",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.279194+00:00"
+    },
+    "sim-1795076193318111300-158": {
+      "confidence": 0.95,
+      "id": "sim-1795076193318111300-158",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.318111+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193348760100-159": {
+      "confidence": 0.95,
+      "id": "sim-1795076193348760100-159",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.348760+00:00"
+    },
+    "sim-1795076193392973000-160": {
+      "confidence": 0.95,
+      "id": "sim-1795076193392973000-160",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.392973+00:00"
+    },
+    "sim-1795076193426185300-161": {
+      "confidence": 0.95,
+      "id": "sim-1795076193426185300-161",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.426185+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193456063300-162": {
+      "confidence": 0.95,
+      "id": "sim-1795076193456063300-162",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.456063+00:00"
+    },
+    "sim-1795076193486479900-163": {
+      "confidence": 0.95,
+      "id": "sim-1795076193486479900-163",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.486479+00:00"
+    },
+    "sim-1795076193517416600-164": {
+      "confidence": 0.95,
+      "id": "sim-1795076193517416600-164",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.517416+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193548014200-165": {
+      "confidence": 0.95,
+      "id": "sim-1795076193548014200-165",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.548014+00:00"
+    },
+    "sim-1795076193593438600-166": {
+      "confidence": 0.95,
+      "id": "sim-1795076193593438600-166",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.593438+00:00"
+    },
+    "sim-1795076193626662900-167": {
+      "confidence": 0.95,
+      "id": "sim-1795076193626662900-167",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.626662+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193656248800-168": {
+      "confidence": 0.95,
+      "id": "sim-1795076193656248800-168",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.656248+00:00"
+    },
+    "sim-1795076193691227200-169": {
+      "confidence": 0.95,
+      "id": "sim-1795076193691227200-169",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.691227+00:00"
+    },
+    "sim-1795076193725592900-170": {
+      "confidence": 0.95,
+      "id": "sim-1795076193725592900-170",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.725592+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193756228800-171": {
+      "confidence": 0.95,
+      "id": "sim-1795076193756228800-171",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.756228+00:00"
+    },
+    "sim-1795076193786320700-172": {
+      "confidence": 0.95,
+      "id": "sim-1795076193786320700-172",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.786320+00:00"
+    },
+    "sim-1795076193826701000-173": {
+      "confidence": 0.95,
+      "id": "sim-1795076193826701000-173",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-017",
+      "timestamp": "2026-11-19T08:16:33.826701+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193857937400-174": {
+      "confidence": 0.95,
+      "id": "sim-1795076193857937400-174",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.857937+00:00"
+    },
+    "sim-1795076193879612000-175": {
+      "confidence": 0.95,
+      "id": "sim-1795076193879612000-175",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.879612+00:00"
+    },
+    "sim-1795076193918497900-176": {
+      "confidence": 0.95,
+      "id": "sim-1795076193918497900-176",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-19T08:16:33.918497+00:00",
+      "type": "TextEvidence"
+    },
+    "sim-1795076193948404000-177": {
+      "confidence": 0.95,
+      "id": "sim-1795076193948404000-177",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.948404+00:00"
+    },
+    "sim-1795076193993781200-178": {
+      "confidence": 0.95,
+      "id": "sim-1795076193993781200-178",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-11-19T08:16:33.993781+00:00"
+    }
+  },
+  "nodes": {
+    "A-03": {
+      "properties": {
+        "name": "A-03"
+      },
+      "types": [
+        "SensitiveArea"
+      ]
+    },
+    "AIS-017": {
+      "properties": {
+        "deviceNumber": "AIS-017"
+      },
+      "types": [
+        "Device"
+      ]
+    },
+    "Radar-017": {
+      "properties": {
+        "deviceNumber": "Radar-017"
+      },
+      "types": [
+        "Device"
+      ]
+    },
+    "S-017-0": {
+      "properties": {
+        "speed": 8.2
+      },
+      "types": [
+        "UnderWayState"
+      ],
+      "validFrom": "2026-11-11T09:00:00+08:00",
+      "validTo": "2026-11-19T08:16:30+00:00"
+    },
+    "S-W-189921587bed15b836d0012e": {
+      "properties": {
+        "durationSeconds": 5.730157,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:36+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:38+00:00"
+    },
+    "S-W-19585721cb0e7adf68ae10a6": {
+      "properties": {
+        "durationSeconds": 1.529732,
+        "speed": 0.8,
+        "travelDistance": 0.006,
+        "validFrom": "2026-11-19T08:16:42+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ]
+    },
+    "S-W-24f6e2c13812ba129f9c09ee": {
+      "properties": {
+        "durationSeconds": 5.736705,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:36+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:38+00:00"
+    },
+    "S-W-2c7e05185d1a8fe5e8b98a93": {
+      "properties": {
+        "durationSeconds": 3.949072,
+        "speed": 0.8,
+        "travelDistance": 0.014000000000000005,
+        "validFrom": "2026-11-19T08:16:32+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:34+00:00"
+    },
+    "S-W-3f46f0f3b8ae7f3dd36ba79b": {
+      "properties": {
+        "durationSeconds": 1.849232,
+        "speed": 0.8,
+        "travelDistance": 0.007,
+        "validFrom": "2026-11-19T08:16:30+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:32+00:00"
+    },
+    "S-W-581220cf7932ab31bd3222c8": {
+      "properties": {
+        "durationSeconds": 3.631141,
+        "speed": 0.8,
+        "travelDistance": 0.013000000000000005,
+        "validFrom": "2026-11-19T08:16:32+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:34+00:00"
+    },
+    "S-W-7942114946237589c091a12e": {
+      "properties": {
+        "durationSeconds": 1.844928,
+        "speed": 0.8,
+        "travelDistance": 0.007,
+        "validFrom": "2026-11-19T08:16:42+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ]
+    },
+    "S-W-807f68ea6e43a39f279d62e2": {
+      "properties": {
+        "durationSeconds": 5.741723,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:36+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:38+00:00"
+    },
+    "S-W-88cee7f767aed2ba46be53e2": {
+      "properties": {
+        "durationSeconds": 3.936785,
+        "speed": 0.8,
+        "travelDistance": 0.014000000000000005,
+        "validFrom": "2026-11-19T08:16:40+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:42+00:00"
+    },
+    "S-W-aec759f228804eab75d7e4e4": {
+      "properties": {
+        "durationSeconds": 3.622763,
+        "speed": 0.8,
+        "travelDistance": 0.013000000000000005,
+        "validFrom": "2026-11-19T08:16:40+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:42+00:00"
+    },
+    "S-W-b07f541ec1e0ae74bff75749": {
+      "properties": {
+        "durationSeconds": 1.821889,
+        "speed": 0.8,
+        "travelDistance": 0.007,
+        "validFrom": "2026-11-19T08:16:42+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ]
+    },
+    "S-W-b23ee993c8c855b8b71776ce": {
+      "properties": {
+        "durationSeconds": 5.736705,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:38+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:40+00:00"
+    },
+    "S-W-babf9559ce1392c95a7fcbe1": {
+      "properties": {
+        "durationSeconds": 5.736705,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:34+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:36+00:00"
+    },
+    "S-W-bccd2ca0eb89a46757c55acb": {
+      "properties": {
+        "durationSeconds": 5.741723,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:38+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:40+00:00"
+    },
+    "S-W-bf80f901f74cc2cb383747f5": {
+      "properties": {
+        "durationSeconds": 1.536366,
+        "speed": 0.8,
+        "travelDistance": 0.006,
+        "validFrom": "2026-11-19T08:16:30+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:32+00:00"
+    },
+    "S-W-dc37d036cdd2ead36676218c": {
+      "properties": {
+        "durationSeconds": 5.730157,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:34+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:36+00:00"
+    },
+    "S-W-dde3cba720249c48b58ae0e2": {
+      "properties": {
+        "durationSeconds": 5.741723,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:34+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:36+00:00"
+    },
+    "S-W-e0f706f65b36f7a50a3aaf0e": {
+      "properties": {
+        "durationSeconds": 5.730157,
+        "speed": 0.8,
+        "travelDistance": 0.02000000000000001,
+        "validFrom": "2026-11-19T08:16:38+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:40+00:00"
+    },
+    "S-W-e44df7d2f1b0e8434d7574e0": {
+      "properties": {
+        "durationSeconds": 3.637376,
+        "speed": 0.8,
+        "travelDistance": 0.013000000000000005,
+        "validFrom": "2026-11-19T08:16:40+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:42+00:00"
+    },
+    "S-W-e4a2023a7130a3aed687cbd0": {
+      "properties": {
+        "durationSeconds": 3.630836,
+        "speed": 0.8,
+        "travelDistance": 0.013000000000000005,
+        "validFrom": "2026-11-19T08:16:32+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:34+00:00"
+    },
+    "S-W-f1ddd0f14d5f351b09e3b33a": {
+      "properties": {
+        "durationSeconds": 1.844149,
+        "speed": 0.8,
+        "travelDistance": 0.007,
+        "validFrom": "2026-11-19T08:16:30+00:00",
+        "validTo": null
+      },
+      "types": [
+        "LoiteringState"
+      ],
+      "validTo": "2026-11-19T08:16:32+00:00"
+    },
+    "V-017": {
+      "properties": {
+        "vesselType": "fishing"
+      },
+      "types": [
+        "FishingVessel"
+      ]
+    },
+    "V-018": {
+      "properties": {},
+      "types": [
+        "FishingVessel"
+      ]
+    },
+    "V-019": {
+      "properties": {},
+      "types": [
+        "FishingVessel"
+      ]
+    },
+    "sim-1795076188118579200-2": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.118579+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188227414800-5": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.227414+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188318284000-8": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.318284+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188426882600-11": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.426882+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188518134000-14": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.518134+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188625325200-17": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.625325+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188718022100-20": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.718022+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188826963500-23": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.826963+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076188918586800-26": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:28.918586+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189028420500-29": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.028420+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189118770300-32": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.118770+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189226578200-35": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.226578+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189317831700-38": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.317831+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189426794200-41": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.426794+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189518354300-44": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.518354+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189627281500-47": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.627281+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189718765100-50": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.718765+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189822156500-53": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.822156+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076189918699400-56": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:29.918699+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190026396300-59": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.026396+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190118885700-62": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.118885+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190226242400-65": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.226242+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190318919900-68": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.318919+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190426904500-71": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.426904+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190518352200-74": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.518352+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190628217700-77": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.628217+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190718434500-80": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.718434+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190826287100-83": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.826287+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076190918426800-86": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:30.918426+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191026461900-89": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.026461+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191119735100-92": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.119735+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191225718100-95": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.225718+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191318653100-98": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.318653+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191427019300-101": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.427019+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191518148300-104": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.518148+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191626264800-107": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.626264+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191717920100-110": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.717920+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191826496600-113": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.826496+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076191918468700-116": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:31.918468+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192027028300-119": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.027028+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192118221100-122": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.118221+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192226616000-125": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.226616+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192318011700-128": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.318011+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192426362000-131": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.426362+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192518128000-134": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.518128+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192626242300-137": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.626242+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192717772200-140": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.717772+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192826498300-143": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.826498+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076192917812800-146": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:32.917812+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193026849800-149": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.026849+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193118573100-152": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.118573+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193217186400-155": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.217186+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193318111300-158": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.318111+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193426185300-161": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.426185+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193517416600-164": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.517416+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193626662900-167": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.626662+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193725592900-170": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.725592+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193826701000-173": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.826701+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    },
+    "sim-1795076193918497900-176": {
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-19T08:16:33.918497+00:00"
+      },
+      "types": [
+        "TextEvidence"
+      ]
+    }
+  },
+  "provenance": [],
+  "relations": [
+    {
+      "o": "A-03",
+      "p": "locatedIn",
+      "s": "V-017"
+    },
+    {
+      "o": "S-017-0",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "T0",
+      "p": "hasInstant",
+      "s": "S-017-0"
+    },
+    {
+      "o": "AIS-017",
+      "p": "hasDevice",
+      "s": "V-017"
+    },
+    {
+      "o": "Radar-017",
+      "p": "hasDevice",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-3f46f0f3b8ae7f3dd36ba79b",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-f1ddd0f14d5f351b09e3b33a",
+      "p": "hasState",
+      "s": "V-018"
+    },
+    {
+      "o": "A-03",
+      "p": "locatedIn",
+      "s": "V-018"
+    },
+    {
+      "o": "A-03",
+      "p": "hasPotentialIllegalActivity",
+      "s": "V-018"
+    },
+    {
+      "o": "S-W-bf80f901f74cc2cb383747f5",
+      "p": "hasState",
+      "s": "V-019"
+    },
+    {
+      "o": "A-03",
+      "p": "locatedIn",
+      "s": "V-019"
+    },
+    {
+      "o": "A-03",
+      "p": "hasPotentialIllegalActivity",
+      "s": "V-019"
+    },
+    {
+      "o": "S-W-2c7e05185d1a8fe5e8b98a93",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "A-03",
+      "p": "hasPotentialIllegalActivity",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-e4a2023a7130a3aed687cbd0",
+      "p": "hasState",
+      "s": "V-018"
+    },
+    {
+      "o": "S-W-581220cf7932ab31bd3222c8",
+      "p": "hasState",
+      "s": "V-019"
+    },
+    {
+      "o": "S-W-dde3cba720249c48b58ae0e2",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-dc37d036cdd2ead36676218c",
+      "p": "hasState",
+      "s": "V-018"
+    },
+    {
+      "o": "S-W-babf9559ce1392c95a7fcbe1",
+      "p": "hasState",
+      "s": "V-019"
+    },
+    {
+      "o": "S-W-807f68ea6e43a39f279d62e2",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-189921587bed15b836d0012e",
+      "p": "hasState",
+      "s": "V-018"
+    },
+    {
+      "o": "S-W-24f6e2c13812ba129f9c09ee",
+      "p": "hasState",
+      "s": "V-019"
+    },
+    {
+      "o": "S-W-bccd2ca0eb89a46757c55acb",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-e0f706f65b36f7a50a3aaf0e",
+      "p": "hasState",
+      "s": "V-018"
+    },
+    {
+      "o": "S-W-b23ee993c8c855b8b71776ce",
+      "p": "hasState",
+      "s": "V-019"
+    },
+    {
+      "o": "S-W-e44df7d2f1b0e8434d7574e0",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-aec759f228804eab75d7e4e4",
+      "p": "hasState",
+      "s": "V-018"
+    },
+    {
+      "o": "S-W-88cee7f767aed2ba46be53e2",
+      "p": "hasState",
+      "s": "V-019"
+    },
+    {
+      "o": "S-W-19585721cb0e7adf68ae10a6",
+      "p": "hasState",
+      "s": "V-017"
+    },
+    {
+      "o": "S-W-b07f541ec1e0ae74bff75749",
+      "p": "hasState",
+      "s": "V-018"
+    },
+    {
+      "o": "S-W-7942114946237589c091a12e",
+      "p": "hasState",
+      "s": "V-019"
+    }
+  ],
+  "temporalValues": {
+    "T-W-189921587bed15b836d0012e": "2026-11-19T08:16:36+00:00",
+    "T-W-19585721cb0e7adf68ae10a6": "2026-11-19T08:16:42+00:00",
+    "T-W-24f6e2c13812ba129f9c09ee": "2026-11-19T08:16:36+00:00",
+    "T-W-2c7e05185d1a8fe5e8b98a93": "2026-11-19T08:16:32+00:00",
+    "T-W-3f46f0f3b8ae7f3dd36ba79b": "2026-11-19T08:16:30+00:00",
+    "T-W-581220cf7932ab31bd3222c8": "2026-11-19T08:16:32+00:00",
+    "T-W-7942114946237589c091a12e": "2026-11-19T08:16:42+00:00",
+    "T-W-807f68ea6e43a39f279d62e2": "2026-11-19T08:16:36+00:00",
+    "T-W-88cee7f767aed2ba46be53e2": "2026-11-19T08:16:40+00:00",
+    "T-W-aec759f228804eab75d7e4e4": "2026-11-19T08:16:40+00:00",
+    "T-W-b07f541ec1e0ae74bff75749": "2026-11-19T08:16:42+00:00",
+    "T-W-b23ee993c8c855b8b71776ce": "2026-11-19T08:16:38+00:00",
+    "T-W-babf9559ce1392c95a7fcbe1": "2026-11-19T08:16:34+00:00",
+    "T-W-bccd2ca0eb89a46757c55acb": "2026-11-19T08:16:38+00:00",
+    "T-W-bf80f901f74cc2cb383747f5": "2026-11-19T08:16:30+00:00",
+    "T-W-dc37d036cdd2ead36676218c": "2026-11-19T08:16:34+00:00",
+    "T-W-dde3cba720249c48b58ae0e2": "2026-11-19T08:16:34+00:00",
+    "T-W-e0f706f65b36f7a50a3aaf0e": "2026-11-19T08:16:38+00:00",
+    "T-W-e44df7d2f1b0e8434d7574e0": "2026-11-19T08:16:40+00:00",
+    "T-W-e4a2023a7130a3aed687cbd0": "2026-11-19T08:16:32+00:00",
+    "T-W-f1ddd0f14d5f351b09e3b33a": "2026-11-19T08:16:30+00:00",
+    "T0": "2026-11-11T09:00:00+08:00"
+  }
+}

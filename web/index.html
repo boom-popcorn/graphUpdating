@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f5">
   <title>海上态势知识更新演示</title>
+  <link rel="stylesheet" href="/stream.css">
   <style>
     :root {
       color-scheme: light;
@@ -227,11 +228,18 @@
       <div class="brand-sub">本体演化驱动的增量识别闭环</div>
     </div>
     <div class="top-meta">
-      <span>案例轮次 R-001</span>
+      <span id="view-context">案例轮次 R-001</span>
       <span class="online" id="connection">演示服务连接中</span>
     </div>
   </header>
-  <main class="main">
+  <nav class="view-nav" aria-label="演示视图">
+    <div class="view-switch" role="tablist" aria-label="选择演示视图">
+      <button id="playback-tab" role="tab" aria-controls="playback-view" aria-selected="true" type="button">业务回放 <span>看研判过程</span></button>
+      <button id="stream-tab" role="tab" aria-controls="stream-view" aria-selected="false" tabindex="-1" type="button">实时流式 <span>看更新速度</span></button>
+    </div>
+    <a class="guide-link" href="/guide" target="_blank" rel="noopener">操作与讲解指南 ↗</a>
+  </nav>
+  <main class="main" id="playback-view" role="tabpanel" aria-labelledby="playback-tab">
     <div class="resultbar">
       <div class="result-copy">
         <div class="eyebrow">海上敏感海域 · 知识更新闭环</div>
@@ -425,7 +433,64 @@
       </div>
     </section>
   </main>
-  <footer class="footer">固定案例回放 · 不接入实时船舶数据 · 运行及校验结果来自本地演示服务</footer>
+  <main class="main stream-view" id="stream-view" role="tabpanel" aria-labelledby="stream-tab" hidden>
+    <section class="stream-intro">
+      <div><div class="eyebrow">实时知识更新 · 运行观测</div><h1>数据持续进入，知识持续更新</h1>
+        <p class="result-sub">业务回放解释“如何研判”；这里观察每条消息从到达到首次提交的速度。</p></div>
+      <div class="stream-actions"><span id="stream-connection" class="stream-status">等待连接</span>
+        <button class="stream-button" id="stream-pause" type="button">暂停刷新</button>
+        <button class="stream-button" id="stream-refresh" type="button">立即刷新</button></div>
+    </section>
+    <div id="stream-notice" class="stream-notice" role="status">正在读取已配置的流式报告目录…</div>
+    <section class="acceptance" id="stream-acceptance" aria-label="顶部验收条">
+      <div class="acceptance-title"><span class="module-number">01</span><span>验收结论</span><strong id="stream-verdict">等待数据</strong><small id="stream-verdict-note">运行结束并排空后形成结论</small></div>
+      <div class="acceptance-item"><span>已接收消息</span><strong id="stream-received">—</strong><small id="stream-rejected">拒绝 —</small></div>
+      <div class="acceptance-item"><span>已提交窗口</span><strong id="stream-committed">—</strong><small id="stream-pending">在途 —</small></div>
+      <div class="acceptance-item"><span>首次提交 P95</span><strong id="stream-p95">—</strong><small>目标 ≤ 10 秒</small></div>
+      <div class="acceptance-item"><span>派生回补</span><strong id="stream-derivations">—</strong><small id="stream-backfills">待回补 —</small></div>
+    </section>
+    <div class="stream-story" aria-label="讲解顺序"><span>按这个顺序讲解</span>
+      <button data-stream-focus="stream-messages" type="button">② 消息在进入</button><span>→</span>
+      <button data-stream-focus="stream-windows" type="button">③ 窗口在提交</button><span>→</span>
+      <button data-stream-focus="stream-latency" type="button">④ 看延迟</button><span>→</span>
+      <button data-stream-focus="stream-ontology" type="button">⑤ 看后台</button><span>→</span>
+      <button data-stream-focus="stream-acceptance" type="button">① 再下结论</button></div>
+    <section class="panel stream-panel" id="stream-messages">
+      <div class="panel-head"><h2 class="panel-title"><span class="module-number">02</span> 实时消息流</h2><span class="panel-kicker" id="stream-message-count">最近到达的消息</span></div>
+      <div class="message-belt" id="stream-message-belt"><p class="stream-empty">尚无消息。请在终端启动流式模拟或 Redis 消费。</p></div>
+      <div class="stream-footnote" id="stream-message-note">显示入口真实收到的消息时间、来源和船号；不会自动生成演示消息。</div>
+    </section>
+    <section class="panel stream-panel" id="stream-windows">
+      <div class="panel-head"><h2 class="panel-title"><span class="module-number">03</span> 窗口分拣带</h2><span class="panel-kicker" id="stream-window-config">按船舶和事件时间分组</span></div>
+      <div class="window-legend"><span>● 收集中</span><span>● 已封窗 / 排队</span><span>● 处理中</span><span class="good">● 已提交</span><span id="stream-watermark">水位线随事件时间推进</span></div>
+      <div class="window-belt" id="stream-window-belt"><p class="stream-empty">等待第一个窗口。</p></div>
+      <div class="stream-footnote">消息按 [起点, 终点) 分箱；水位线越过终点或空闲超时后封窗。这里只显示实际状态，不模拟封箱或处理。</div>
+    </section>
+    <div class="stream-bottom">
+      <section class="panel stream-panel" id="stream-latency">
+        <div class="panel-head"><h2 class="panel-title"><span class="module-number">04</span> 延迟仪表</h2><span class="panel-kicker">最近 20 个已完成窗口</span></div>
+        <div class="latency-head"><div><span class="latency-caption">消息首次提交 P95</span><div><strong id="stream-p95-large">—</strong><span class="latency-unit">秒</span></div></div>
+          <p>95% 的消息在这个时间内首次入图。<br>包含输入等待、分窗、排队和实际提交。</p></div>
+        <div class="latency-legend"><span class="green-key">窗口内消息最大提交延迟</span><span class="red-key">10 秒目标参考线</span></div>
+        <div id="stream-chart" class="stream-chart" aria-label="窗口最大提交延迟图表"></div>
+        <p class="stream-footnote">折线是每窗最大值，顶部是每条消息首次提交的 P95，两者口径不同。重叠窗口和停流尾部可能超过红线；是否达标以完整汇总为准。</p>
+      </section>
+      <section class="panel stream-panel" id="stream-ontology">
+        <div class="panel-head"><h2 class="panel-title"><span class="module-number">05</span> 后台词典状态</h2><span class="panel-kicker">本体与主流程分开运行</span></div>
+        <div class="dictionary-body"><span class="dictionary-label">主流程使用的已发布本体</span><strong class="dictionary-version" id="stream-ontology-version">—</strong>
+          <div class="dictionary-state" id="stream-ontology-state">等待本体状态</div>
+          <p>后台校验新概念；图谱更新使用已发布版本。需要新增模式的证据先保留，发布后补派生。</p>
+          <div class="dictionary-history" id="stream-ontology-history"></div>
+          <div class="dictionary-proof" id="stream-ontology-proof">后台是否执行及耗时，以真实任务记录为准。</div>
+        </div>
+      </section>
+    </div>
+    <details class="stream-source"><summary>查看数据来源与指标口径</summary><p id="stream-source-path">—</p>
+      <p>本视图只读取报告文件，不会启动、停止或修改流式任务。浏览器每秒读取一次；“暂停刷新”只暂停显示。旧报告显示为历史结果，状态超过 5 秒未更新会提示中断。</p>
+      <p id="stream-metric-note">Redis 从服务器入队时间开始计时，模拟器从消息产生时间开始计时。新增本体的派生完成情况单独展示。</p>
+    </details>
+  </main>
+  <footer class="footer" id="view-footer">业务回放 · 固定案例解释研判闭环 · 运行及校验结果来自本地演示服务</footer>
 </div>
 <script>
 (() => {
@@ -1095,5 +1160,6 @@
   }).catch(() => showAlert("请从演示目录启动本地服务，再打开此页面。"));
 })();
 </script>
+<script src="/stream.js" defer></script>
 </body>
 </html>

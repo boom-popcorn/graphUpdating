@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import shutil
 import tempfile
 import threading
@@ -234,6 +235,74 @@ class AtomicIOTests(unittest.TestCase):
                 list(pool.map(lambda value: write_json(path, value), values))
         self.assertIn(read_json(path), values)
         self.assertEqual(list(self.root.glob("*.tmp")), [])
+
+    def test_replace_retries_sharing_violation_then_publishes_complete_json(self):
+        from mvp.io import os
+        path = self.root / "telemetry.json"
+        write_json(path, {"old": True})
+        replace = os.replace
+        attempts = []
+
+        def temporarily_locked(source, target):
+            attempts.append(source)
+            if len(attempts) <= 2:
+                self.assertEqual(read_json(path), {"old": True})
+                raise PermissionError(13, "WinError 5: reader holds destination")
+            return replace(source, target)
+
+        with patch("mvp.io.os.replace", side_effect=temporarily_locked), patch("mvp.io.time.sleep") as sleep:
+            write_json(path, {"new": [1, 2, 3]})
+        self.assertEqual(len(attempts), 3)
+        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual(read_json(path), {"new": [1, 2, 3]})
+        self.assertEqual(list(self.root.glob("*.tmp")), [])
+
+    def test_persistent_permission_error_is_bounded_and_preserves_business_file(self):
+        path = self.root / "graph.json"
+        write_json(path, {"old": True})
+        with patch("mvp.io.os.replace", side_effect=PermissionError(13, "locked")) as replace, \
+                patch("mvp.io.time.sleep") as sleep:
+            with self.assertRaises(PermissionError):
+                write_json(path, {"new": True})
+        self.assertEqual(replace.call_count, 7)
+        self.assertEqual(sleep.call_count, 6)
+        self.assertEqual(read_json(path), {"old": True})
+        self.assertEqual(list(self.root.glob("*.tmp")), [])
+
+    @unittest.skipUnless(os.name == "nt", "Windows file sharing semantics")
+    def test_real_windows_reader_releases_destination_during_retry(self):
+        from mvp.io import time
+        path = self.root / "telemetry.json"
+        write_json(path, {"old": True})
+        opened = threading.Event()
+        release = threading.Event()
+
+        def reader():
+            with path.open('r', encoding='utf-8') as stream:
+                stream.read()
+                opened.set()
+                release.wait(timeout=2)
+
+        thread = threading.Thread(target=reader)
+        thread.start()
+        try:
+            self.assertTrue(opened.wait(timeout=2))
+            # A real Windows sharing violation, without mocking os.replace.
+            sleep = time.sleep
+
+            def unlock_on_retry(delay):
+                release.set()
+                thread.join(timeout=2)
+                sleep(delay)
+
+            with patch('mvp.io.time.sleep', side_effect=unlock_on_retry):
+                write_json(path, {"new": True})
+            self.assertTrue(release.is_set())
+            self.assertEqual(read_json(path), {"new": True})
+            self.assertEqual(list(self.root.glob('*.tmp')), [])
+        finally:
+            release.set()
+            thread.join(timeout=2)
 
 
 class CLITests(ScenarioTest):

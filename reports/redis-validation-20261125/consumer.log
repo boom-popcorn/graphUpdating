@@ -1,0 +1,11 @@
+{"status": "READY", "stream": "benchmark:redis-validation-20261125", "consumer": "bench-1"}
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\run_stream.py", line 204, in <module>
+    main()
+  File "D:\HZAU\KG\code\code0\run_stream.py", line 200, in main
+    raise SystemExit({"simulate": simulate, "consume": consume, "produce": produce}[args.mode](args))
+  File "D:\HZAU\KG\code\code0\run_stream.py", line 127, in consume
+    entry = broker.read()
+  File "D:\HZAU\KG\code\code0\mvp\redis_stream.py", line 38, in read
+    entry_id, fields = result[0][1][0]
+IndexError: list index out of range

@@ -1,0 +1,26 @@
+test_reuses_mcp_process_rolls_back_and_releases_database (tests.test_streaming.PersistentStreamTests) ... FAIL
+test_pending_recovery_and_dead_letter_before_ack (tests.test_streaming.RedisAdapterTests) ... ok
+test_exact_window_replay_and_conflicting_replay (tests.test_streaming.StreamingTests) ... ok
+test_metrics_include_waiting_and_failed_windows_are_not_acknowledged (tests.test_streaming.StreamingTests) ... ok
+test_multi_subject_sparse_updates_close_only_latest_state (tests.test_streaming.StreamingTests) ... ok
+test_slow_hermit_does_not_block_commit_and_skips_unchanged_schema (tests.test_streaming.StreamingTests) ... ok
+test_text_only_window_preserves_evidence_before_schema_publication (tests.test_streaming.StreamingTests) ... ok
+test_bad_messages_and_configuration_fail_before_buffering (tests.test_streaming.WindowTests) ... ok
+test_duplicate_message_content_is_checked (tests.test_streaming.WindowTests) ... ok
+test_out_of_order_sources_group_by_subject_and_event_time (tests.test_streaming.WindowTests) ... ok
+test_overlap_ack_waits_for_all_windows_and_buffers_are_bounded (tests.test_streaming.WindowTests) ... ok
+test_watermark_and_idle_timeout_do_not_reopen_closed_windows (tests.test_streaming.WindowTests) ... ok
+
+======================================================================
+FAIL: test_reuses_mcp_process_rolls_back_and_releases_database (tests.test_streaming.PersistentStreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\tests\test_streaming.py", line 216, in test_reuses_mcp_process_rolls_back_and_releases_database
+    self.assertEqual(reopened.document, before)
+AssertionError: {'nod[1187 chars]-03'}, {'s': 'V-100', 'p': 'hasPotentialIllega[2729 chars]ne}}} != {'nod[1187 chars]-03'}], 'evidence': {'one': {'id': 'one', 'sou[1443 chars]ne}}}
+Diff is 9231 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.308s
+
+FAILED (failures=1)

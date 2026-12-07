@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\run_stream.py", line 187, in <module>
+    main()
+  File "D:\HZAU\KG\code\code0\run_stream.py", line 183, in main
+    raise SystemExit({"simulate": simulate, "consume": consume, "produce": produce}[args.mode](args))
+  File "D:\HZAU\KG\code\code0\run_stream.py", line 78, in simulate
+    processor.ingest(event, event_id, arrived)
+  File "D:\HZAU\KG\code\code0\mvp\streaming.py", line 271, in ingest
+    if self.windows.add(event):
+  File "D:\HZAU\KG\code\code0\mvp\streaming.py", line 139, in add
+    raise ValueError("late event targets a sealed window")
+ValueError: late event targets a sealed window

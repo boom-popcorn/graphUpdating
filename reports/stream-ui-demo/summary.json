@@ -1,0 +1,54 @@
+{
+  "accepted": 600,
+  "backfilledWindows": 4,
+  "backgroundOntology": [
+    {
+      "durationMs": 2652.7212,
+      "status": "published",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {
+          "baseVersion": true,
+          "classHierarchy": true,
+          "disjointness": true,
+          "domainRangeDeclarations": true,
+          "ruleReferences": true
+        },
+        "consistent": true,
+        "durationMs": 2545.313,
+        "engine": "HermiT",
+        "hermitExecuted": true,
+        "hermitResultUsed": true,
+        "ontologyVersion": "01",
+        "proposalId": "EP-59a75e22cda0e043",
+        "reason": null,
+        "unsatisfiableClasses": [],
+        "violatedConstraints": []
+      }
+    }
+  ],
+  "committedWindows": 40,
+  "completion": "drained",
+  "deferredWindows": 0,
+  "dropped": 0,
+  "failedBackfills": 0,
+  "failedWindows": 0,
+  "generationDurationSeconds": 30.0,
+  "latencySamples": 600,
+  "note": "last 100000 messages, arrival to first committed window; per-window maximums are in metrics.jsonl; Redis includes broker backlog and assumes synchronized clocks",
+  "p95ArrivalToCommitMs": 3201.4695999999994,
+  "pendingMessages": 0,
+  "produced": 600,
+  "received": 600,
+  "rejected": 0,
+  "requestedRate": 20.0,
+  "semanticDerivationComplete": true,
+  "slideSeconds": 2.0,
+  "storage": "memory-with-checkpoint",
+  "subjects": 2,
+  "targetMet": true,
+  "targetMs": 10000,
+  "transport": "paced-in-process",
+  "windowSeconds": 10.0
+}

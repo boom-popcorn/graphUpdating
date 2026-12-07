@@ -1,0 +1,2778 @@
+{
+  "behaviorAfter": {
+    "V-017": {
+      "lastEventTs": 1795594289.739166,
+      "segment": {
+        "alerted": false,
+        "areaId": "A-03",
+        "distanceNm": 0.05500000000000004,
+        "durationSeconds": 16.512447118759155,
+        "end": "2026-11-25T08:11:29.739166+00:00",
+        "evidenceDigest": "a82170cb850e3c36ff4435b9dbce2583aeb8aaca8f2fa7fd02d30095bca17a6b",
+        "firstObservation": {
+          "confidence": 0.95,
+          "id": "sim-1795594273228129900-0",
+          "segmentDistanceNm": 0.001,
+          "source": "AIS",
+          "speedKn": 0.8,
+          "subject": "V-017",
+          "timestamp": "2026-11-25T08:11:13.226719+00:00"
+        },
+        "id": "SEG-fec5a237d4dff4941c404df9",
+        "lastObservation": {
+          "confidence": 0.95,
+          "id": "sim-1795594289739166800-330",
+          "segmentDistanceNm": 0.001,
+          "source": "AIS",
+          "speedKn": 0.8,
+          "subject": "V-017",
+          "timestamp": "2026-11-25T08:11:29.739166+00:00"
+        },
+        "minimumConfidence": 0.95,
+        "sampleCount": 56,
+        "source": "AIS",
+        "speedThreshold": 5,
+        "start": "2026-11-25T08:11:13.226719+00:00",
+        "startTs": 1795594273.226719
+      }
+    },
+    "V-018": {
+      "lastEventTs": 1795594289.880684,
+      "segment": {
+        "alerted": false,
+        "areaId": "A-03",
+        "distanceNm": 0.05500000000000004,
+        "durationSeconds": 16.50213885307312,
+        "end": "2026-11-25T08:11:29.880684+00:00",
+        "evidenceDigest": "946e03d231396b3bf53b1cbf14d4f978eb7939309e4e143a6ee451b7d227e7a3",
+        "firstObservation": {
+          "confidence": 0.95,
+          "id": "sim-1795594273378545700-3",
+          "segmentDistanceNm": 0.001,
+          "source": "AIS",
+          "speedKn": 0.8,
+          "subject": "V-018",
+          "timestamp": "2026-11-25T08:11:13.378545+00:00"
+        },
+        "id": "SEG-57a0fc5f11ff73b741875855",
+        "lastObservation": {
+          "confidence": 0.95,
+          "id": "sim-1795594289880684400-333",
+          "segmentDistanceNm": 0.001,
+          "source": "AIS",
+          "speedKn": 0.8,
+          "subject": "V-018",
+          "timestamp": "2026-11-25T08:11:29.880684+00:00"
+        },
+        "minimumConfidence": 0.95,
+        "sampleCount": 56,
+        "source": "AIS",
+        "speedThreshold": 5,
+        "start": "2026-11-25T08:11:13.378545+00:00",
+        "startTs": 1795594273.378545
+      }
+    }
+  },
+  "delta": {
+    "areaId": "A-03",
+    "areaSensitive": true,
+    "behaviorSegment": {
+      "alerted": false,
+      "areaId": "A-03",
+      "distanceNm": 0.05500000000000004,
+      "durationSeconds": 16.50213885307312,
+      "end": "2026-11-25T08:11:29.880684+00:00",
+      "evidenceDigest": "946e03d231396b3bf53b1cbf14d4f978eb7939309e4e143a6ee451b7d227e7a3",
+      "firstObservation": {
+        "confidence": 0.95,
+        "id": "sim-1795594273378545700-3",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:13.378545+00:00"
+      },
+      "id": "SEG-57a0fc5f11ff73b741875855",
+      "lastObservation": {
+        "confidence": 0.95,
+        "id": "sim-1795594289880684400-333",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.880684+00:00"
+      },
+      "minimumConfidence": 0.95,
+      "sampleCount": 56,
+      "source": "AIS",
+      "speedThreshold": 5,
+      "start": "2026-11-25T08:11:13.378545+00:00",
+      "startTs": 1795594273.378545
+    },
+    "evidence": [
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280033357000-136",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.032836+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280287088300-141",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.287088+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280340438600-142",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.339432+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280584287700-147",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.584287+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280632222400-148",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.632222+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280886362200-153",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.886362+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280932673500-154",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.932673+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281185026000-159",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.185026+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281232661100-160",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.232661+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281477167000-165",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.477167+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281539816200-166",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.539816+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281785085900-171",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.785085+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281832344700-172",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.832344+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282086097000-177",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.086097+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282139152100-178",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.139152+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282381515300-183",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.381515+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282432943900-184",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.432943+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282679506900-189",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.679506+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282740593200-190",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.740593+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282984480100-195",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.984480+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283029221300-196",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.029221+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283287185800-201",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.287185+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283331945900-202",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.331945+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283588970800-207",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.588970+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283632122600-208",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.632122+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283881819500-213",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.881819+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283939001100-214",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.939001+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284187722000-219",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.187722+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284227144400-220",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.227144+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284478557800-225",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.478557+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284532916600-226",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.532916+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284778333600-231",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.778333+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284835968900-232",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.835968+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285083502700-237",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.083502+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285157476500-238",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.157476+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285377640100-243",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.377640+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285436900500-244",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.436900+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285683580000-249",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.683580+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285732450500-250",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.732450+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285987315700-255",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.987315+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286029810400-256",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.029810+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286282694300-261",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.282694+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286332805500-262",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.332805+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286587051500-267",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.587051+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286626809800-268",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.626809+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286884951600-273",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.884951+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286933453900-274",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.933453+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287185605000-279",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.185605+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287223622200-280",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.223622+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287484054400-285",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.484054+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287539069400-286",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.539069+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287779056700-291",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.779056+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287832472900-292",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.832472+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288081484500-297",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.081484+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288129423600-298",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.129423+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288384678900-303",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.384678+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288436719000-304",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.436719+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288681575900-309",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.681575+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288732798400-310",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.732798+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288978399500-315",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.978399+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289036482600-316",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.036482+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289282714400-321",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.282714+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289339572900-322",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.339572+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289585224800-327",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.585224+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289629267000-328",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.629267+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289880684400-333",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.880684+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289941309300-334",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.941309+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280086554400-137",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.086554+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280384953600-143",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.384953+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280687749900-149",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.687749+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280977325400-155",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.977325+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281286896200-161",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.286896+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281585510900-167",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.585510+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281885838400-173",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.885838+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282184758900-179",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.184758+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282485880900-185",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.485880+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282784463300-191",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.784463+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283084944000-197",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.084944+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283377598200-203",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.377598+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283677809500-209",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.677080+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283984715300-215",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.984715+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284287297900-221",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.287297+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284578537500-227",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.578537+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284885392300-233",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.885392+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285185582000-239",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.185582+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285481726700-245",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.481726+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285777351500-251",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.777351+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286090983500-257",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.090983+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286377672100-263",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.377672+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286680909500-269",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.680909+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286978200900-275",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.978200+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287300024700-281",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.300024+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287584537500-287",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.584537+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287880418300-293",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.880418+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288188770200-299",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.188770+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288481815800-305",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.481815+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288778830700-311",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.778830+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289097800700-317",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.097800+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289384704800-323",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.384704+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289680422000-329",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.680422+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289985515500-335",
+        "modality": "text",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.985515+00:00",
+        "type": "TextEvidence"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594273378545700-3",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:13.378545+00:00"
+      }
+    ],
+    "excludedTexts": [],
+    "roundId": "W-83549807aef8b65d5854917c",
+    "states": [
+      {
+        "durationSeconds": 9.908473,
+        "id": "S-W-83549807aef8b65d5854917c",
+        "of": "V-018",
+        "speed": 0.8,
+        "travelDistance": 0.03400000000000002,
+        "unit": "kn",
+        "validFrom": "2026-11-25T08:11:30+00:00",
+        "validTo": null
+      }
+    ],
+    "streamInputDigest": "4bed93f72cb06b2c2f473e419e70eeaa2df7e0aa221b652b4c0c6e293f1a29ec",
+    "streamWindow": {
+      "end": "2026-11-25T08:11:30+00:00",
+      "start": "2026-11-25T08:11:20+00:00"
+    },
+    "temporalEntities": [
+      {
+        "id": "T-W-83549807aef8b65d5854917c",
+        "timestamp": "2026-11-25T08:11:30+00:00"
+      }
+    ],
+    "textCandidates": [],
+    "textFacts": [
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594280086554400-137",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594280384953600-143",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594280687749900-149",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594280977325400-155",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594281286896200-161",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594281585510900-167",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594281885838400-173",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594282184758900-179",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594282485880900-185",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594282784463300-191",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594283084944000-197",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594283377598200-203",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594283677809500-209",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594283984715300-215",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594284287297900-221",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594284578537500-227",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594284885392300-233",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594285185582000-239",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594285481726700-245",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594285777351500-251",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594286090983500-257",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594286377672100-263",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594286680909500-269",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594286978200900-275",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594287300024700-281",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594287584537500-287",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594287880418300-293",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594288188770200-299",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594288481815800-305",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594288778830700-311",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594289097800700-317",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594289384704800-323",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594289680422000-329",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      },
+      {
+        "confidence": 0.95,
+        "evidence": "sim-1795594289985515500-335",
+        "extractor": "regex",
+        "predicate": "reportedSuspicion",
+        "quote": "举报：疑似非法捕捞",
+        "source": "PublicReport",
+        "span": [
+          0,
+          9
+        ],
+        "subject": "V-018",
+        "value": true
+      }
+    ],
+    "textWindow": {
+      "from": "2026-11-25T08:11:20+00:00",
+      "to": "2026-11-25T08:11:30+00:00",
+      "toleranceSeconds": 0
+    },
+    "timestamp": "2026-11-25T08:11:30+00:00",
+    "validFrom": "2026-11-25T08:11:20+00:00",
+    "validTo": "2026-11-25T08:11:30+00:00",
+    "vesselId": "V-018"
+  },
+  "ontologyVersion": "01",
+  "raw": {
+    "areaId": "A-03",
+    "areaSensitive": true,
+    "behaviorSegment": {
+      "alerted": false,
+      "areaId": "A-03",
+      "distanceNm": 0.05500000000000004,
+      "durationSeconds": 16.50213885307312,
+      "end": "2026-11-25T08:11:29.880684+00:00",
+      "evidenceDigest": "946e03d231396b3bf53b1cbf14d4f978eb7939309e4e143a6ee451b7d227e7a3",
+      "firstObservation": {
+        "confidence": 0.95,
+        "id": "sim-1795594273378545700-3",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:13.378545+00:00"
+      },
+      "id": "SEG-57a0fc5f11ff73b741875855",
+      "lastObservation": {
+        "confidence": 0.95,
+        "id": "sim-1795594289880684400-333",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.880684+00:00"
+      },
+      "minimumConfidence": 0.95,
+      "sampleCount": 56,
+      "source": "AIS",
+      "speedThreshold": 5,
+      "start": "2026-11-25T08:11:13.378545+00:00",
+      "startTs": 1795594273.378545
+    },
+    "newStateId": "S-W-83549807aef8b65d5854917c",
+    "observations": [
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280033357000-136",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.032836+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280287088300-141",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.287088+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280340438600-142",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.339432+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280584287700-147",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.584287+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280632222400-148",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.632222+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280886362200-153",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.886362+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280932673500-154",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.932673+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281185026000-159",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.185026+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281232661100-160",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.232661+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281477167000-165",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.477167+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281539816200-166",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.539816+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281785085900-171",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.785085+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281832344700-172",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.832344+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282086097000-177",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.086097+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282139152100-178",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.139152+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282381515300-183",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.381515+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282432943900-184",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.432943+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282679506900-189",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.679506+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282740593200-190",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.740593+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282984480100-195",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.984480+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283029221300-196",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.029221+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283287185800-201",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.287185+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283331945900-202",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.331945+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283588970800-207",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.588970+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283632122600-208",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.632122+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283881819500-213",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.881819+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283939001100-214",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.939001+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284187722000-219",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.187722+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284227144400-220",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.227144+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284478557800-225",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.478557+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284532916600-226",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.532916+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284778333600-231",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.778333+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284835968900-232",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.835968+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285083502700-237",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.083502+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285157476500-238",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.157476+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285377640100-243",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.377640+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285436900500-244",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.436900+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285683580000-249",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.683580+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285732450500-250",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.732450+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285987315700-255",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.987315+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286029810400-256",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.029810+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286282694300-261",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.282694+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286332805500-262",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.332805+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286587051500-267",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.587051+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286626809800-268",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.626809+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286884951600-273",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.884951+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286933453900-274",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.933453+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287185605000-279",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.185605+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287223622200-280",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.223622+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287484054400-285",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.484054+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287539069400-286",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.539069+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287779056700-291",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.779056+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287832472900-292",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.832472+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288081484500-297",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.081484+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288129423600-298",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.129423+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288384678900-303",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.384678+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288436719000-304",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.436719+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288681575900-309",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.681575+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288732798400-310",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.732798+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288978399500-315",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.978399+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289036482600-316",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.036482+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289282714400-321",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.282714+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289339572900-322",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.339572+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289585224800-327",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.585224+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289629267000-328",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.629267+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289880684400-333",
+        "segmentDistanceNm": 0.001,
+        "source": "AIS",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.880684+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289941309300-334",
+        "segmentDistanceNm": 0.001,
+        "source": "Radar",
+        "speedKn": 0.8,
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.941309+00:00"
+      }
+    ],
+    "roundId": "W-83549807aef8b65d5854917c",
+    "streamInputDigest": "4bed93f72cb06b2c2f473e419e70eeaa2df7e0aa221b652b4c0c6e293f1a29ec",
+    "streamWindow": {
+      "end": "2026-11-25T08:11:30+00:00",
+      "start": "2026-11-25T08:11:20+00:00"
+    },
+    "texts": [
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280086554400-137",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.086554+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280384953600-143",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.384953+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280687749900-149",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.687749+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594280977325400-155",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:20.977325+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281286896200-161",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.286896+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281585510900-167",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.585510+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594281885838400-173",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:21.885838+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282184758900-179",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.184758+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282485880900-185",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.485880+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594282784463300-191",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:22.784463+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283084944000-197",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.084944+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283377598200-203",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.377598+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283677809500-209",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.677080+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594283984715300-215",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:23.984715+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284287297900-221",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.287297+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284578537500-227",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.578537+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594284885392300-233",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:24.885392+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285185582000-239",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.185582+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285481726700-245",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.481726+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594285777351500-251",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:25.777351+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286090983500-257",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.090983+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286377672100-263",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.377672+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286680909500-269",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.680909+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594286978200900-275",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:26.978200+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287300024700-281",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.300024+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287584537500-287",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.584537+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594287880418300-293",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:27.880418+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288188770200-299",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.188770+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288481815800-305",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.481815+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594288778830700-311",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:28.778830+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289097800700-317",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.097800+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289384704800-323",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.384704+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289680422000-329",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.680422+00:00"
+      },
+      {
+        "confidence": 0.95,
+        "id": "sim-1795594289985515500-335",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "source": "PublicReport",
+        "span": [
+          0,
+          16
+        ],
+        "subject": "V-018",
+        "timestamp": "2026-11-25T08:11:29.985515+00:00"
+      }
+    ],
+    "vesselId": "V-018"
+  },
+  "status": "complete"
+}

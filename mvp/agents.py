@@ -20,6 +20,8 @@ class SemanticPerceptionAgent:
         self.text_agent = text_agent or TextPerceptionAgent()
 
     def perceive(self, raw: dict[str, Any]) -> dict[str, Any]:
+        if raw.get("streamWindow"):
+            return self._perceive_stream(raw)
         observations = raw["observations"]
         ais = sorted(
             (item for item in observations if item["source"] == "AIS"),
@@ -89,6 +91,46 @@ class SemanticPerceptionAgent:
         return delta
 
 
+    def _perceive_stream(self, raw):
+        """Only inspect this window's increments, including sparse radar/text windows."""
+        window = raw["streamWindow"]
+        observations = sorted(raw["observations"], key=lambda x: _parse_time(x["timestamp"]))
+        moving = [o for o in observations if "speedKn" in o]
+        evidence = deepcopy(observations)
+        states = []
+        if moving:
+            states = [{"id": raw["newStateId"], "of": raw["vesselId"],
+                       "speed": float(moving[-1]["speedKn"]), "unit": "kn",
+                       "travelDistance": sum(float(o.get("segmentDistanceNm", 0)) for o in observations
+                                             if o["source"] == moving[-1]["source"]),
+                       "durationSeconds": (_parse_time(moving[-1]["timestamp"]) -
+                                           _parse_time(moving[0]["timestamp"])).total_seconds(),
+                       "validFrom": window["end"], "validTo": None}]
+        delta = {"roundId": raw["roundId"], "timestamp": window["end"],
+                 "streamInputDigest": raw.get("streamInputDigest"),
+                 "behaviorSegment": deepcopy(raw.get("behaviorSegment")),
+                 "vesselId": raw["vesselId"], "areaId": raw["areaId"],
+                 "areaSensitive": raw["areaSensitive"], "states": states,
+                 "evidence": evidence, "streamWindow": window,
+                 "validFrom": window["start"], "validTo": window["end"],
+                 "temporalEntities": [{"id": "T-" + raw["roundId"], "timestamp": window["end"]}]}
+        text = self.text_agent.perceive(raw.get("texts", []), raw["vesselId"],
+                                       window["start"], window["end"], 0)
+        evidence.extend(text.pop("evidence"))
+        segment = delta.get("behaviorSegment")
+        if segment:
+            known = {e["id"] for e in evidence}
+            for item in (segment["firstObservation"], segment["lastObservation"]):
+                if item["id"] not in known:
+                    endpoint = deepcopy(item)
+                    evidence.append(endpoint)
+                    known.add(item["id"])
+        delta.update(text)
+        from .threat import perceive_threat
+        perceive_threat(raw, delta)
+        return delta
+
+
 class DecisionPlanningAgent:
     name = "decision_planning_agent"
 
@@ -100,6 +142,8 @@ class DecisionPlanningAgent:
         feedback: list[str] | None = None,
         attempt: int = 1,
     ) -> dict[str, Any]:
+        if not delta["states"]:
+            return self._evidence_plan(delta, ontology, graph)
         state = delta["states"][0]
         rule_hits: list[str] = []
         state_type = "UnderWayState"
@@ -120,15 +164,22 @@ class DecisionPlanningAgent:
         rule_3 = ontology.rules.get("R3")
         if risk_matched and rule_3:
             conditions = rule_3["when"]
+            segment = delta.get("behaviorSegment")
             event_created = (
-                state["durationSeconds"] > conditions["durationSecondsGreaterThan"]
-                and state["travelDistance"] < conditions["travelDistanceLessThan"]
+                (segment["durationSeconds"] if segment else state["durationSeconds"]) > conditions["durationSecondsGreaterThan"]
+                and (segment["distanceNm"] if segment else state["travelDistance"]) < conditions["travelDistanceLessThan"]
             )
+            if delta.get("streamWindow"):
+                event_created = bool(segment) and not segment["alerted"] and (
+                    segment["durationSeconds"] >= conditions["durationSecondsGreaterThan"]
+                    and segment["distanceNm"] < conditions["travelDistanceLessThan"])
             if event_created:
                 rule_hits.append("R3")
 
         state_id = state["id"]
-        event_id = "E-017" if event_created else None
+        event_id = ("E-" + delta["roundId"] if delta.get("streamWindow") else "E-017") if event_created else None
+        if event_created and delta.get("behaviorSegment"):
+            event_id = "E-" + delta["behaviorSegment"]["id"]
         created = [{
             "id": state_id,
             "type": state_type,
@@ -143,7 +194,11 @@ class DecisionPlanningAgent:
         assert_types = [{"id": state_id, "type": state_type}]
         relations = [{"s": delta["vesselId"], "p": "hasState", "o": state_id}]
         evidence = []
-        expected = [delta["vesselId"], delta["areaId"], "S-017-0", state_id]
+        closes = self._stream_closes(delta, graph) if delta.get("streamWindow") else [{"id": "S-017-0", "validTo": state["validFrom"]}]
+        expected = [delta["vesselId"], delta["areaId"], state_id] + [c["id"] for c in closes]
+        if delta.get("streamWindow"):
+            self._stream_entities(delta, graph, created, assert_types)
+            relations.append({"s": delta["vesselId"], "p": "locatedIn", "o": delta["areaId"]})
         if risk_matched:
             relations.append({"s": delta["vesselId"], "p": "hasPotentialIllegalActivity", "o": delta["areaId"]})
         if event_created:
@@ -153,6 +208,14 @@ class DecisionPlanningAgent:
                 "properties": {"reviewStatus": "pending", "confidence": round(min(item["confidence"] for item in delta["evidence"]), 3)},
             })
             assert_types.append({"id": event_id, "type": "SuspectedIllegalFishingActivity"})
+            if delta.get("behaviorSegment"):
+                segment = delta["behaviorSegment"]
+                created[-1]["properties"].update(
+                    segmentId=segment["id"], segmentStart=segment["start"], segmentEnd=segment["end"],
+                    durationSeconds=segment["durationSeconds"], travelDistance=segment["distanceNm"],
+                    observationCount=segment["sampleCount"], evidenceDigest=segment["evidenceDigest"],
+                    confidence=segment["minimumConfidence"],
+                    evidenceSummary="segment endpoints plus chained digest of unique chronological observations")
             relations.extend([
                 {"s": event_id, "p": "hasSubject", "o": delta["vesselId"]},
                 {"s": event_id, "p": "hasObject", "o": delta["areaId"]},
@@ -167,6 +230,7 @@ class DecisionPlanningAgent:
         from .threat import extend_plan
         threat_summary = extend_plan(delta, ontology, created, assert_types, relations, evidence, expected, rule_hits)
         return {
+            **({"streamInputDigest": delta["streamInputDigest"]} if delta.get("streamWindow") else {}),
             "threatSummary": threat_summary,
             "planId": f"P-{delta['vesselId']}-{delta['roundId']}",
             "baseOntologyVersion": ontology.version,
@@ -175,7 +239,7 @@ class DecisionPlanningAgent:
             "ruleHits": rule_hits,
             "textSummary": text_summary,
             "textFacts": deepcopy(delta.get("textFacts", [])),
-            "closeStates": [{"id": "S-017-0", "validTo": state["validFrom"]}],
+            "closeStates": closes,
             "createIndividuals": created,
             "assertTypes": assert_types,
             "assertRelations": relations,
@@ -186,6 +250,38 @@ class DecisionPlanningAgent:
         }
 
     @staticmethod
+    def _stream_closes(delta, graph):
+        nodes = graph.get("nodes", {})
+        return [{"id": r["o"], "validTo": delta["states"][0]["validFrom"]}
+                for r in graph.get("relations", [])
+                if r["s"] == delta["vesselId"] and r["p"] == "hasState"
+                and r["o"] != delta["states"][0]["id"]
+                and nodes.get(r["o"], {}).get("validTo", nodes.get(r["o"], {}).get("properties", {}).get("validTo")) is None]
+
+    @staticmethod
+    def _stream_entities(delta, graph, created, types):
+        for entity, kind in ((delta["vesselId"], "FishingVessel"), (delta["areaId"], "SensitiveArea")):
+            if entity not in graph.get("nodes", {}):
+                created.append({"id": entity, "type": kind, "properties": {}})
+                types.append({"id": entity, "type": kind})
+
+    def _evidence_plan(self, delta, ontology, graph):
+        created, types, relations, attachments, hits = [], [], [], [], []
+        expected = [delta["vesselId"], delta["areaId"]]
+        self._stream_entities(delta, graph, created, types)
+        summary = self._plan_text(delta, ontology, created, types, relations, attachments,
+                                  expected, hits, None, None)
+        from .threat import extend_plan
+        threat = extend_plan(delta, ontology, created, types, relations, attachments, expected, hits)
+        return {"planId": f"P-{delta['vesselId']}-{delta['roundId']}", "baseOntologyVersion": ontology.version,
+                "streamInputDigest": delta.get("streamInputDigest"),
+                "replanAttempt": 1, "ruleHits": hits, "textSummary": summary, "threatSummary": threat,
+                "textFacts": deepcopy(delta.get("textFacts", [])), "closeStates": [],
+                "createIndividuals": created, "assertTypes": types, "assertRelations": relations,
+                "attachEvidence": attachments, "evidenceRecords": delta["evidence"],
+                "temporalValues": delta["temporalEntities"], "expectedSubgraph": expected}
+
+    @staticmethod
     def _plan_text(delta, ontology, created, assert_types, relations, attachments,
                    expected, hits, main_event, state_type):
         from hashlib import sha256
@@ -194,6 +290,11 @@ class DecisionPlanningAgent:
         records = [item for item in delta["evidence"] if item.get("modality") == "text"]
         if not records:
             return {}
+        if delta.get("streamWindow"):
+            from .text import TEXT_CLASSES, TEXT_RELATIONS
+            if not set(TEXT_CLASSES).issubset(ontology.classes) or not set(TEXT_RELATIONS).issubset(ontology.object_properties):
+                return {"deferred": True, "reason": "text schema pending background publication",
+                        "textEvidenceCount": len(records)}
         def select(predicate, condition=lambda value: True):
             return [f for f in facts if f["predicate"] == predicate and condition(f["value"])]
         def add_node(node_id, class_id, properties, extra_types=()):

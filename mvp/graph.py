@@ -61,6 +61,10 @@ class MCPToolbox:
     def _execute_plan(self, plan, fail_after_operations=None):
         mutation_keys = ("closeStates", "createIndividuals", "assertTypes", "assertRelations", "attachEvidence",
                          "evidenceRecords", "temporalValues", "textFacts", "expectedSubgraph")
+        if "streamInputDigest" in plan:
+            mutation_keys += ("streamInputDigest",)
+        if "derivationUpdates" in plan:
+            mutation_keys += ("derivationUpdates",)
         digest = hashlib.sha256(json.dumps({key: plan.get(key, []) for key in mutation_keys},
                                           sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
         applied = self.graph.document.setdefault("appliedPlans", {})
@@ -91,7 +95,7 @@ class MCPToolbox:
             for evidence in plan.get("evidenceRecords", []):
                 evidence_id = evidence["id"]
                 previous = staged.setdefault("evidence", {}).get(evidence_id)
-                if previous is not None and previous != evidence:
+                if previous is not None and {k: v for k, v in previous.items() if k not in {"derivationStatus", "derivations"}} != evidence:
                     raise ToolExecutionError(f"evidence ID {evidence_id} already has different content")
                 if previous is None:
                     staged["evidence"][evidence_id] = deepcopy(evidence)
@@ -159,8 +163,19 @@ class MCPToolbox:
                     staged.setdefault("provenance", []).append(provenance)
                     record("attachEvidence", event=attachment["event"], evidence=attachment["evidence"])
 
+            for update in plan.get("derivationUpdates", []):
+                evidence = staged.get("evidence", {}).get(update["evidenceId"])
+                if evidence is None or update["status"] not in {"pending", "complete"}:
+                    raise ToolExecutionError("invalid evidence derivation update")
+                evidence.setdefault("derivations", {})[update["roundId"]] = {
+                    "status": update["status"], "ontologyVersion": update["ontologyVersion"]}
+                evidence["derivationStatus"] = ("pending" if any(d["status"] == "pending"
+                    for d in evidence["derivations"].values()) else "complete")
+                record("recordDerivation", **update)
+
             commit_number = len(staged.setdefault("commits", [])) + 1
             result = {
+                "streamInputDigest": plan.get("streamInputDigest"),
                 "planId": plan["planId"],
                 "planDigest": digest,
                 "commitId": f"C-{commit_number:04d}",

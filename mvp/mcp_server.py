@@ -110,6 +110,8 @@ class Server:
             if name == "executePlan":
                 toolbox = MCPToolbox(self.graph)
                 result = {"execution": toolbox.execute_plan(args["plan"], args.get("failAfterOperations")), "audit": toolbox.audit}
+                if self.graph.keep_open:
+                    result["snapshot"] = self.graph.snapshot()
             elif name == "queryState":
                 result = {"vesselId": args["vesselId"], "states": self.graph.query_state(args["vesselId"])}
             elif name == "getSubgraph":
@@ -117,6 +119,8 @@ class Server:
             else:
                 result = ActionExecutionAgent(self.graph, OntologyModel(args["ontology"])).record_review(
                     args["eventId"], args["status"], args["reason"])
+            if self.graph.keep_open:
+                result.setdefault("snapshot", self.graph.snapshot())
             return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}], "isError": False}
         except Exception as exc:
             return {"content": [{"type": "text", "text": str(exc)}], "isError": True}
@@ -125,10 +129,12 @@ class Server:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset-dir", required=True)
+    parser.add_argument("--keep-open", action="store_true", help="Keep the Jena bridge alive for a streaming client")
     args = parser.parse_args()
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
-    server = Server(JenaGraphStore(read_json(ROOT / "data" / "initial_graph.json"), args.dataset_dir))
+    server = Server(JenaGraphStore(read_json(ROOT / "data" / "initial_graph.json"), args.dataset_dir,
+                                  keep_open=args.keep_open))
     for line in sys.stdin:
         request = None
         try:
@@ -144,6 +150,7 @@ def main():
             response = {"jsonrpc": "2.0", "id": request.get("id") if isinstance(request, dict) else None,
                         "error": {"code": code, "message": str(exc)}}
         print(json.dumps(response, ensure_ascii=False), flush=True)
+    server.graph.close()
 
 
 if __name__ == "__main__":

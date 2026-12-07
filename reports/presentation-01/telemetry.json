@@ -1,0 +1,372 @@
+{
+  "activeWindows": [],
+  "configuration": {
+    "latenessSeconds": 1.0,
+    "slideSeconds": 2.0,
+    "windowSeconds": 10.0
+  },
+  "ontology": {
+    "busy": false,
+    "history": [
+      {
+        "durationMs": 1053.1991999999998,
+        "status": "published",
+        "validation": {
+          "cacheHit": false,
+          "cachedDurationMs": null,
+          "checks": {
+            "baseVersion": true,
+            "classHierarchy": true,
+            "disjointness": true,
+            "domainRangeDeclarations": true,
+            "ruleReferences": true
+          },
+          "consistent": true,
+          "durationMs": 981.016,
+          "engine": "HermiT",
+          "hermitExecuted": true,
+          "hermitResultUsed": true,
+          "ontologyVersion": "01",
+          "proposalId": "EP-92ba2ce37c9b7028",
+          "reason": null,
+          "unsatisfiableClasses": [],
+          "violatedConstraints": []
+        }
+      }
+    ],
+    "version": "01"
+  },
+  "recentMessages": [
+    {
+      "id": "sim-1796624292905197500-1760",
+      "receivedAt": "2026-12-07T06:18:12.920173+00:00",
+      "source": "Text",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:12.905197+00:00"
+    },
+    {
+      "id": "sim-1796624292940356400-1761",
+      "receivedAt": "2026-12-07T06:18:12.956830+00:00",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:12.940356+00:00"
+    },
+    {
+      "id": "sim-1796624292971608500-1762",
+      "receivedAt": "2026-12-07T06:18:12.989857+00:00",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:12.971608+00:00"
+    },
+    {
+      "id": "sim-1796624293001855200-1763",
+      "receivedAt": "2026-12-07T06:18:13.003946+00:00",
+      "source": "Text",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.001855+00:00"
+    },
+    {
+      "id": "sim-1796624293028924400-1764",
+      "receivedAt": "2026-12-07T06:18:13.028924+00:00",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.028924+00:00"
+    },
+    {
+      "id": "sim-1796624293091516000-1765",
+      "receivedAt": "2026-12-07T06:18:13.123408+00:00",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.091516+00:00"
+    },
+    {
+      "id": "sim-1796624293122589900-1766",
+      "receivedAt": "2026-12-07T06:18:13.123408+00:00",
+      "source": "Text",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.122589+00:00"
+    },
+    {
+      "id": "sim-1796624293137477200-1767",
+      "receivedAt": "2026-12-07T06:18:13.161103+00:00",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.137477+00:00"
+    },
+    {
+      "id": "sim-1796624293191104000-1768",
+      "receivedAt": "2026-12-07T06:18:13.191104+00:00",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.191104+00:00"
+    },
+    {
+      "id": "sim-1796624293213615400-1769",
+      "receivedAt": "2026-12-07T06:18:13.244057+00:00",
+      "source": "Text",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.213615+00:00"
+    },
+    {
+      "id": "sim-1796624293244057800-1770",
+      "receivedAt": "2026-12-07T06:18:13.244057+00:00",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.244057+00:00"
+    },
+    {
+      "id": "sim-1796624293274623000-1771",
+      "receivedAt": "2026-12-07T06:18:13.275607+00:00",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.274623+00:00"
+    },
+    {
+      "id": "sim-1796624293304645900-1772",
+      "receivedAt": "2026-12-07T06:18:13.304645+00:00",
+      "source": "Text",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.304645+00:00"
+    },
+    {
+      "id": "sim-1796624293330104600-1773",
+      "receivedAt": "2026-12-07T06:18:13.330104+00:00",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.330104+00:00"
+    },
+    {
+      "id": "sim-1796624293377208300-1774",
+      "receivedAt": "2026-12-07T06:18:13.377614+00:00",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.377208+00:00"
+    },
+    {
+      "id": "sim-1796624293407621700-1775",
+      "receivedAt": "2026-12-07T06:18:13.407621+00:00",
+      "source": "Text",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.407621+00:00"
+    },
+    {
+      "id": "sim-1796624293429261200-1776",
+      "receivedAt": "2026-12-07T06:18:13.478664+00:00",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.429261+00:00"
+    },
+    {
+      "id": "sim-1796624293463088500-1777",
+      "receivedAt": "2026-12-07T06:18:13.478664+00:00",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.463088+00:00"
+    },
+    {
+      "id": "sim-1796624293513812300-1778",
+      "receivedAt": "2026-12-07T06:18:13.530253+00:00",
+      "source": "Text",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.513812+00:00"
+    },
+    {
+      "id": "sim-1796624293530253200-1779",
+      "receivedAt": "2026-12-07T06:18:13.530253+00:00",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.530253+00:00"
+    },
+    {
+      "id": "sim-1796624293576842200-1780",
+      "receivedAt": "2026-12-07T06:18:13.607473+00:00",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.576842+00:00"
+    },
+    {
+      "id": "sim-1796624293623568200-1781",
+      "receivedAt": "2026-12-07T06:18:13.697176+00:00",
+      "source": "Text",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.623568+00:00"
+    },
+    {
+      "id": "sim-1796624293638505300-1782",
+      "receivedAt": "2026-12-07T06:18:13.697176+00:00",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.638505+00:00"
+    },
+    {
+      "id": "sim-1796624293679021700-1783",
+      "receivedAt": "2026-12-07T06:18:13.697176+00:00",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.679021+00:00"
+    },
+    {
+      "id": "sim-1796624293709487000-1784",
+      "receivedAt": "2026-12-07T06:18:13.861472+00:00",
+      "source": "Text",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.709487+00:00"
+    },
+    {
+      "id": "sim-1796624293737598100-1785",
+      "receivedAt": "2026-12-07T06:18:13.861472+00:00",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.737598+00:00"
+    },
+    {
+      "id": "sim-1796624293768103100-1786",
+      "receivedAt": "2026-12-07T06:18:13.861472+00:00",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.768103+00:00"
+    },
+    {
+      "id": "sim-1796624293815153900-1787",
+      "receivedAt": "2026-12-07T06:18:13.861472+00:00",
+      "source": "Text",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:13.815153+00:00"
+    },
+    {
+      "id": "sim-1796624293845208200-1788",
+      "receivedAt": "2026-12-07T06:18:13.861472+00:00",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.845208+00:00"
+    },
+    {
+      "id": "sim-1796624293890861400-1789",
+      "receivedAt": "2026-12-07T06:18:13.890861+00:00",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.890861+00:00"
+    },
+    {
+      "id": "sim-1796624293933742200-1790",
+      "receivedAt": "2026-12-07T06:18:13.934407+00:00",
+      "source": "Text",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:13.933742+00:00"
+    },
+    {
+      "id": "sim-1796624293933742200-1791",
+      "receivedAt": "2026-12-07T06:18:13.934407+00:00",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.933742+00:00"
+    },
+    {
+      "id": "sim-1796624293979638400-1792",
+      "receivedAt": "2026-12-07T06:18:13.979638+00:00",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:13.979638+00:00"
+    },
+    {
+      "id": "sim-1796624294010261900-1793",
+      "receivedAt": "2026-12-07T06:18:14.011274+00:00",
+      "source": "Text",
+      "subject": "V-017",
+      "timestamp": "2026-12-07T06:18:14.010261+00:00"
+    },
+    {
+      "id": "sim-1796624294044513900-1794",
+      "receivedAt": "2026-12-07T06:18:14.055166+00:00",
+      "source": "AIS",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:14.044513+00:00"
+    },
+    {
+      "id": "sim-1796624294075342400-1795",
+      "receivedAt": "2026-12-07T06:18:14.075342+00:00",
+      "source": "Radar",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:14.075342+00:00"
+    },
+    {
+      "id": "sim-1796624294106301100-1796",
+      "receivedAt": "2026-12-07T06:18:14.106301+00:00",
+      "source": "Text",
+      "subject": "V-018",
+      "timestamp": "2026-12-07T06:18:14.106301+00:00"
+    },
+    {
+      "id": "sim-1796624294140113900-1797",
+      "receivedAt": "2026-12-07T06:18:14.140759+00:00",
+      "source": "AIS",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:14.140113+00:00"
+    },
+    {
+      "id": "sim-1796624294177729100-1798",
+      "receivedAt": "2026-12-07T06:18:14.195082+00:00",
+      "source": "Radar",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:14.177729+00:00"
+    },
+    {
+      "id": "sim-1796624294208705100-1799",
+      "receivedAt": "2026-12-07T06:18:14.210571+00:00",
+      "source": "Text",
+      "subject": "V-019",
+      "timestamp": "2026-12-07T06:18:14.208705+00:00"
+    }
+  ],
+  "runId": "e4f08ee6e8b342879e8769ccb4100795",
+  "startedAt": "2026-12-07T06:17:14.229163+00:00",
+  "state": "completed",
+  "summary": {
+    "accepted": 1800,
+    "backfilledWindows": 3,
+    "backgroundOntology": [
+      {
+        "durationMs": 1053.1991999999998,
+        "status": "published",
+        "validation": {
+          "cacheHit": false,
+          "cachedDurationMs": null,
+          "checks": {
+            "baseVersion": true,
+            "classHierarchy": true,
+            "disjointness": true,
+            "domainRangeDeclarations": true,
+            "ruleReferences": true
+          },
+          "consistent": true,
+          "durationMs": 981.016,
+          "engine": "HermiT",
+          "hermitExecuted": true,
+          "hermitResultUsed": true,
+          "ontologyVersion": "01",
+          "proposalId": "EP-92ba2ce37c9b7028",
+          "reason": null,
+          "unsatisfiableClasses": [],
+          "violatedConstraints": []
+        }
+      }
+    ],
+    "committedWindows": 105,
+    "deferredWindows": 0,
+    "failedBackfills": 0,
+    "failedWindows": 0,
+    "latencySamples": 1800,
+    "note": "last 100000 messages, arrival to first committed window; per-window maximums are in metrics.jsonl; Redis includes broker backlog and assumes synchronized clocks",
+    "p95ArrivalToCommitMs": 3681.213400000004,
+    "pendingMessages": 0,
+    "received": 1800,
+    "rejected": 0,
+    "semanticDerivationComplete": true,
+    "storage": "memory-with-checkpoint",
+    "targetMet": true,
+    "targetMs": 10000,
+    "transport": "paced-in-process"
+  },
+  "telemetryWriteFailures": 0,
+  "updatedAt": "2026-12-07T06:18:31.339102+00:00"
+}

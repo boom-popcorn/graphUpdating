@@ -1,0 +1,229 @@
+{
+  "assertRelations": [
+    {
+      "o": "A-03",
+      "p": "locatedIn",
+      "s": "V-018"
+    },
+    {
+      "o": "A-03",
+      "p": "hasPotentialIllegalActivity",
+      "s": "V-018"
+    }
+  ],
+  "assertTypes": [
+    {
+      "id": "sim-1795594273482804100-5",
+      "type": "TextEvidence"
+    },
+    {
+      "id": "sim-1795594273784658200-11",
+      "type": "TextEvidence"
+    }
+  ],
+  "attachEvidence": [],
+  "baseOntologyVersion": "01",
+  "closeStates": [],
+  "createIndividuals": [
+    {
+      "id": "sim-1795594273482804100-5",
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-25T08:11:13.482804+00:00"
+      },
+      "type": "TextEvidence"
+    },
+    {
+      "id": "sim-1795594273784658200-11",
+      "properties": {
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "reportedSuspicion": true,
+        "textSource": "PublicReport",
+        "timestamp": "2026-11-25T08:11:13.784658+00:00"
+      },
+      "type": "TextEvidence"
+    }
+  ],
+  "derivationUpdates": [
+    {
+      "evidenceId": "sim-1795594273378545700-3",
+      "ontologyVersion": "01",
+      "roundId": "W-b812fe9249b377e3c6200bde",
+      "status": "complete"
+    },
+    {
+      "evidenceId": "sim-1795594273437348900-4",
+      "ontologyVersion": "01",
+      "roundId": "W-b812fe9249b377e3c6200bde",
+      "status": "complete"
+    },
+    {
+      "evidenceId": "sim-1795594273684977600-9",
+      "ontologyVersion": "01",
+      "roundId": "W-b812fe9249b377e3c6200bde",
+      "status": "complete"
+    },
+    {
+      "evidenceId": "sim-1795594273739741500-10",
+      "ontologyVersion": "01",
+      "roundId": "W-b812fe9249b377e3c6200bde",
+      "status": "complete"
+    },
+    {
+      "evidenceId": "sim-1795594273977106400-15",
+      "ontologyVersion": "01",
+      "roundId": "W-b812fe9249b377e3c6200bde",
+      "status": "complete"
+    },
+    {
+      "evidenceId": "sim-1795594273482804100-5",
+      "ontologyVersion": "01",
+      "roundId": "W-b812fe9249b377e3c6200bde",
+      "status": "complete"
+    },
+    {
+      "evidenceId": "sim-1795594273784658200-11",
+      "ontologyVersion": "01",
+      "roundId": "W-b812fe9249b377e3c6200bde",
+      "status": "complete"
+    }
+  ],
+  "evidenceRecords": [
+    {
+      "confidence": 0.95,
+      "id": "sim-1795594273378545700-3",
+      "segmentDistanceNm": 0.001,
+      "source": "AIS",
+      "speedKn": 0.8,
+      "subject": "V-018",
+      "timestamp": "2026-11-25T08:11:13.378545+00:00"
+    },
+    {
+      "confidence": 0.95,
+      "id": "sim-1795594273437348900-4",
+      "segmentDistanceNm": 0.001,
+      "source": "Radar",
+      "speedKn": 0.8,
+      "subject": "V-018",
+      "timestamp": "2026-11-25T08:11:13.437348+00:00"
+    },
+    {
+      "confidence": 0.95,
+      "id": "sim-1795594273684977600-9",
+      "segmentDistanceNm": 0.001,
+      "source": "AIS",
+      "speedKn": 0.8,
+      "subject": "V-018",
+      "timestamp": "2026-11-25T08:11:13.684977+00:00"
+    },
+    {
+      "confidence": 0.95,
+      "id": "sim-1795594273739741500-10",
+      "segmentDistanceNm": 0.001,
+      "source": "Radar",
+      "speedKn": 0.8,
+      "subject": "V-018",
+      "timestamp": "2026-11-25T08:11:13.739741+00:00"
+    },
+    {
+      "confidence": 0.95,
+      "id": "sim-1795594273977106400-15",
+      "segmentDistanceNm": 0.001,
+      "source": "AIS",
+      "speedKn": 0.8,
+      "subject": "V-018",
+      "timestamp": "2026-11-25T08:11:13.977106+00:00"
+    },
+    {
+      "confidence": 0.95,
+      "id": "sim-1795594273482804100-5",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-25T08:11:13.482804+00:00",
+      "type": "TextEvidence"
+    },
+    {
+      "confidence": 0.95,
+      "id": "sim-1795594273784658200-11",
+      "modality": "text",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "source": "PublicReport",
+      "span": [
+        0,
+        16
+      ],
+      "subject": "V-018",
+      "timestamp": "2026-11-25T08:11:13.784658+00:00",
+      "type": "TextEvidence"
+    }
+  ],
+  "expectedSubgraph": [
+    "V-018",
+    "A-03",
+    "S-W-b812fe9249b377e3c6200bde",
+    "S-W-aaa6d533c6588767b278aca9",
+    "sim-1795594273482804100-5",
+    "sim-1795594273784658200-11"
+  ],
+  "planId": "P-V-018-W-b812fe9249b377e3c6200bde-DERIVE-v01",
+  "replanAttempt": 1,
+  "replanFeedback": [],
+  "ruleHits": [
+    "R1",
+    "R2"
+  ],
+  "streamInputDigest": "fcbffc3ab5dd2054b0778c4d37abbaaf82fedfe018851715d218be4bd7415f10",
+  "temporalValues": [
+    {
+      "id": "T-W-b812fe9249b377e3c6200bde",
+      "timestamp": "2026-11-25T08:11:14+00:00"
+    }
+  ],
+  "textFacts": [
+    {
+      "confidence": 0.95,
+      "evidence": "sim-1795594273482804100-5",
+      "extractor": "regex",
+      "predicate": "reportedSuspicion",
+      "quote": "举报：疑似非法捕捞",
+      "source": "PublicReport",
+      "span": [
+        0,
+        9
+      ],
+      "subject": "V-018",
+      "value": true
+    },
+    {
+      "confidence": 0.95,
+      "evidence": "sim-1795594273784658200-11",
+      "extractor": "regex",
+      "predicate": "reportedSuspicion",
+      "quote": "举报：疑似非法捕捞",
+      "source": "PublicReport",
+      "span": [
+        0,
+        9
+      ],
+      "subject": "V-018",
+      "value": true
+    }
+  ],
+  "textSummary": {
+    "events": [],
+    "labels": [],
+    "textEvidenceCount": 2,
+    "trajectoryEvidenceCount": 5
+  },
+  "threatSummary": {}
+}

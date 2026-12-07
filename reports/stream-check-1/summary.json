@@ -1,0 +1,49 @@
+{
+  "accepted": 240,
+  "backgroundOntology": [
+    {
+      "durationMs": 762.492,
+      "status": "published",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {
+          "baseVersion": true,
+          "classHierarchy": true,
+          "disjointness": true,
+          "domainRangeDeclarations": true,
+          "ruleReferences": true
+        },
+        "consistent": true,
+        "durationMs": 721.206,
+        "engine": "HermiT",
+        "hermitExecuted": true,
+        "hermitResultUsed": true,
+        "ontologyVersion": "01",
+        "proposalId": "EP-92ba2ce37c9b7028",
+        "reason": null,
+        "unsatisfiableClasses": [],
+        "violatedConstraints": []
+      }
+    }
+  ],
+  "committedWindows": 4,
+  "completion": "drained",
+  "failedWindows": 0,
+  "generationDurationSeconds": 12.0,
+  "latencySamples": 240,
+  "note": "last 100000 message-window commits; overlapping windows count each message again; consumer receipt excludes broker backlog",
+  "p95ArrivalToCommitMs": 9401.514000000001,
+  "pendingMessages": 0,
+  "produced": 240,
+  "received": 240,
+  "rejected": 0,
+  "requestedRate": 20.0,
+  "slideSeconds": 10.0,
+  "storage": "memory-with-checkpoint",
+  "subjects": 2,
+  "targetMet": true,
+  "targetMs": 10000,
+  "transport": "paced-in-process",
+  "windowSeconds": 10.0
+}

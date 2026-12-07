@@ -68,6 +68,9 @@ def perceive_threat(raw, delta):
 
 
 def extend_plan(delta, ontology, created, types, relations, attachments, expected, hits):
+    if delta.get("streamWindow") and (not set(CLASSES).issubset(ontology.classes)
+                                      or not set(RELATIONS).issubset(ontology.object_properties)):
+        return {}
     if not delta.get("enableThreatAssessment"):
         return {}
     prefix = f"{delta['vesselId']}-{delta['roundId']}"

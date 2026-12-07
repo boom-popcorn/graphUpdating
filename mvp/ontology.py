@@ -432,6 +432,12 @@ class OntologyAgent:
             if "Event" in ontology.inferred_types(types_by_id.get(item["id"], set()))
         }
         evidence_by_id = {item["id"]: item for item in delta.get("evidence", [])}
+        for update in plan.get("derivationUpdates", []):
+            if (update.get("evidenceId") not in evidence_by_id or update.get("roundId") != delta.get("roundId")
+                    or update.get("status") not in {"pending", "complete"}
+                    or update.get("ontologyVersion") != ontology.version):
+                started_checks["provenanceCheck"] = False
+                suggestions.append("derive only this round's evidence against the validated ontology version")
         registered_evidence = dict(graph.get("evidence", {}))
         registered_evidence.update({item["id"]: item for item in plan.get("evidenceRecords", [])})
         if plan.get("textFacts", []) != delta.get("textFacts", []):

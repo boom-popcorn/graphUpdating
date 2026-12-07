@@ -1,0 +1,62 @@
+{
+  "accepted": 1800,
+  "backfilledWindows": 1,
+  "backgroundOntology": [
+    {
+      "durationMs": 1062.2113000000004,
+      "status": "published",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {
+          "baseVersion": true,
+          "classHierarchy": true,
+          "disjointness": true,
+          "domainRangeDeclarations": true,
+          "ruleReferences": true
+        },
+        "consistent": true,
+        "durationMs": 1038.84,
+        "engine": "HermiT",
+        "hermitExecuted": true,
+        "hermitResultUsed": true,
+        "ontologyVersion": "01",
+        "proposalId": "EP-59a75e22cda0e043",
+        "reason": null,
+        "unsatisfiableClasses": [],
+        "violatedConstraints": []
+      }
+    }
+  ],
+  "brokerDeadLetters": 0,
+  "brokerEntries": 1800,
+  "brokerPending": 0,
+  "committedWindows": 105,
+  "completion": "duration-elapsed",
+  "consumer": "bench-1",
+  "deferredWindows": 0,
+  "elapsedSeconds": 89.24115619999999,
+  "failedBackfills": 0,
+  "failedWindows": 0,
+  "group": "benchmark",
+  "latencySamples": 1800,
+  "latenessSeconds": 1.0,
+  "note": "last 100000 messages, arrival to first committed window; per-window maximums are in metrics.jsonl; Redis includes broker backlog and assumes synchronized clocks",
+  "p95ArrivalToCommitMs": 4270.5813000000035,
+  "pendingMessages": 0,
+  "produced": 1800,
+  "producerDurationSeconds": 60.0,
+  "received": 1800,
+  "redisVersion": "5.0.14.1",
+  "rejected": 0,
+  "requestedRate": 30.0,
+  "semanticDerivationComplete": true,
+  "slideSeconds": 2.0,
+  "storage": "jena-tdb2",
+  "stream": "benchmark:redis-validation-20261125-r2",
+  "subjects": 3,
+  "targetMet": true,
+  "targetMs": 10000,
+  "transport": "redis-streams",
+  "windowSeconds": 10.0
+}

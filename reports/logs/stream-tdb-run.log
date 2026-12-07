@@ -1,0 +1,49 @@
+{
+  "received": 179,
+  "accepted": 179,
+  "rejected": 0,
+  "committedWindows": 21,
+  "failedWindows": 0,
+  "latencySamples": 895,
+  "p95ArrivalToCommitMs": 66377.7103,
+  "targetMs": 10000,
+  "targetMet": false,
+  "pendingMessages": 0,
+  "backgroundOntology": [
+    {
+      "status": "published",
+      "validation": {
+        "proposalId": "EP-92ba2ce37c9b7028",
+        "consistent": true,
+        "engine": "HermiT",
+        "hermitExecuted": true,
+        "hermitResultUsed": true,
+        "cacheHit": false,
+        "checks": {
+          "baseVersion": true,
+          "classHierarchy": true,
+          "domainRangeDeclarations": true,
+          "ruleReferences": true,
+          "disjointness": true
+        },
+        "unsatisfiableClasses": [],
+        "violatedConstraints": [],
+        "reason": null,
+        "durationMs": 1307.046,
+        "cachedDurationMs": null,
+        "ontologyVersion": "01"
+      },
+      "durationMs": 1334.7170999999998
+    }
+  ],
+  "note": "last 100000 message-window commits; overlapping windows count each message again; Redis latency includes broker backlog and assumes synchronized broker/consumer clocks",
+  "transport": "paced-in-process",
+  "requestedRate": 30.0,
+  "produced": 179,
+  "generationDurationSeconds": 20.0,
+  "subjects": 3,
+  "windowSeconds": 10.0,
+  "slideSeconds": 2.0,
+  "storage": "jena-tdb2",
+  "completion": "drained"
+}

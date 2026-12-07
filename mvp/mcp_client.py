@@ -78,6 +78,7 @@ class MCPClientToolbox:
         finally:
             self.graph.refresh()
 
+
     def record_review(self, event_id, status, reason, ontology):
         if ontology is None:
             raise ValueError("an ontology model is required for event review")
@@ -86,3 +87,88 @@ class MCPClientToolbox:
                                                "ontology": ontology.document})
         finally:
             self.graph.refresh()
+
+class PersistentMCPClientToolbox(MCPClientToolbox):
+    """One stdio session and Java owner for the streaming process lifetime.
+
+    The server returns the transaction's snapshot, avoiding a second Java process
+    trying to open its locked TDB2 directory. Errors leave broker input pending.
+    """
+
+    def __init__(self, graph):
+        super().__init__(graph)
+        self.process = None
+        self.errors = None
+        self.sequence = 0
+
+    def _request(self, method, params):
+        self.sequence += 1
+        self.process.stdin.write(json.dumps({"jsonrpc": "2.0", "id": self.sequence,
+                                            "method": method, "params": params}, ensure_ascii=False) + "\n")
+        self.process.stdin.flush()
+        line = self.process.stdout.readline()
+        if not line:
+            self.errors.seek(0)
+            raise ToolExecutionError("persistent MCP server exited: " + self.errors.read().decode("utf-8", "replace")[-3000:])
+        response = json.loads(line)
+        if response.get("id") != self.sequence or "error" in response:
+            raise ToolExecutionError(str(response))
+        return response["result"]
+
+    def call(self, name, arguments):
+        if self.process is None:
+            self.errors = tempfile.TemporaryFile()
+            self.process = subprocess.Popen([sys.executable, "-m", "mvp.mcp_server", "--dataset-dir",
+                                             str(self.graph.dataset_dir), "--keep-open"],
+                                            cwd=str(Path(__file__).resolve().parents[1]), stdin=subprocess.PIPE,
+                                            stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding="utf-8",
+                                            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+            initializing = True
+        else:
+            initializing = False
+        timer = Timer(120, self.process.kill)
+        timer.daemon = True
+        timer.start()
+        try:
+            if initializing:
+                result = self._request("initialize", {"protocolVersion": "2024-11-05", "capabilities": {},
+                                                       "clientInfo": {"name": "maritime-stream", "version": "1.0.0"}})
+                if result.get("protocolVersion") != "2024-11-05":
+                    raise ToolExecutionError("MCP initialization failed")
+                self.process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+                self.process.stdin.flush()
+            payload = self._request("tools/call", {"name": name, "arguments": arguments})
+            if payload.get("isError") or not payload.get("content"):
+                raise ToolExecutionError(str(payload))
+            return json.loads(payload["content"][0]["text"])
+        finally:
+            timer.cancel()
+
+    def execute_plan(self, plan, fail_after_operations=None):
+        self.audit = []
+        result = self.call("executePlan", {"plan": plan, "failAfterOperations": fail_after_operations})
+        self.audit = result["audit"]
+        self.graph.document = result["snapshot"]
+        return result["execution"]
+
+    def close(self):
+        if self.process is not None:
+            try:
+                self.process.stdin.close()
+                self.process.wait(timeout=15)
+            except (OSError, subprocess.TimeoutExpired):
+                self.process.kill()
+                self.process.wait()
+            finally:
+                self.process.stdout.close()
+                self.errors.close()
+                self.process = None
+
+
+    def record_review(self, event_id, status, reason, ontology):
+        if ontology is None:
+            raise ValueError("an ontology model is required for event review")
+        result = self.call("recordReview", {"eventId": event_id, "status": status, "reason": reason,
+                                             "ontology": ontology.document})
+        self.graph.document = result.pop("snapshot")
+        return result

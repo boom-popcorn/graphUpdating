@@ -1,0 +1,26 @@
+test_overlap_switch_idle_area_and_distance_accounting (tests.test_streaming.BehaviorTests) ... ok
+{"status": "READY", "stream": "test", "consumer": "test"}
+test_duration_stops_reading_but_drains_windows_jobs_and_acks (tests.test_streaming.ConsumerDrainTests) ... ok
+test_reuses_mcp_process_rolls_back_and_releases_database (tests.test_streaming.PersistentStreamTests) ... ok
+test_pending_recovery_and_dead_letter_before_ack (tests.test_streaming.RedisAdapterTests) ... ok
+test_backfill_failure_keeps_pending_and_retry_commits_on_same_writer (tests.test_streaming.StreamingTests) ... ok
+test_cross_window_r3_at_600_seconds_emits_once_and_snapshot_restores (tests.test_streaming.StreamingTests) ... ok
+test_exact_window_replay_and_conflicting_replay (tests.test_streaming.StreamingTests) ... ok
+test_failed_round_does_not_advance_behavior (tests.test_streaming.StreamingTests) ... ok
+test_legacy_schema_backfill_is_versioned_idempotent_and_does_not_change_state (tests.test_streaming.StreamingTests) ... ok
+test_metrics_include_waiting_and_failed_windows_are_not_acknowledged (tests.test_streaming.StreamingTests) ... ok
+test_multi_subject_sparse_updates_close_only_latest_state (tests.test_streaming.StreamingTests) ... ok
+test_publication_during_perception_still_marks_pinned_old_version_pending (tests.test_streaming.StreamingTests) ... ok
+test_slow_hermit_does_not_block_commit_and_skips_unchanged_schema (tests.test_streaming.StreamingTests) ... ok
+test_text_only_window_preserves_evidence_before_schema_publication (tests.test_streaming.StreamingTests) ... ok
+test_bad_messages_and_configuration_fail_before_buffering (tests.test_streaming.WindowTests) ... ok
+test_duplicate_message_content_is_checked (tests.test_streaming.WindowTests) ... ok
+test_idle_deadline_extends_from_latest_arrival_even_for_old_event_time (tests.test_streaming.WindowTests) ... ok
+test_out_of_order_sources_group_by_subject_and_event_time (tests.test_streaming.WindowTests) ... ok
+test_overlap_ack_waits_for_all_windows_and_buffers_are_bounded (tests.test_streaming.WindowTests) ... ok
+test_watermark_and_idle_timeout_do_not_reopen_closed_windows (tests.test_streaming.WindowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 8.490s
+
+OK

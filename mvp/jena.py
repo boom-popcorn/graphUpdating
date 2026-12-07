@@ -1,7 +1,7 @@
 """Embedded Jena TDB2 adapter; native write transactions cover read/check/write."""
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from copy import deepcopy
 import json
 import os
@@ -67,10 +67,12 @@ class JenaBridge:
 
 
 class JenaGraphStore(GraphStore):
-    def __init__(self, document, dataset_dir):
+    def __init__(self, document, dataset_dir, keep_open=False):
         super().__init__(document)
         self.dataset_dir = Path(dataset_dir).resolve()
         self.fuseki_url = os.environ.get("MARITIME_FUSEKI_URL", "").rstrip("/")
+        self.keep_open = keep_open
+        self._persistent_bridge = None
         with self._lock, self._bridge() as bridge:
             bridge.call("begin")
             existing = bridge.call("read")["document"]
@@ -81,7 +83,18 @@ class JenaGraphStore(GraphStore):
                 self.document = existing
 
     def _bridge(self):
+        if self.keep_open:
+            if self._persistent_bridge is None:
+                self._persistent_bridge = (FusekiBridge(self.dataset_dir, self.fuseki_url) if self.fuseki_url
+                                           else JenaBridge(self.dataset_dir))
+            return nullcontext(self._persistent_bridge)
         return FusekiBridge(self.dataset_dir, self.fuseki_url) if self.fuseki_url else JenaBridge(self.dataset_dir)
+
+    def close(self):
+        if self._persistent_bridge is not None:
+            if hasattr(self._persistent_bridge, "close"):
+                self._persistent_bridge.close()
+            self._persistent_bridge = None
 
     def refresh(self):
         with self._lock, self._bridge() as bridge:

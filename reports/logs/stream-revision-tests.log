@@ -1,0 +1,58 @@
+test_reuses_mcp_process_rolls_back_and_releases_database (tests.test_streaming.PersistentStreamTests) ... ok
+test_pending_recovery_and_dead_letter_before_ack (tests.test_streaming.RedisAdapterTests) ... ok
+test_exact_window_replay_and_conflicting_replay (tests.test_streaming.StreamingTests) ... ok
+test_metrics_include_waiting_and_failed_windows_are_not_acknowledged (tests.test_streaming.StreamingTests) ... ok
+test_multi_subject_sparse_updates_close_only_latest_state (tests.test_streaming.StreamingTests) ... ok
+test_slow_hermit_does_not_block_commit_and_skips_unchanged_schema (tests.test_streaming.StreamingTests) ... ok
+test_text_only_window_preserves_evidence_before_schema_publication (tests.test_streaming.StreamingTests) ... ERROR
+test_bad_messages_and_configuration_fail_before_buffering (tests.test_streaming.WindowTests) ... ok
+test_duplicate_message_content_is_checked (tests.test_streaming.WindowTests) ... ok
+test_out_of_order_sources_group_by_subject_and_event_time (tests.test_streaming.WindowTests) ... ok
+test_overlap_ack_waits_for_all_windows_and_buffers_are_bounded (tests.test_streaming.WindowTests) ... ok
+test_watermark_and_idle_timeout_do_not_reopen_closed_windows (tests.test_streaming.WindowTests) ... FAIL
+test_duplicate_collision_and_malformed_records_fail (tests.test_text.TextExtractionTests) ... ok
+test_llm_adapter_candidates_are_grounded_and_do_not_enter_rules (tests.test_text.TextExtractionTests) ... ok
+test_sources_window_and_grounded_spans (tests.test_text.TextExtractionTests) ... ok
+test_span_limits_extraction_and_negations_do_not_assert_positive_facts (tests.test_text.TextExtractionTests) ... ok
+test_tolerance_boundaries_and_timezone_normalization (tests.test_text.TextExtractionTests) ... ok
+test_wrong_subject_excluded_and_zero_tolerance_respected (tests.test_text.TextExtractionTests) ... ok
+test_cli_exports_02_from_published_01_and_removes_stale_versions (tests.test_text.TextIntegrationTests) ... FAIL
+test_cli_text_option_exports_report_and_evidence_snapshot (tests.test_text.TextIntegrationTests) ... ok
+test_fused_round_reasoner_rules_events_and_eleven_main_evidence_links (tests.test_text.TextIntegrationTests) ... ok
+test_minimal_declaration_and_visual_annotation_create_identity_conflict (tests.test_text.TextIntegrationTests) ... ok
+test_missing_text_provenance_and_mutated_facts_are_rejected (tests.test_text.TextIntegrationTests) ... ok
+test_negative_rule_conditions_and_source_scoping (tests.test_text.TextIntegrationTests) ... ok
+test_playback_text_session_writes_only_at_step_seven (tests.test_text.TextIntegrationTests) ... ok
+test_r5_thresholds_and_responded_calls_are_not_mixed (tests.test_text.TextIntegrationTests) ... ok
+test_r6_requires_sensitive_loitering_and_candidate_and_caps_confidence (tests.test_text.TextIntegrationTests) ... ok
+test_text_modes_reject_replan_and_roll_back_with_no_partial_writes (tests.test_text.TextIntegrationTests) ... ok
+test_text_ontology_can_follow_existing_trajectory_version (tests.test_text.TextIntegrationTests) ... ok
+
+======================================================================
+ERROR: test_text_only_window_preserves_evidence_before_schema_publication (tests.test_streaming.StreamingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\tests\test_streaming.py", line 149, in test_text_only_window_preserves_evidence_before_schema_publication
+    self.assertTrue(report["updatePlan"]["textSummary"]["deferred"])
+KeyError: 'deferred'
+
+======================================================================
+FAIL: test_watermark_and_idle_timeout_do_not_reopen_closed_windows (tests.test_streaming.WindowTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\tests\test_streaming.py", line 51, in test_watermark_and_idle_timeout_do_not_reopen_closed_windows
+    self.assertEqual(len(windows.ready(now=10)), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_cli_exports_02_from_published_01_and_removes_stale_versions (tests.test_text.TextIntegrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\tests\test_text.py", line 274, in test_cli_exports_02_from_published_01_and_removes_stale_versions
+    self.assertNotIn("TextEvidence", read_json(first / "ontology" / "01" / "ontology.json")["classes"])
+AssertionError: 'TextEvidence' unexpectedly found in {'CommunicationAnomaly': 'Event', 'CommunicationEndpoint': 'TemporalEntity', 'CommunicationEvent': 'Event', 'DeclarationStatement': 'TextEvidence', 'Device': None, 'Env': None, 'Event': 'TemporalEntity', 'FishingEvent': 'Event', 'FishingVessel': 'Plat', 'IdentityConflict': 'Event', 'Image': None, 'InspectionObservation': 'TextEvidence', 'Instant': None, 'LoiteringState': 'State', 'Plat': None, 'SensitiveArea': 'Env', 'State': 'TemporalEntity', 'SuspectedIllegalFishingActivity': 'FishingEvent', 'TemporalEntity': None, 'TextEvidence': 'TemporalEntity', 'UnderWayState': 'State', 'VHFCallEvent': 'Event', 'Video': None}
+
+----------------------------------------------------------------------
+Ran 29 tests in 8.727s
+
+FAILED (failures=2, errors=1)
