@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本体提案复审</title>
+<style>
+body{margin:0;background:#f2f5f8;color:#182b3c;font:16px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px}h1{margin-bottom:4px}a{color:#126586}section{background:white;border:1px solid #d6e0e8;border-radius:12px;padding:20px;margin:18px 0}button,select,input,textarea{font:inherit;padding:9px;border:1px solid #abbcca;border-radius:6px;max-width:100%;box-sizing:border-box}button{background:#176380;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:14px;font-size:13px}textarea{width:100%;min-height:260px;font-family:monospace}#message{white-space:pre-wrap;color:#933}label{display:block}details{margin:12px 0}.hint{color:#516779}#queue button{margin:5px}input{min-width:220px}h2{font-size:20px}
+</style></head><body><main>
+<a href="/">← 返回业务与流式视图</a><h1>本体提案复审</h1>
+<p class="hint">候选生成 → 结构校验 / HermiT → 专家复审 → 发布。此页使用独立本体目录；模型没有发布权限。</p>
+<section><h2>生成候选提案</h2><div class="row">
+<select id="scenario" aria-label="模式变化案例"><option value="communication">新增通信字段</option><option value="identity">新增身份矛盾规则</option><option value="units">字段单位变化 m/s → kn</option></select>
+<select id="provider" aria-label="生成来源"><option value="fixture">离线固定候选（不调用模型）</option><option value="model">已配置的真实模型</option></select>
+<label><input id="conflict" type="checkbox" style="min-width:0"> 首轮注入 HermiT 冲突（仅离线）</label><button id="generate">生成并校验</button></div>
+<details><summary>DeltaSemantics（真实模型输入，可编辑）</summary><textarea id="delta">{"source":"CommunicationMonitor","changes":[{"field":"encryptedFrequency","datatype":"decimal","unit":"Hz"}]}</textarea></details>
+<p id="message" role="status" aria-live="polite"></p></section>
+<section><div class="row"><h2>提案队列</h2><button id="refresh">刷新</button><span id="version"></span></div><div id="queue"></div></section>
+<section id="detail" hidden><h2 id="title"></h2><p id="status"></p>
+<details open><summary>验证与修复历史 / HermiT 报告</summary><pre id="attempts"></pre></details>
+<details open><summary>影响范围与回滚策略</summary><pre id="impact"></pre></details>
+<details><summary>算子 diff（对当前版本的新增项）</summary><pre id="diff"></pre></details>
+<label for="document">候选 JSON（专家修改后需重新校验，再确认发布）</label><textarea id="document"></textarea>
+<div class="row"><input id="reviewer" placeholder="专家姓名 / 标识" aria-label="专家标识"><input id="reason" placeholder="复审理由（必填）" aria-label="复审理由"></div>
+<div class="row" style="margin-top:14px"><button data-review="modified">保存修改并重验</button><button data-review="approved">确认并发布已保存候选</button><button data-review="rejected">拒绝提案</button></div>
+<details><summary>复审记录</summary><pre id="reviews"></pre></details></section>
+<section><h2>五类演化算子</h2><pre id="operators"></pre><p class="hint">本轮支持新增声明与单位映射。规则与动作是待接入业务执行器的声明草稿，不会自动运行模型生成的规则或执行外部告警。已有版本及原始证据保留。</p></section>
+</main><script src="/evolution.js"></script></body></html>

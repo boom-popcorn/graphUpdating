@@ -1,0 +1,185 @@
+{
+  "actionBindings": {},
+  "changeLog": {
+    "newClasses": [],
+    "newDataProperties": [
+      "encryptedFrequency"
+    ],
+    "newObjectProperties": [],
+    "newRules": [],
+    "operators": [
+      {
+        "datatype": "decimal",
+        "id": "encryptedFrequency",
+        "kind": "data"
+      },
+      {
+        "datatype": "decimal",
+        "domain": "Event",
+        "id": "encryptedFrequency",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "Hz"
+      },
+      {
+        "conversion": "identity",
+        "id": "frequencyMapping",
+        "kind": "mapping",
+        "sourceField": "encryptedFrequency",
+        "sourceUnit": "Hz",
+        "target": "encryptedFrequency",
+        "targetUnit": "Hz"
+      }
+    ],
+    "validationEngine": "HermiT"
+  },
+  "classes": {
+    "Device": null,
+    "Env": null,
+    "Event": "TemporalEntity",
+    "FishingEvent": "Event",
+    "FishingVessel": "Plat",
+    "Image": null,
+    "Instant": null,
+    "LoiteringState": "State",
+    "Plat": null,
+    "SensitiveArea": "Env",
+    "State": "TemporalEntity",
+    "TemporalEntity": null,
+    "UnderWayState": "State",
+    "Video": null
+  },
+  "createdAt": "2026-12-07T07:25:27.652135+00:00",
+  "dataProperties": {
+    "coordinate": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "deviceNumber": {
+      "datatype": "string",
+      "domain": "Device"
+    },
+    "durationSeconds": {
+      "datatype": "integer",
+      "domain": "State",
+      "unit": "s"
+    },
+    "encryptedFrequency": {
+      "datatype": "decimal",
+      "domain": "Event",
+      "unit": "Hz"
+    },
+    "speed": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "kn"
+    },
+    "timestamp": {
+      "datatype": "dateTime",
+      "domain": "Instant"
+    },
+    "travelDistance": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "nm"
+    },
+    "vesselType": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "weather": {
+      "datatype": "string",
+      "domain": "Env"
+    }
+  },
+  "disjointClasses": [
+    [
+      "State",
+      "Env"
+    ]
+  ],
+  "expertReview": {
+    "reason": "好",
+    "reviewer": "茶包糊",
+    "status": "approved",
+    "timestamp": "2026-12-07T07:25:26.765097+00:00"
+  },
+  "inputFields": {
+    "encryptedFrequency": {
+      "datatype": "decimal",
+      "id": "encryptedFrequency"
+    }
+  },
+  "objectProperties": {
+    "dependsOn": {
+      "domain": "State",
+      "range": "Env"
+    },
+    "hasDevice": {
+      "domain": "Plat",
+      "range": "Device"
+    },
+    "hasImage": {
+      "domain": "Event",
+      "range": "Image"
+    },
+    "hasInstant": {
+      "domain": "TemporalEntity",
+      "range": "Instant"
+    },
+    "hasObject": {
+      "domain": "Event",
+      "range": "Env"
+    },
+    "hasState": {
+      "domain": "Plat",
+      "range": "State"
+    },
+    "hasSubject": {
+      "domain": "Event",
+      "range": "Plat"
+    },
+    "hasVideo": {
+      "domain": "Event",
+      "range": "Video"
+    },
+    "isEmitterOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "isReceiverOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "locatedIn": {
+      "domain": "Plat",
+      "range": "Env"
+    }
+  },
+  "parentVersion": "00",
+  "proposalId": "EP-5f1cabe0698e4ccb8e89cfc58e17c51c",
+  "rules": {
+    "R1": {
+      "id": "R1",
+      "name": "low_speed_loitering_state",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -> LoiteringState(?s)",
+      "then": {
+        "stateType": "LoiteringState"
+      },
+      "when": {
+        "speedLessThan": 5
+      }
+    }
+  },
+  "semanticMappings": {
+    "frequencyMapping": {
+      "conversion": "identity",
+      "id": "frequencyMapping",
+      "sourceField": "encryptedFrequency",
+      "sourceUnit": "Hz",
+      "target": "encryptedFrequency",
+      "targetUnit": "Hz"
+    }
+  },
+  "versionId": "01"
+}

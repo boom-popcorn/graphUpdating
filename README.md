@@ -248,7 +248,7 @@ python run_stream.py produce --redis-url redis://127.0.0.1:6379/0 --stream marit
 
 低速行为段按船舶累计，使用 `lastEventTs` 过滤已处理观测，避免重叠窗口重复累计。AIS 优先、雷达回退；高速、敏感区或速度阈值变化、区域变化、来源切换或观测空闲超时会重新起段。行为段满足已发布的 R2/R3、累计时间达到600秒且航程小于0.5海里时触发一次 R3，同段后续窗口不重复告警。静态案例仍使用严格大于600秒的条件。行为状态保存于内存和 `stream_runtime/behavior.json`，不作为 TDB2 中的独立计时状态。
 
-初始本体 `ontology/00/` 已声明固定文本模式及 R4–R6。尚未发布的新模式先保留原始证据和文本事实，并标记派生状态；新本体通过 HermiT 校验发布后，由同一个图谱 writer 的低优先级任务回补派生事件和关系。回补计划带本体版本、可幂等重放，不重建或关闭历史状态。失败时保留待回补状态并记录结果。
+初始本体 `ontology/00/` 只包含基础模式及 R1；文本模式及 R4–R6 在首次出现文本证据时生成扩展。尚未发布的新模式先保留原始证据和文本事实，并标记派生状态；新本体通过 HermiT 校验发布后，由同一个图谱 writer 的低优先级任务回补派生事件和关系。回补计划带本体版本、可幂等重放，不重建或关闭历史状态。失败时保留待回补状态并记录结果。
 
 ### 消费确认与运行边界
 
@@ -338,6 +338,75 @@ WHERE {
 
 事件复核状态为 `pending`、`confirmed`、`rejected`；本体专家评审状态为 `pending`、`approved`、`rejected`。人工复核不自动训练模型或调整规则。HermiT 校验通过不代表专家批准；专家拒绝也不会自动删除已发布本体或已有事件。
 
+## 大模型候选提案与发布前复审
+
+新增独立演化工作流，对应优化文档《6 大模型驱动的本体演化》。模型只产生 JSON 算子序列，服务完成结构校验、引用/单位校验和 HermiT 检查后进入复审队列；只有专家确认才发布新版本。模型不能直接修改文件、执行脚本或发布本体。原有案例与流式规则演化保持原来的自动发布路径，不经过此队列；已有的 `/api/ontology-review` 是发布后的记录，与新流程不同。
+
+### 页面演示
+
+```powershell
+python -m pip install -r requirements-evolution.txt
+$env:JAVA = 'C:\Program Files\Java\jdk-17\bin\java.exe'
+$env:MARITIME_EVOLUTION_DIR = 'storage/evolution-review'
+python -m mvp.web_server
+```
+
+打开 [本体提案复审](http://127.0.0.1:8765/ontology-proposals)，或点击首页新增入口：
+
+1. 选择“新增通信字段”“新增身份矛盾规则”或“字段单位变化”。默认使用明确标识的离线固定候选，不调用大模型。
+2. 可勾选“首轮注入 HermiT 冲突”。查看第一轮的拒绝报告和第二轮的修复结果；通过后状态为 `PENDING_REVIEW`，当前版本仍不变。
+3. 查看提案 JSON、算子 diff、影响范围和完整验证历史，填写专家标识及理由。可保存修改并重新校验、拒绝，或确认已保存的候选并发布。
+4. 确认后状态为 `PUBLISHED`，新版本才成为当前版本。失败达到默认3次总尝试上限后为 `NEEDS_HUMAN`，保留失败记录供人工修改或拒绝。
+
+| 案例 | 生成的候选内容 | 可验证结果 |
+| --- | --- | --- |
+| `communication` | 加密通信频率字段、Event 数据属性、Hz 映射 | 数据/本体/映射共同版本化 |
+| `identity` | 身份矛盾候选事件、标志属性、SWRL 草稿、人工复核动作绑定 | 本体/规则/动作引用校验和专家门禁 |
+| `units` | `speedMps` 输入字段及 `m/s → kn` 映射 | 保留本体规范单位 kn；发布后可显式调用转换接口 |
+
+同一案例发布后再次提交会因重复声明被拦截；重复演示用新目录。多个提案基于同一版本生成时，第一个发布后，其他旧基版本提案必须重新生成。影响分析保守列出全部输入图谱节点，不代表生产级精确依赖分析。
+
+### 命令行与单位转换
+
+```powershell
+# 仅创建候选，不发布；输出中包含 EP-... 提案 ID
+python run_evolution.py propose --scenario communication --conflict
+python run_evolution.py list
+
+# 将 EP-... 替换为实际提案 ID
+python run_evolution.py review EP-... --status approved --reviewer '专家姓名' --reason '核对领域、单位和影响后确认'
+
+# 其余两个案例：每次生成后均需单独复审
+python run_evolution.py propose --scenario identity
+python run_evolution.py propose --scenario units
+
+# units 提案获批后，使用实际 JSON 文件，例如 {"speedMps": 5.144444444444445}
+python run_evolution.py normalize --input data\speed-input.json
+```
+
+`--state-dir` 是全局参数，放在子命令前，例如 `python run_evolution.py --state-dir storage/evolution-02 propose --scenario units`。修改候选使用 `review ... --status modified --document <候选JSON文件> --reviewer ... --reason ...`，成功后仍需另行批准。`normalize` 输出 `raw`、`normalized` 和 `ontologyVersion`；上述速度约为10 kn，不回写原始输入。
+
+### 接入真实模型
+
+```powershell
+$env:MARITIME_LLM_URL = 'http://127.0.0.1:8000/v1/chat/completions'
+$env:MARITIME_LLM_MODEL = '实际模型名称'
+# 远端服务按需要设置 MARITIME_LLM_API_KEY；不要把密钥写进项目文件
+python run_evolution.py propose --provider model --delta data\delta-semantics.json
+```
+
+端点须支持 Chat Completions 和 `response_format.type=json_schema`；URL 为完整接口地址，支持 HTTPS 或 localhost HTTP。`--delta` 是实际 DeltaSemantics JSON 对象。服务以少样本提示发送当前本体（包含类/属性/规则）、DeltaSemantics、JSON Schema、三个算子示例及此前的 `violatedConstraints` / `unsatisfiableClasses`；模型返回结果必须再次通过本地 JSON Schema 校验。单次 HTTP 超时60秒，默认最多3次候选尝试，可通过 CLI `--max-attempts` 或 API `maxAttempts` 配置1–5次。传输/服务故障直接报错，不会发布。网页使用服务进程继承的相同配置，选择“已配置的真实模型”才发送请求。
+
+### 算子、状态及能力边界
+
+五类算子登记在 `mvp/evolution.py` 的 `OPERATORS`，每类列明输入输出、前置条件、影响分析和回滚策略。当前支持新增输入字段、新增类/对象属性/数据属性、新增规则草稿、受限动作绑定和字段单位映射。每个候选是完整算子序列，整体通过校验后才能进入队列。
+
+状态位于 `<演化目录>/proposals/EP-....json`；发布版本、Turtle、验证报告及索引位于 `<演化目录>/ontology/`。记录保留模型来源、DeltaSemantics、输入图谱快照、每轮候选/验证、专家修改历史、变更日志及发布意图。审核与发布之间异常时，可用相同提案再次批准以完成原已批准的发布。旧本体版本保留，发布前不写业务图谱。
+
+此目录是独立实验本体库，不会自动替换业务回放、流式任务或 Fuseki 的本体。应用采用单进程锁；同一演化目录请只由一个网页服务或 CLI 进程写入。专家标识由用户填写，仍属受控本机原型，未接入身份认证。
+
+HermiT 检查 OWL 类、属性和输入图谱断言的一致性及不可满足类；SWRL 当前以草稿标签序列化，另做谓词引用检查，不代表 HermiT 执行了这些规则或证明了业务结论。新增规则/动作绑定不会自动接入现有 Python 业务规划器。映射有可调用的 `EvolutionService.normalize()` / CLI，但尚未自动用于 Redis 入口。修改/停用/删除、映射拆分/合并、历史图谱迁移及生产级回滚仍待后续扩展。本轮验证使用离线候选和真实 HermiT，真实模型适配器使用模拟 HTTP 测试，未调用外部模型。
+
 ## 配置与接口
 
 ### 环境变量
@@ -363,6 +432,9 @@ WHERE {
 | `POST /api/run` | 运行案例；参数为 `mode`、`includeText`、`scenario` |
 | `POST /api/review` | 事件复核；参数为 `eventId`、`status`、`reason` |
 | `POST /api/ontology-review` | 本体评审；参数为 `version`、`status`、`reviewer`、`reason` |
+| `GET /api/evolution` | 独立候选队列、当前发布版本及五类算子说明 |
+| `POST /api/evolution/propose` | 生成并校验候选；`provider=fixture/model`、`scenario`、`deltaSemantics`、`conflict`、`maxAttempts` |
+| `POST /api/evolution/review` | 发布前复审；`id`、`status=approved/modified/rejected`、`reviewer`、`reason`；修改时带 `document` |
 
 网页场景标识为 `narrative`、`disguised`、`insufficient`。参数错误返回 400；尚无可复核案例返回 409；基础设施错误返回 500。流式接口缺少报告时返回空状态，并忽略 JSONL 未写完的尾行。
 
@@ -384,7 +456,15 @@ python -m mvp.mcp_server --dataset-dir storage\fuseki-01
 
 内置客户端会自动启动和管理 MCP 子进程；独立启动可用于外部工具集成。访问 Fuseki 时，服务进程还需继承 `MARITIME_FUSEKI_URL`。
 
-服务使用 MCP `2024-11-05`、UTF-8 换行分隔 JSON-RPC 2.0。提供 `executePlan`、`queryState`、`getSubgraph` 和 `recordReview` 工具；标准输出为协议消息，诊断写入标准错误。
+服务使用 MCP `2024-11-05`、UTF-8 换行分隔 JSON-RPC 2.0。默认提供 `executePlan`、`queryState`、`getSubgraph` 和 `recordReview` 工具；标准输出为协议消息，诊断写入标准错误。
+
+阶段 1 的本体演化工具通过独立状态目录启用，避免影响旧客户端：
+
+```powershell
+python -m mvp.mcp_server --dataset-dir storage\fuseki-01 --evolution-dir storage\evolution-mcp-01
+```
+
+启用后，模型可发现并调用 `listOntology`、`listOperators`、`getProposal`、`generateCandidate` 和 `checkConsistency`。`generateCandidate` 只保存候选提案，`checkConsistency` 独立执行本地 JSON Schema 与 HermiT 检查；它们都不会发布本体。人工复审流程可在受控进程中额外传入 `--allow-admin-tools`，此时 `publishApproved` 仍不会出现在模型的 `tools/list` 中。项目根目录 `skills/` 下的五份 Markdown 文件分别描述对象/关系、SWRL、演化算子、行动层和复审门禁，可作为 Hermes 的 Skills 文档挂载。
 
 ## 输入、报告与状态目录
 
@@ -452,6 +532,8 @@ python benchmark_redis.py --redis-url redis://127.0.0.1:6379/0 --duration 60 --r
 ```text
 code0/
 ├── run_demo.py                 # 案例命令行入口
+├── run_evolution.py            # 候选演化、复审发布与显式单位转换
+├── requirements-evolution.txt # JSON Schema校验依赖
 ├── run_stream.py               # 流式模拟、Redis生产与消费
 ├── benchmark_redis.py          # Redis至TDB2链路压测
 ├── requirements-stream.txt    # Redis可选依赖
@@ -460,6 +542,7 @@ code0/
 │   ├── harness.py              # 处理流程调度
 │   ├── agents.py               # 语义感知与更新规划
 │   ├── ontology.py             # 本体、HermiT校验与版本管理
+│   ├── evolution.py            # 模型适配、算子序列、修复循环和发布前复审
 │   ├── graph.py                # 图谱计划、事务和幂等
 │   ├── streaming.py            # 时间窗口、后台演化、回补和运行指标
 │   ├── behavior.py             # 跨窗口低速行为段
@@ -503,6 +586,8 @@ python -m unittest discover -s tests -v
 
 测试覆盖文本证据对齐、本体一致性、规则和计划校验、事务回滚、幂等、人工复核、时间窗口、迟到消息、跨窗口行为段、派生回补、消费排空、前端状态接口及 Windows 文件占用；另含真实 HermiT、TDB2、MCP 和 Fuseki 集成。Fuseki 测试使用临时数据目录和独立端口。缺少 Jena JAR 时相关集成项会跳过，请检查测试输出。
 
+2026-12-07 本轮验证：全量115项测试通过（含新增9项候选演化测试），日志见 [evolution-regression-20261207.log](reports/logs/evolution-regression-20261207.log)。额外通过三个案例的 CLI 生成/批准/重启读取及单位转换验收；浏览器实测通信字段案例的 HermiT 拒绝、修复、待审和模拟专家发布流程。模型 HTTP 请求格式与校验反馈使用模拟响应测试，未配置或调用真实外部模型。
+
 | 现象 | 检查方式 |
 | --- | --- |
 | Java 或 JAR 不可用 | 检查 `JAVA_HOME` / `JAVA`，重新运行相应构建脚本 |
@@ -521,7 +606,7 @@ python -m unittest discover -s tests -v
 
 ## 范围与限制
 
-- 感知和本体更新以规则驱动为主；LLM 是扩展接口，项目不包含模型训练。
+- 感知与原有业务更新以规则驱动为主；独立演化提案链路已提供可配置模型 HTTP 适配器，默认离线演示。项目不包含模型训练。
 - 光电识别结果作为文本标注输入；盘旋、折返和静止等行为模式由上游提供，不直接基于原始坐标训练或识别。
 - 流式感知只处理窗口增量，但存储事务当前仍处理图谱快照及候选 RDF，尚未实现面向生产规模的局部图存储。
 - 当前流式示例按船舶和窗口派生标识；多租户实体消歧、业务长期状态与区域映射需按具体部署适配。

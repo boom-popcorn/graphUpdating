@@ -158,7 +158,7 @@ class StreamingTests(unittest.TestCase):
         self.assertEqual(report["status"], "COMMITTED")
         self.assertEqual(len(self.harness.graph.document["evidence"]), 1)
         self.assertEqual(report["updatePlan"]["closeStates"], [])
-        self.assertNotIn("deferred", report["updatePlan"]["textSummary"])
+        self.assertTrue(report["updatePlan"]["textSummary"]["deferred"])
         self.assertEqual(self.harness.graph.document["evidence"][next(iter(self.harness.graph.document["evidence"]))]["derivationStatus"], "pending")
         self.processor.ontology.future.result(timeout=20)
         self.processor.ontology.poll()

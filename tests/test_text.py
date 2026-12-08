@@ -271,7 +271,8 @@ class TextIntegrationTests(unittest.TestCase):
             self.assertTrue((second / "ontology" / version / "ontology.json").is_file())
             self.assertTrue((second / "ontology" / version / "ontology.ttl").is_file())
         self.assertTrue(read_json(second / "ontology" / "02" / "validation_report.json")["consistent"])
-        self.assertIn("TextEvidence", read_json(first / "ontology" / "01" / "ontology.json")["classes"])
+        self.assertNotIn("TextEvidence", read_json(first / "ontology" / "01" / "ontology.json")["classes"])
+        self.assertIn("TextEvidence", read_json(second / "ontology" / "02" / "ontology.json")["classes"])
         note = second / "ontology" / "02" / "keep.txt"
         note.write_text("user note", encoding="utf-8")
         with contextlib.redirect_stdout(io.StringIO()):

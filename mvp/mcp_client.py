@@ -13,9 +13,18 @@ from .graph import ToolExecutionError
 
 
 class MCPClientToolbox:
-    def __init__(self, graph):
+    def __init__(self, graph, evolution_dir=None):
         self.graph = graph
+        self.evolution_dir = evolution_dir
         self.audit = []
+
+    def _server_command(self, keep_open=False):
+        command = [sys.executable, "-m", "mvp.mcp_server", "--dataset-dir", str(self.graph.dataset_dir)]
+        if keep_open:
+            command.append("--keep-open")
+        if self.evolution_dir is not None:
+            command.extend(["--evolution-dir", str(self.evolution_dir)])
+        return command
 
     def call(self, name, arguments):
         messages = [
@@ -26,7 +35,7 @@ class MCPClientToolbox:
             {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": name, "arguments": arguments}},
         ]
         with tempfile.TemporaryFile() as errors:
-            process = subprocess.Popen([sys.executable, "-m", "mvp.mcp_server", "--dataset-dir", str(self.graph.dataset_dir)],
+            process = subprocess.Popen(self._server_command(),
                                        cwd=str(Path(__file__).resolve().parents[1]), stdin=subprocess.PIPE,
                                        stdout=subprocess.PIPE, stderr=errors, text=True, encoding="utf-8",
                                        env={**os.environ, "PYTHONIOENCODING": "utf-8"})
@@ -95,8 +104,8 @@ class PersistentMCPClientToolbox(MCPClientToolbox):
     trying to open its locked TDB2 directory. Errors leave broker input pending.
     """
 
-    def __init__(self, graph):
-        super().__init__(graph)
+    def __init__(self, graph, evolution_dir=None):
+        super().__init__(graph, evolution_dir)
         self.process = None
         self.errors = None
         self.sequence = 0
@@ -118,8 +127,7 @@ class PersistentMCPClientToolbox(MCPClientToolbox):
     def call(self, name, arguments):
         if self.process is None:
             self.errors = tempfile.TemporaryFile()
-            self.process = subprocess.Popen([sys.executable, "-m", "mvp.mcp_server", "--dataset-dir",
-                                             str(self.graph.dataset_dir), "--keep-open"],
+            self.process = subprocess.Popen(self._server_command(keep_open=True),
                                             cwd=str(Path(__file__).resolve().parents[1]), stdin=subprocess.PIPE,
                                             stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding="utf-8",
                                             env={**os.environ, "PYTHONIOENCODING": "utf-8"})

@@ -236,7 +236,7 @@ class OntologyConsistencyChecker:
                 candidate_model, graph, proposal.get("validationFacts", [])
             )
             reasoner_result = self._reason(turtle)
-            checks["disjointness"] = bool(reasoner_result["consistent"])
+            checks["disjointness"] = bool(reasoner_result["consistent"]) and not reasoner_result.get("unsatisfiableClasses")
             if not checks["disjointness"]:
                 issues.append("HermiT found the candidate ontology and graph assertions inconsistent")
 
@@ -621,7 +621,7 @@ def serialize_turtle(document: dict[str, Any]) -> str:
     lines.append("")
     for rule_id, rule in sorted(document["rules"].items()):
         rule_text = rule.get("swrl", rule.get("swrlPattern", rule.get("plannerAction", "")))
-        swrl = rule_text.replace('"', '\\"')
-        lines.append(f'maritime:{rule_id} a maritime:Rule ; rdfs:label "{swrl}" .')
+        swrl = json.dumps(rule_text, ensure_ascii=False)
+        lines.append(f'maritime:{rule_id} a maritime:Rule ; rdfs:label {swrl} .')
     return "\n".join(lines) + "\n"
 

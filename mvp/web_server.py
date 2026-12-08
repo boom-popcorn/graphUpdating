@@ -22,6 +22,12 @@ LOCK = threading.RLock()
 CURRENT: dict[str, Any] = {"harness": None, "report": None, "temp": None}
 
 
+def evolution_service():
+    from .evolution import EvolutionService
+    configured = Path(os.environ.get("MARITIME_EVOLUTION_DIR", "storage/evolution-review"))
+    return EvolutionService(configured if configured.is_absolute() else ROOT / configured, ROOT)
+
+
 def tail_jsonl(path: Path, count: int = 20, max_bytes: int = 256 * 1024) -> list[dict]:
     """Bound reads on large logs; ignore an unfinished trailing JSONL write."""
     if not path.is_file():
@@ -188,6 +194,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, page, "text/html; charset=utf-8")
             return
         assets = {"/stream.css": ("stream.css", "text/css; charset=utf-8"),
+                  "/ontology-proposals": ("evolution.html", "text/html; charset=utf-8"),
+                  "/evolution.js": ("evolution.js", "text/javascript; charset=utf-8"),
                   "/stream.js": ("stream.js", "text/javascript; charset=utf-8"),
                   "/guide-stream.png": ("guide-stream.png", "image/png"),
                   "/guide-playback.png": ("guide-playback.png", "image/png"),
@@ -199,6 +207,12 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/stream-metrics":
             self._json(200, stream_metrics())
             return
+        if path == "/api/evolution":
+            try:
+                self._json(200, evolution_service().list())
+            except Exception as exc:
+                self._json(500, {"error": str(exc)})
+            return
         if path == "/api/health":
             jar = ROOT / "hermit" / "target" / "hermit-validator.jar"
             self._json(200, {"ok": jar.is_file(), "reasoner": "HermiT" if jar.is_file() else None})
@@ -208,6 +222,30 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         path = urlparse(self.path).path
         try:
+            if path == "/api/evolution/propose":
+                from .evolution import CompatibleModel, FixtureModel
+                body = self._read_body()
+                provider_name = body.get("provider", "fixture")
+                if provider_name not in {"fixture", "model"}:
+                    raise ValueError("provider must be fixture or model")
+                conflict = body.get("conflict", False)
+                if not isinstance(conflict, bool):
+                    raise ValueError("conflict must be boolean")
+                provider = CompatibleModel() if provider_name == "model" else FixtureModel(body.get("scenario", "communication"), conflict)
+                graph = read_json(ROOT / "data" / "initial_graph.json")
+                # Demonstration assertion deliberately conflicts with State/Env disjointness.
+                if provider_name == "fixture" and conflict:
+                    graph.setdefault("relations", []).append({"s": "V-017", "p": "invalidAreaLink", "o": "A-03"})
+                delta = body.get("deltaSemantics", {"scenario": body.get("scenario", "communication")})
+                if not isinstance(delta, dict):
+                    raise ValueError("deltaSemantics must be an object")
+                self._json(200, evolution_service().submit(delta, graph, provider, body.get("maxAttempts", 3)))
+                return
+            if path == "/api/evolution/review":
+                body = self._read_body()
+                self._json(200, evolution_service().review(body.get("id"), body.get("status"),
+                           body.get("reviewer"), body.get("reason"), body.get("document")))
+                return
             if path == "/api/run":
                 body = self._read_body()
                 mode = body.get("mode", "standard")
