@@ -1,0 +1,22 @@
+{
+  "proposalId": "EP-03810a02bafd415eb47b07931edd04d0",
+  "consistent": false,
+  "engine": "HermiT",
+  "hermitExecuted": true,
+  "hermitResultUsed": true,
+  "cacheHit": false,
+  "checks": {
+    "baseVersion": true,
+    "classHierarchy": true,
+    "domainRangeDeclarations": true,
+    "ruleReferences": true,
+    "disjointness": false
+  },
+  "unsatisfiableClasses": [],
+  "violatedConstraints": [
+    "HermiT found the candidate ontology and graph assertions inconsistent"
+  ],
+  "reason": "HermiT found the candidate ontology and graph assertions inconsistent",
+  "durationMs": 835.018,
+  "cachedDurationMs": null
+}

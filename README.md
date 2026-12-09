@@ -466,6 +466,14 @@ python -m mvp.mcp_server --dataset-dir storage\fuseki-01 --evolution-dir storage
 
 启用后，模型可发现并调用 `listOntology`、`listOperators`、`getProposal`、`generateCandidate` 和 `checkConsistency`。`generateCandidate` 只保存候选提案，`checkConsistency` 独立执行本地 JSON Schema 与 HermiT 检查；它们都不会发布本体。人工复审流程可在受控进程中额外传入 `--allow-admin-tools`，此时 `publishApproved` 仍不会出现在模型的 `tools/list` 中。项目根目录 `skills/` 下的五份 Markdown 文件分别描述对象/关系、SWRL、演化算子、行动层和复审门禁，可作为 Hermes 的 Skills 文档挂载。
 
+阶段 2 的 Hermes + DeepSeek 单智能体验收可在 Windows PowerShell 执行：
+
+```powershell
+.\scripts\run_stage2_hermes.ps1
+```
+
+脚本使用隔离的临时 Hermes profile，仅把演化读写草稿工具挂给模型，真实候选和两轮 HermiT 报告写入 `reports/hermes-stage2/<timestamp>/`，模型生成、tool_call 与返回结果写入 Hermes 原生 `trajectory_samples.jsonl`。验收案例显式加入一个错误 domain/range 声明和相应图事实，使 HermiT 的拒绝可重复；第二轮须携带完整报告并通过。脚本不会开放 `publishApproved`，版本停在 `00`，供专家复审。
+
 ## 输入、报告与状态目录
 
 | 路径 | 内容 |

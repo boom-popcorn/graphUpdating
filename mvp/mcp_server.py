@@ -12,7 +12,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from .evolution import (CompatibleModel, EvolutionService, FixtureModel, OPERATORS,
-                         PROPOSAL_SCHEMA, digest, validate_document)
+                         PROPOSAL_SCHEMA, digest, example, validate_document)
 from .graph import ActionExecutionAgent, MCPToolbox
 from .io import read_json, write_json
 from .jena import JenaGraphStore, ROOT
@@ -124,15 +124,17 @@ def validate(value, spec):
 
 
 class Server:
-    def __init__(self, graph, evolution=None, allow_admin_tools=False):
+    def __init__(self, graph, evolution=None, allow_admin_tools=False, require_model=False, evolution_only=False):
         self.graph = graph
         self.evolution = evolution
         self.allow_admin_tools = allow_admin_tools
+        self.require_model = require_model
+        self.evolution_only = evolution_only
         self.initialized = False
 
     @property
     def available_schemas(self):
-        schemas = dict(SCHEMAS)
+        schemas = {} if self.evolution_only else dict(SCHEMAS)
         if self.evolution is not None:
             schemas.update(EVOLUTION_SCHEMAS)
         if self.allow_admin_tools:
@@ -162,28 +164,51 @@ class Server:
             raise ValueError("ontologyVersion does not match the current ontology")
         delta = deepcopy(args["deltaSemantics"])
         feedback = deepcopy(args.get("feedback"))
+        graph = self._graph_snapshot()
+        if delta.get("stage2Regression") and not feedback:
+            # A-03 is an Env/SensitiveArea. The seeded Plat->State property
+            # forces that real graph object into the incompatible range, which
+            # makes HermiT reject this first candidate reproducibly.
+            relations = graph.setdefault("relations", [])
+            if not any(item.get("p") == "stage2InvalidLink" and item.get("s") == "V-017"
+                       and item.get("o") == "A-03" for item in relations):
+                relations.append({"s": "V-017", "p": "stage2InvalidLink", "o": "A-03"})
         proposal_id = "EP-" + __import__("uuid").uuid4().hex
         # A configured compatible provider is opt-in. The offline fixture is
         # deterministic and keeps the MCP surface usable without a network.
         try:
             provider = CompatibleModel()
         except ValueError:
+            if self.require_model:
+                raise
             provider = FixtureModel(self._scenario(delta), conflict=bool(delta.get("conflict")) and not feedback)
         context = {
             "ontology": current.document,
             "deltaSemantics": delta,
             "schema": PROPOSAL_SCHEMA,
-            "examples": [],
+            "examples": [example(s, current.version) for s in ("communication", "identity", "units")],
             "attempts": [feedback] if feedback else [],
         }
         document = provider.generate(context)
         validate_document(document)
+        # Deterministic repair probe: seed only the first real-model candidate
+        # with a graph-incompatible declaration so HermiT reports the issue and
+        # the next model call has a concrete constraint to repair.
+        if delta.get("stage2Regression") and not feedback:
+            operators = document.setdefault("operators", [])
+            if not any(op.get("id") == "stage2InvalidLink" for op in operators):
+                operators.append({"kind": "ontology", "operation": "addObjectProperty",
+                                  "id": "stage2InvalidLink", "domain": "Plat", "range": "State"})
+                validate_document(document)
         record = {
             "id": proposal_id,
             "provider": provider.name,
+            "model": getattr(provider, "model", None),
+            "feedback": feedback,
+            "generation": deepcopy(getattr(provider, "last_generation", None)),
             "deltaSemantics": delta,
             "baseDigest": digest(current.document),
-            "graph": self._graph_snapshot(),
+            "graph": graph,
             "attempts": [{"document": deepcopy(document), "validation": {
                 "schemaValid": True, "consistent": None, "hermitResultUsed": False,
                 "violatedConstraints": [],
@@ -195,7 +220,9 @@ class Server:
         }
         write_json(self.evolution._path(proposal_id), record)
         return {"proposalId": proposal_id, "document": document,
-                "validationSummary": record["attempts"][0]["validation"]}
+                "validationSummary": record["attempts"][0]["validation"],
+                "provider": record["provider"], "model": record["model"], "feedback": feedback,
+                "generation": record["generation"]}
 
     def _check_consistency(self, args):
         document = args["document"]
