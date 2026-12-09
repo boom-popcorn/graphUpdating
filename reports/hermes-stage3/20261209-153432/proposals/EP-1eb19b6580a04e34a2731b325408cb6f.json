@@ -1,0 +1,144 @@
+{
+  "attempts": [
+    {
+      "document": {
+        "baseOntologyVersion": "00",
+        "operators": [
+          {
+            "type": "ontology"
+          }
+        ],
+        "rationale": "probe"
+      },
+      "source": "mcp-checkConsistency",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {},
+        "consistent": false,
+        "durationMs": null,
+        "engine": "HermiT",
+        "hermitExecuted": false,
+        "hermitResultUsed": false,
+        "proposalId": "EP-1eb19b6580a04e34a2731b325408cb6f",
+        "reason": "JSON Schema: {'type': 'ontology'} is not valid under any of the given schemas",
+        "unsatisfiableClasses": [],
+        "violatedConstraints": [
+          "JSON Schema: {'type': 'ontology'} is not valid under any of the given schemas"
+        ]
+      }
+    }
+  ],
+  "baseDigest": "452100c1fdf34d198e333fe13db4739acd0ccdb573294982d778fc7d70537c3b",
+  "deltaSemantics": {},
+  "document": {
+    "baseOntologyVersion": "00",
+    "operators": [
+      {
+        "type": "ontology"
+      }
+    ],
+    "rationale": "probe"
+  },
+  "graph": {
+    "appliedPlans": {},
+    "commits": [],
+    "evidence": {},
+    "nodes": {
+      "A-03": {
+        "properties": {
+          "name": "A-03"
+        },
+        "types": [
+          "SensitiveArea"
+        ]
+      },
+      "AIS-017": {
+        "properties": {
+          "deviceNumber": "AIS-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "Radar-017": {
+        "properties": {
+          "deviceNumber": "Radar-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "S-017-0": {
+        "properties": {
+          "speed": 8.2
+        },
+        "types": [
+          "UnderWayState"
+        ],
+        "validFrom": "2026-11-11T09:00:00+08:00",
+        "validTo": null
+      },
+      "V-017": {
+        "properties": {
+          "vesselType": "fishing"
+        },
+        "types": [
+          "FishingVessel"
+        ]
+      }
+    },
+    "provenance": [],
+    "relations": [
+      {
+        "o": "A-03",
+        "p": "locatedIn",
+        "s": "V-017"
+      },
+      {
+        "o": "S-017-0",
+        "p": "hasState",
+        "s": "V-017"
+      },
+      {
+        "o": "T0",
+        "p": "hasInstant",
+        "s": "S-017-0"
+      },
+      {
+        "o": "AIS-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      },
+      {
+        "o": "Radar-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      }
+    ],
+    "temporalValues": {
+      "T0": "2026-11-11T09:00:00+08:00"
+    }
+  },
+  "id": "EP-1eb19b6580a04e34a2731b325408cb6f",
+  "provider": "mcp-checkConsistency",
+  "reviewStatus": "pending",
+  "reviews": [],
+  "status": "NEEDS_HUMAN",
+  "validation": {
+    "cacheHit": false,
+    "cachedDurationMs": null,
+    "checks": {},
+    "consistent": false,
+    "durationMs": null,
+    "engine": "HermiT",
+    "hermitExecuted": false,
+    "hermitResultUsed": false,
+    "proposalId": "EP-1eb19b6580a04e34a2731b325408cb6f",
+    "reason": "JSON Schema: {'type': 'ontology'} is not valid under any of the given schemas",
+    "unsatisfiableClasses": [],
+    "violatedConstraints": [
+      "JSON Schema: {'type': 'ontology'} is not valid under any of the given schemas"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "success": false,
+  "allRolesUseRealModel": false,
+  "modalitiesCovered": true,
+  "checksUseHermit": false,
+  "reviewRecorded": false,
+  "feedbackRoundTriggered": false,
+  "updateLatencyMs": null,
+  "workflowElapsedMs": 127063.717,
+  "ontologyVersionUnchanged": true,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "calledTools": [
+    "checkConsistency",
+    "executePlan",
+    "generateCandidate",
+    "listOntology",
+    "listOperators",
+    "recordReview"
+  ],
+  "requiredTools": [
+    "checkConsistency",
+    "executePlan",
+    "generateCandidate",
+    "getSubgraph",
+    "listOntology",
+    "listOperators",
+    "queryState",
+    "recordReview"
+  ],
+  "roles": [
+    "semantic_perception",
+    "ontology_evolution",
+    "decision_planning",
+    "action_execution"
+  ],
+  "fallbackHarness": "mvp.harness.Harness",
+  "fallbackUsed": [
+    "semantic_perception",
+    "decision_planning"
+  ]
+}

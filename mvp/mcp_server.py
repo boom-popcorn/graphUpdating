@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from time import perf_counter
 from copy import deepcopy
 from pathlib import Path
 
@@ -289,9 +290,11 @@ class Server:
             raise ValueError("unknown tool")
         validate(args, schemas[name])
         try:
+            tool_started = perf_counter()
             if name == "executePlan":
                 toolbox = MCPToolbox(self.graph)
                 result = {"execution": toolbox.execute_plan(args["plan"], args.get("failAfterOperations")), "audit": toolbox.audit}
+                result["execution"]["durationMs"] = round((perf_counter() - tool_started) * 1000, 3)
                 if self.graph.keep_open:
                     result["snapshot"] = self.graph.snapshot()
             elif name == "queryState":

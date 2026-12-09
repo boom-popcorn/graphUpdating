@@ -1,0 +1,48 @@
+{
+  "success": false,
+  "assessmentGrounded": true,
+  "finalChecksPass": true,
+  "feedbackVerified": false,
+  "executedModelPlan": false,
+  "executionSucceeded": false,
+  "planValidated": true,
+  "reviewSource": "simulated_acceptance_fixture",
+  "graphBackend": "in-memory",
+  "latencyScope": "executePlan in-memory transaction only; excludes model inference and Jena persistence",
+  "allRolesUseRealModel": true,
+  "modalitiesCovered": true,
+  "checksUseHermit": true,
+  "reviewRecorded": false,
+  "feedbackRoundTriggered": false,
+  "updateLatencyMs": null,
+  "workflowElapsedMs": 111641.876,
+  "ontologyVersionUnchanged": true,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "calledTools": [
+    "checkConsistency",
+    "generateCandidate",
+    "getSubgraph",
+    "listOntology",
+    "listOperators",
+    "queryState"
+  ],
+  "requiredTools": [
+    "checkConsistency",
+    "executePlan",
+    "generateCandidate",
+    "getSubgraph",
+    "listOntology",
+    "listOperators",
+    "queryState",
+    "recordReview"
+  ],
+  "roles": [
+    "semantic_perception",
+    "ontology_evolution",
+    "decision_planning",
+    "action_execution"
+  ],
+  "fallbackHarness": "mvp.harness.Harness",
+  "fallbackUsed": []
+}

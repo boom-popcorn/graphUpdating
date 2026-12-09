@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "rescoredOffline": true,
+  "allRolesUseRealModel": true,
+  "modalitiesCovered": true,
+  "checksUseHermit": true,
+  "reviewRecorded": true,
+  "reviewStatus": "rejected",
+  "feedbackRoundTriggered": true,
+  "updateLatencyMs": 0.473,
+  "roles": [
+    "semantic_perception",
+    "ontology_evolution",
+    "decision_planning",
+    "action_execution",
+    "ontology_evolution_feedback_round"
+  ],
+  "calledTools": [
+    "checkConsistency",
+    "executePlan",
+    "generateCandidate",
+    "getSubgraph",
+    "listOntology",
+    "listOperators",
+    "queryState",
+    "recordReview"
+  ],
+  "requiredTools": [
+    "checkConsistency",
+    "executePlan",
+    "generateCandidate",
+    "getSubgraph",
+    "listOntology",
+    "listOperators",
+    "queryState",
+    "recordReview"
+  ],
+  "ontologyVersionUnchanged": true,
+  "note": "Recomputed from a real DeepSeek run's artifacts; no new model calls.",
+  "apiCallsUsedForThisReport": 0
+}

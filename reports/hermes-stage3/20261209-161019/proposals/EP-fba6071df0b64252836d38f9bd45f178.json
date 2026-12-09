@@ -1,0 +1,415 @@
+{
+  "attempts": [
+    {
+      "document": {
+        "baseOntologyVersion": "00",
+        "operators": [
+          {
+            "domain": "Plat",
+            "id": "stage2InvalidLink",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "Env"
+          },
+          {
+            "datatype": "decimal",
+            "id": "encryptedFrequency",
+            "kind": "data"
+          },
+          {
+            "datatype": "decimal",
+            "domain": "Device",
+            "id": "encryptedFrequency",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "Hz"
+          },
+          {
+            "conversion": "identity",
+            "id": "communicationMonitorEncryptedFrequencyMapping",
+            "kind": "mapping",
+            "sourceField": "encryptedFrequency",
+            "sourceUnit": "Hz",
+            "target": "encryptedFrequency",
+            "targetUnit": "Hz"
+          }
+        ],
+        "rationale": "Declare encryptedFrequency (decimal, Hz) on Device and an identity mapping; retain the graph-compatible object property."
+      },
+      "source": "mcp-checkConsistency",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {
+          "baseVersion": true,
+          "classHierarchy": true,
+          "disjointness": true,
+          "domainRangeDeclarations": true,
+          "ruleReferences": true
+        },
+        "consistent": true,
+        "durationMs": 1306.559,
+        "engine": "HermiT",
+        "hermitExecuted": true,
+        "hermitResultUsed": true,
+        "ontologyVersion": "01",
+        "proposalId": "EP-fba6071df0b64252836d38f9bd45f178",
+        "reason": null,
+        "unsatisfiableClasses": [],
+        "violatedConstraints": []
+      }
+    }
+  ],
+  "baseDigest": "452100c1fdf34d198e333fe13db4739acd0ccdb573294982d778fc7d70537c3b",
+  "candidate": {
+    "actionBindings": {},
+    "changeLog": {
+      "newClasses": [],
+      "newDataProperties": [
+        "encryptedFrequency"
+      ],
+      "newObjectProperties": [
+        "stage2InvalidLink"
+      ],
+      "newRules": [],
+      "operators": [
+        {
+          "domain": "Plat",
+          "id": "stage2InvalidLink",
+          "kind": "ontology",
+          "operation": "addObjectProperty",
+          "range": "Env"
+        },
+        {
+          "datatype": "decimal",
+          "id": "encryptedFrequency",
+          "kind": "data"
+        },
+        {
+          "datatype": "decimal",
+          "domain": "Device",
+          "id": "encryptedFrequency",
+          "kind": "ontology",
+          "operation": "addDataProperty",
+          "unit": "Hz"
+        },
+        {
+          "conversion": "identity",
+          "id": "communicationMonitorEncryptedFrequencyMapping",
+          "kind": "mapping",
+          "sourceField": "encryptedFrequency",
+          "sourceUnit": "Hz",
+          "target": "encryptedFrequency",
+          "targetUnit": "Hz"
+        }
+      ],
+      "validationEngine": "HermiT"
+    },
+    "classes": {
+      "Device": null,
+      "Env": null,
+      "Event": "TemporalEntity",
+      "FishingEvent": "Event",
+      "FishingVessel": "Plat",
+      "Image": null,
+      "Instant": null,
+      "LoiteringState": "State",
+      "Plat": null,
+      "SensitiveArea": "Env",
+      "State": "TemporalEntity",
+      "TemporalEntity": null,
+      "UnderWayState": "State",
+      "Video": null
+    },
+    "createdAt": "2026-12-09T08:11:08.374376+00:00",
+    "dataProperties": {
+      "coordinate": {
+        "datatype": "string",
+        "domain": "Plat"
+      },
+      "deviceNumber": {
+        "datatype": "string",
+        "domain": "Device"
+      },
+      "durationSeconds": {
+        "datatype": "integer",
+        "domain": "State",
+        "unit": "s"
+      },
+      "encryptedFrequency": {
+        "datatype": "decimal",
+        "domain": "Device",
+        "unit": "Hz"
+      },
+      "speed": {
+        "datatype": "decimal",
+        "domain": "State",
+        "unit": "kn"
+      },
+      "timestamp": {
+        "datatype": "dateTime",
+        "domain": "Instant"
+      },
+      "travelDistance": {
+        "datatype": "decimal",
+        "domain": "State",
+        "unit": "nm"
+      },
+      "vesselType": {
+        "datatype": "string",
+        "domain": "Plat"
+      },
+      "weather": {
+        "datatype": "string",
+        "domain": "Env"
+      }
+    },
+    "disjointClasses": [
+      [
+        "State",
+        "Env"
+      ]
+    ],
+    "inputFields": {
+      "encryptedFrequency": {
+        "datatype": "decimal",
+        "id": "encryptedFrequency"
+      }
+    },
+    "objectProperties": {
+      "dependsOn": {
+        "domain": "State",
+        "range": "Env"
+      },
+      "hasDevice": {
+        "domain": "Plat",
+        "range": "Device"
+      },
+      "hasImage": {
+        "domain": "Event",
+        "range": "Image"
+      },
+      "hasInstant": {
+        "domain": "TemporalEntity",
+        "range": "Instant"
+      },
+      "hasObject": {
+        "domain": "Event",
+        "range": "Env"
+      },
+      "hasState": {
+        "domain": "Plat",
+        "range": "State"
+      },
+      "hasSubject": {
+        "domain": "Event",
+        "range": "Plat"
+      },
+      "hasVideo": {
+        "domain": "Event",
+        "range": "Video"
+      },
+      "isEmitterOf": {
+        "domain": "Device",
+        "range": "Event"
+      },
+      "isReceiverOf": {
+        "domain": "Device",
+        "range": "Event"
+      },
+      "locatedIn": {
+        "domain": "Plat",
+        "range": "Env"
+      },
+      "stage2InvalidLink": {
+        "domain": "Plat",
+        "range": "Env"
+      }
+    },
+    "parentVersion": "00",
+    "proposalId": "EP-fba6071df0b64252836d38f9bd45f178",
+    "rules": {
+      "R1": {
+        "id": "R1",
+        "name": "low_speed_loitering_state",
+        "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -> LoiteringState(?s)",
+        "then": {
+          "stateType": "LoiteringState"
+        },
+        "when": {
+          "speedLessThan": 5
+        }
+      }
+    },
+    "semanticMappings": {
+      "communicationMonitorEncryptedFrequencyMapping": {
+        "conversion": "identity",
+        "id": "communicationMonitorEncryptedFrequencyMapping",
+        "sourceField": "encryptedFrequency",
+        "sourceUnit": "Hz",
+        "target": "encryptedFrequency",
+        "targetUnit": "Hz"
+      }
+    },
+    "versionId": "01"
+  },
+  "deltaSemantics": {},
+  "document": {
+    "baseOntologyVersion": "00",
+    "operators": [
+      {
+        "domain": "Plat",
+        "id": "stage2InvalidLink",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "Env"
+      },
+      {
+        "datatype": "decimal",
+        "id": "encryptedFrequency",
+        "kind": "data"
+      },
+      {
+        "datatype": "decimal",
+        "domain": "Device",
+        "id": "encryptedFrequency",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "Hz"
+      },
+      {
+        "conversion": "identity",
+        "id": "communicationMonitorEncryptedFrequencyMapping",
+        "kind": "mapping",
+        "sourceField": "encryptedFrequency",
+        "sourceUnit": "Hz",
+        "target": "encryptedFrequency",
+        "targetUnit": "Hz"
+      }
+    ],
+    "rationale": "Declare encryptedFrequency (decimal, Hz) on Device and an identity mapping; retain the graph-compatible object property."
+  },
+  "graph": {
+    "appliedPlans": {},
+    "commits": [],
+    "evidence": {},
+    "nodes": {
+      "A-03": {
+        "properties": {
+          "name": "A-03"
+        },
+        "types": [
+          "SensitiveArea"
+        ]
+      },
+      "AIS-017": {
+        "properties": {
+          "deviceNumber": "AIS-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "Radar-017": {
+        "properties": {
+          "deviceNumber": "Radar-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "S-017-0": {
+        "properties": {
+          "speed": 8.2
+        },
+        "types": [
+          "UnderWayState"
+        ],
+        "validFrom": "2026-11-11T09:00:00+08:00",
+        "validTo": null
+      },
+      "V-017": {
+        "properties": {
+          "vesselType": "fishing"
+        },
+        "types": [
+          "FishingVessel"
+        ]
+      }
+    },
+    "provenance": [],
+    "relations": [
+      {
+        "o": "A-03",
+        "p": "locatedIn",
+        "s": "V-017"
+      },
+      {
+        "o": "S-017-0",
+        "p": "hasState",
+        "s": "V-017"
+      },
+      {
+        "o": "T0",
+        "p": "hasInstant",
+        "s": "S-017-0"
+      },
+      {
+        "o": "AIS-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      },
+      {
+        "o": "Radar-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      }
+    ],
+    "temporalValues": {
+      "T0": "2026-11-11T09:00:00+08:00"
+    }
+  },
+  "id": "EP-fba6071df0b64252836d38f9bd45f178",
+  "impact": {
+    "affectedNodeIds": [
+      "A-03",
+      "AIS-017",
+      "Radar-017",
+      "S-017-0",
+      "V-017"
+    ],
+    "domains": [
+      "Device",
+      "Plat"
+    ],
+    "graphNodesExamined": 5,
+    "note": "Conservative review scope: all supplied graph nodes; no existing data is rewritten.",
+    "operatorCount": 4,
+    "rollback": "retain immutable parent version; no graph writes before approval"
+  },
+  "provider": "mcp-checkConsistency",
+  "reviewStatus": "pending",
+  "reviews": [],
+  "status": "PENDING_REVIEW",
+  "validation": {
+    "cacheHit": false,
+    "cachedDurationMs": null,
+    "checks": {
+      "baseVersion": true,
+      "classHierarchy": true,
+      "disjointness": true,
+      "domainRangeDeclarations": true,
+      "ruleReferences": true
+    },
+    "consistent": true,
+    "durationMs": 1306.559,
+    "engine": "HermiT",
+    "hermitExecuted": true,
+    "hermitResultUsed": true,
+    "ontologyVersion": "01",
+    "proposalId": "EP-fba6071df0b64252836d38f9bd45f178",
+    "reason": null,
+    "unsatisfiableClasses": [],
+    "violatedConstraints": []
+  }
+}

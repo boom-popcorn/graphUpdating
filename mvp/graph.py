@@ -17,6 +17,8 @@ class ToolExecutionError(RuntimeError):
 
 
 class GraphStore:
+    keep_open = False
+
     def __init__(self, document: dict[str, Any]):
         self.document = deepcopy(document)
         self._lock = RLock()
@@ -36,6 +38,24 @@ class GraphStore:
 
     def save(self, path: Path) -> None:
         write_json(path, self.document)
+
+    def query_state(self, vessel_id: str) -> list[str]:
+        """Return open state IDs for the lightweight MCP demonstration."""
+        nodes = self.document.get("nodes", {})
+        return [r["o"] for r in self.document.get("relations", [])
+                if r.get("s") == vessel_id and r.get("p") == "hasState"
+                and nodes.get(r.get("o"), {}).get("validTo", nodes.get(r.get("o"), {}).get("properties", {}).get("validTo")) is None]
+
+    def get_subgraph(self, entity_id: str) -> dict[str, Any]:
+        nodes = self.document.get("nodes", {})
+        related = [r for r in self.document.get("relations", [])
+                   if r.get("s") == entity_id or r.get("o") == entity_id]
+        ids = {entity_id} | {r["s"] for r in related} | {r["o"] for r in related}
+        return {"entityId": entity_id,
+                "nodes": {key: deepcopy(nodes[key]) for key in ids if key in nodes},
+                "relations": deepcopy(related),
+                "evidence": deepcopy(self.document.get("evidence", {})),
+                "provenance": deepcopy(self.document.get("provenance", []))}
 
 
 class MCPToolbox:

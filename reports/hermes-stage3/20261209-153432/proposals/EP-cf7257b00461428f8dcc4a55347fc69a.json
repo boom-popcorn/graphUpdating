@@ -1,0 +1,154 @@
+{
+  "attempts": [
+    {
+      "document": {
+        "baseOntologyVersion": "00",
+        "operators": [
+          {
+            "datatype": "decimal",
+            "id": "M-017-speed",
+            "sourceField": "speed",
+            "targetProperty": "speed",
+            "type": "mapping",
+            "unit": "kn"
+          }
+        ],
+        "rationale": "OBS-017-1 reports UnderWayState S-017-0 with speed 8.2 kn from graphState. No new classes or properties are required: UnderWayState, speed(State, decimal, kn), locatedIn(Plat, Env) and SensitiveArea are all already declared in version 00. The single declarative addition is the source-field contract mapping input field 'speed' to the declared data property speed, whose datatype decimal and unit kn match exactly, so no unit conversion is applied. The assertLocation change and the device noChange baseline introduce no ontology additions; device facts are already asserted via hasDevice. Empty evidence map and empty provenance mean no evidence IDs are claimed."
+      },
+      "source": "mcp-checkConsistency",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {},
+        "consistent": false,
+        "durationMs": null,
+        "engine": "HermiT",
+        "hermitExecuted": false,
+        "hermitResultUsed": false,
+        "proposalId": "EP-cf7257b00461428f8dcc4a55347fc69a",
+        "reason": "JSON Schema: {'datatype': 'decimal', 'id': 'M-017-speed', 'sourceField': 'speed', 'targetProperty': 'speed', 'type': 'mapping', 'unit': 'kn'} is not valid under any of the given schemas",
+        "unsatisfiableClasses": [],
+        "violatedConstraints": [
+          "JSON Schema: {'datatype': 'decimal', 'id': 'M-017-speed', 'sourceField': 'speed', 'targetProperty': 'speed', 'type': 'mapping', 'unit': 'kn'} is not valid under any of the given schemas"
+        ]
+      }
+    }
+  ],
+  "baseDigest": "452100c1fdf34d198e333fe13db4739acd0ccdb573294982d778fc7d70537c3b",
+  "deltaSemantics": {},
+  "document": {
+    "baseOntologyVersion": "00",
+    "operators": [
+      {
+        "datatype": "decimal",
+        "id": "M-017-speed",
+        "sourceField": "speed",
+        "targetProperty": "speed",
+        "type": "mapping",
+        "unit": "kn"
+      }
+    ],
+    "rationale": "OBS-017-1 reports UnderWayState S-017-0 with speed 8.2 kn from graphState. No new classes or properties are required: UnderWayState, speed(State, decimal, kn), locatedIn(Plat, Env) and SensitiveArea are all already declared in version 00. The single declarative addition is the source-field contract mapping input field 'speed' to the declared data property speed, whose datatype decimal and unit kn match exactly, so no unit conversion is applied. The assertLocation change and the device noChange baseline introduce no ontology additions; device facts are already asserted via hasDevice. Empty evidence map and empty provenance mean no evidence IDs are claimed."
+  },
+  "graph": {
+    "appliedPlans": {},
+    "commits": [],
+    "evidence": {},
+    "nodes": {
+      "A-03": {
+        "properties": {
+          "name": "A-03"
+        },
+        "types": [
+          "SensitiveArea"
+        ]
+      },
+      "AIS-017": {
+        "properties": {
+          "deviceNumber": "AIS-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "Radar-017": {
+        "properties": {
+          "deviceNumber": "Radar-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "S-017-0": {
+        "properties": {
+          "speed": 8.2
+        },
+        "types": [
+          "UnderWayState"
+        ],
+        "validFrom": "2026-11-11T09:00:00+08:00",
+        "validTo": null
+      },
+      "V-017": {
+        "properties": {
+          "vesselType": "fishing"
+        },
+        "types": [
+          "FishingVessel"
+        ]
+      }
+    },
+    "provenance": [],
+    "relations": [
+      {
+        "o": "A-03",
+        "p": "locatedIn",
+        "s": "V-017"
+      },
+      {
+        "o": "S-017-0",
+        "p": "hasState",
+        "s": "V-017"
+      },
+      {
+        "o": "T0",
+        "p": "hasInstant",
+        "s": "S-017-0"
+      },
+      {
+        "o": "AIS-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      },
+      {
+        "o": "Radar-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      }
+    ],
+    "temporalValues": {
+      "T0": "2026-11-11T09:00:00+08:00"
+    }
+  },
+  "id": "EP-cf7257b00461428f8dcc4a55347fc69a",
+  "provider": "mcp-checkConsistency",
+  "reviewStatus": "pending",
+  "reviews": [],
+  "status": "NEEDS_HUMAN",
+  "validation": {
+    "cacheHit": false,
+    "cachedDurationMs": null,
+    "checks": {},
+    "consistent": false,
+    "durationMs": null,
+    "engine": "HermiT",
+    "hermitExecuted": false,
+    "hermitResultUsed": false,
+    "proposalId": "EP-cf7257b00461428f8dcc4a55347fc69a",
+    "reason": "JSON Schema: {'datatype': 'decimal', 'id': 'M-017-speed', 'sourceField': 'speed', 'targetProperty': 'speed', 'type': 'mapping', 'unit': 'kn'} is not valid under any of the given schemas",
+    "unsatisfiableClasses": [],
+    "violatedConstraints": [
+      "JSON Schema: {'datatype': 'decimal', 'id': 'M-017-speed', 'sourceField': 'speed', 'targetProperty': 'speed', 'type': 'mapping', 'unit': 'kn'} is not valid under any of the given schemas"
+    ]
+  }
+}

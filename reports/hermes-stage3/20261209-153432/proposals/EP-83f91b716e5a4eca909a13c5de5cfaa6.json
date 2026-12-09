@@ -1,0 +1,134 @@
+{
+  "attempts": [
+    {
+      "document": {
+        "baseOntologyVersion": "00",
+        "operators": []
+      },
+      "source": "mcp-checkConsistency",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {},
+        "consistent": false,
+        "durationMs": null,
+        "engine": "HermiT",
+        "hermitExecuted": false,
+        "hermitResultUsed": false,
+        "proposalId": "EP-83f91b716e5a4eca909a13c5de5cfaa6",
+        "reason": "JSON Schema: [] should be non-empty; 'rationale' is a required property",
+        "unsatisfiableClasses": [],
+        "violatedConstraints": [
+          "JSON Schema: [] should be non-empty; 'rationale' is a required property"
+        ]
+      }
+    }
+  ],
+  "baseDigest": "452100c1fdf34d198e333fe13db4739acd0ccdb573294982d778fc7d70537c3b",
+  "deltaSemantics": {},
+  "document": {
+    "baseOntologyVersion": "00",
+    "operators": []
+  },
+  "graph": {
+    "appliedPlans": {},
+    "commits": [],
+    "evidence": {},
+    "nodes": {
+      "A-03": {
+        "properties": {
+          "name": "A-03"
+        },
+        "types": [
+          "SensitiveArea"
+        ]
+      },
+      "AIS-017": {
+        "properties": {
+          "deviceNumber": "AIS-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "Radar-017": {
+        "properties": {
+          "deviceNumber": "Radar-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "S-017-0": {
+        "properties": {
+          "speed": 8.2
+        },
+        "types": [
+          "UnderWayState"
+        ],
+        "validFrom": "2026-11-11T09:00:00+08:00",
+        "validTo": null
+      },
+      "V-017": {
+        "properties": {
+          "vesselType": "fishing"
+        },
+        "types": [
+          "FishingVessel"
+        ]
+      }
+    },
+    "provenance": [],
+    "relations": [
+      {
+        "o": "A-03",
+        "p": "locatedIn",
+        "s": "V-017"
+      },
+      {
+        "o": "S-017-0",
+        "p": "hasState",
+        "s": "V-017"
+      },
+      {
+        "o": "T0",
+        "p": "hasInstant",
+        "s": "S-017-0"
+      },
+      {
+        "o": "AIS-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      },
+      {
+        "o": "Radar-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      }
+    ],
+    "temporalValues": {
+      "T0": "2026-11-11T09:00:00+08:00"
+    }
+  },
+  "id": "EP-83f91b716e5a4eca909a13c5de5cfaa6",
+  "provider": "mcp-checkConsistency",
+  "reviewStatus": "pending",
+  "reviews": [],
+  "status": "NEEDS_HUMAN",
+  "validation": {
+    "cacheHit": false,
+    "cachedDurationMs": null,
+    "checks": {},
+    "consistent": false,
+    "durationMs": null,
+    "engine": "HermiT",
+    "hermitExecuted": false,
+    "hermitResultUsed": false,
+    "proposalId": "EP-83f91b716e5a4eca909a13c5de5cfaa6",
+    "reason": "JSON Schema: [] should be non-empty; 'rationale' is a required property",
+    "unsatisfiableClasses": [],
+    "violatedConstraints": [
+      "JSON Schema: [] should be non-empty; 'rationale' is a required property"
+    ]
+  }
+}
