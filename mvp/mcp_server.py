@@ -12,8 +12,7 @@ from time import perf_counter
 from copy import deepcopy
 from pathlib import Path
 
-from .evolution import (CompatibleModel, EvolutionService, FixtureModel, OPERATORS,
-                         PROPOSAL_SCHEMA, digest, example, validate_document)
+from .evolution import CompatibleModel, EvolutionService, OPERATORS, PROPOSAL_SCHEMA, digest, validate_document
 from .graph import ActionExecutionAgent, MCPToolbox
 from .io import read_json, write_json
 from .jena import JenaGraphStore, ROOT
@@ -61,9 +60,8 @@ EVOLUTION_SCHEMAS = {
     }, ["deltaSemantics", "ontologyVersion"]),
     "checkConsistency": schema({
         "document": {"type": "object"},
-        "graph": {"type": ["object", "null"]},
-        "proposalId": {"type": ["string", "null"], "pattern": r"^EP-[0-9a-f]{32}$"},
-    }, ["document"]),
+        "proposalId": {"type": "string", "pattern": r"^EP-[0-9a-f]{32}$"},
+    }, ["document", "proposalId"]),
 }
 # This schema is deliberately kept out of tools/list. Publication is a human
 # gate and may only be enabled for an explicitly configured administrative
@@ -125,11 +123,10 @@ def validate(value, spec):
 
 
 class Server:
-    def __init__(self, graph, evolution=None, allow_admin_tools=False, require_model=False, evolution_only=False):
+    def __init__(self, graph, evolution=None, allow_admin_tools=False, evolution_only=False):
         self.graph = graph
         self.evolution = evolution
         self.allow_admin_tools = allow_admin_tools
-        self.require_model = require_model
         self.evolution_only = evolution_only
         self.initialized = False
 
@@ -145,20 +142,6 @@ class Server:
     def _graph_snapshot(self):
         return self.graph.snapshot() if hasattr(self.graph, "snapshot") else {}
 
-    @staticmethod
-    def _scenario(delta):
-        """Map the small phase-1 fixture vocabulary to an evolution example."""
-        if not isinstance(delta, dict):
-            return "communication"
-        raw = json.dumps(delta, ensure_ascii=False).lower()
-        if "speedmps" in raw or '"scenario": "units"' in raw:
-            return "units"
-        if "encryptedfrequency" in raw or '"scenario": "communication"' in raw:
-            return "communication"
-        if "identity" in raw or "mismatch" in raw:
-            return "identity"
-        return "communication"
-
     def _generate_candidate(self, args):
         current = self.evolution.agent.load_current()
         if args["ontologyVersion"] != current.version:
@@ -166,41 +149,18 @@ class Server:
         delta = deepcopy(args["deltaSemantics"])
         feedback = deepcopy(args.get("feedback"))
         graph = self._graph_snapshot()
-        if delta.get("stage2Regression") and not feedback:
-            # A-03 is an Env/SensitiveArea. The seeded Plat->State property
-            # forces that real graph object into the incompatible range, which
-            # makes HermiT reject this first candidate reproducibly.
-            relations = graph.setdefault("relations", [])
-            if not any(item.get("p") == "stage2InvalidLink" and item.get("s") == "V-017"
-                       and item.get("o") == "A-03" for item in relations):
-                relations.append({"s": "V-017", "p": "stage2InvalidLink", "o": "A-03"})
+        if not isinstance(delta, dict):
+            raise ValueError("deltaSemantics must be an observed-facts object")
         proposal_id = "EP-" + __import__("uuid").uuid4().hex
-        # A configured compatible provider is opt-in. The offline fixture is
-        # deterministic and keeps the MCP surface usable without a network.
-        try:
-            provider = CompatibleModel()
-        except ValueError:
-            if self.require_model:
-                raise
-            provider = FixtureModel(self._scenario(delta), conflict=bool(delta.get("conflict")) and not feedback)
+        provider = CompatibleModel()
         context = {
             "ontology": current.document,
             "deltaSemantics": delta,
             "schema": PROPOSAL_SCHEMA,
-            "examples": [example(s, current.version) for s in ("communication", "identity", "units")],
             "attempts": [feedback] if feedback else [],
         }
         document = provider.generate(context)
         validate_document(document)
-        # Deterministic repair probe: seed only the first real-model candidate
-        # with a graph-incompatible declaration so HermiT reports the issue and
-        # the next model call has a concrete constraint to repair.
-        if delta.get("stage2Regression") and not feedback:
-            operators = document.setdefault("operators", [])
-            if not any(op.get("id") == "stage2InvalidLink" for op in operators):
-                operators.append({"kind": "ontology", "operation": "addObjectProperty",
-                                  "id": "stage2InvalidLink", "domain": "Plat", "range": "State"})
-                validate_document(document)
         record = {
             "id": proposal_id,
             "provider": provider.name,
@@ -228,22 +188,17 @@ class Server:
     def _check_consistency(self, args):
         document = args["document"]
         proposal_id = args.get("proposalId")
-        if proposal_id:
-            path = self.evolution._path(proposal_id)
-            if not path.is_file():
-                raise ValueError("proposal not found")
-            record = read_json(path)
-            graph = args.get("graph") or record.get("graph") or self._graph_snapshot()
-        else:
-            graph = args.get("graph") or self._graph_snapshot()
-            proposal_id = "EP-" + __import__("uuid").uuid4().hex
-            current = self.evolution.agent.load_current()
-            record = {
-                "id": proposal_id, "provider": "mcp-checkConsistency",
-                "deltaSemantics": {}, "baseDigest": digest(current.document),
-                "graph": deepcopy(graph), "attempts": [], "reviewStatus": "pending",
-                "reviews": [], "status": "GENERATED", "document": deepcopy(document),
-            }
+        if not proposal_id:
+            raise ValueError("proposalId is required; validate the exact generated model proposal")
+        path = self.evolution._path(proposal_id)
+        if not path.is_file():
+            raise ValueError("proposal not found")
+        record = read_json(path)
+        if record.get("provider") != "deepseek" or not record.get("generation", {}).get("rawModelOutput", "").strip():
+            raise ValueError("only a proposal with a saved DeepSeek response can be validated")
+        if document != record.get("document"):
+            raise ValueError("checkConsistency must receive the exact generated proposal document")
+        graph = record.get("graph") or self._graph_snapshot()
         current = self.evolution.agent.load_current()
         try:
             report, candidate = self.evolution._validate(current, document, graph, proposal_id)

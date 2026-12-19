@@ -25,8 +25,8 @@
     active = stream;
     tabs.forEach((tab, index) => { const selected = index === Number(stream); tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1; });
     $('playback-view').hidden = stream; $('stream-view').hidden = !stream;
-    text('view-context', stream ? '流式运行观测' : '案例轮次 R-001');
-    text('view-footer', stream ? '实时流式 · 只读展示实际运行记录 · 模拟消息与真实 Redis 链路以报告来源为准' : '业务回放 · 固定案例解释研判闭环 · 运行及校验结果来自本地演示服务');
+    text('view-context', stream ? '流式运行观测' : '本轮实际业务回放');
+    text('view-footer', stream ? '实时流式 · 只读展示实际运行记录 · 模拟消息与真实 Redis 链路以报告来源为准' : '业务回放 · 根据所选运行的实际证据与执行事件逐步展示');
     if (stream) {
       // Stop visual playback before moving away; the underlying run is unaffected.
       if ($('auto-button').textContent.includes('暂停')) $('auto-button').click();

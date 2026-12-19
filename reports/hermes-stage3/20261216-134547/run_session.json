@@ -1,0 +1,310 @@
+{
+  "runId": "20261216-134547",
+  "caseId": "narrative",
+  "label": "叙事案例 · V-017",
+  "status": "running",
+  "cursor": 67,
+  "protocol": "dual_lane",
+  "startedAt": "2026-12-16T13:45:47.665324+08:00",
+  "pid": 18572,
+  "stage": "human_review",
+  "dualLane": {
+    "enabled": true,
+    "ready": true,
+    "proposalId": "EP-d6ace980d393461f99a344a427f94437",
+    "proposalStatus": "PENDING_REVIEW",
+    "status": "WAITING_REVIEW",
+    "publishedVersion": "00",
+    "baseVersion": "00",
+    "candidateVersion": "01",
+    "pendingCount": 1,
+    "itemCount": 1,
+    "items": [
+      {
+        "planId": "P-V-017-R-001",
+        "reason": "依赖候选版本新增声明或规则",
+        "validation": {
+          "planId": "P-V-017-R-001",
+          "ontologyVersion": "01",
+          "validatorAgent": "ontology_evolution_agent",
+          "passed": true,
+          "checks": {
+            "typeCheck": true,
+            "domainRangeCheck": true,
+            "mutualExclusionCheck": true,
+            "temporalCheck": true,
+            "provenanceCheck": true,
+            "ruleReferenceCheck": true,
+            "impactSubgraphCheck": true,
+            "threatEvidenceCheck": true
+          },
+          "suggestions": []
+        }
+      }
+    ],
+    "operators": [
+      {
+        "id": "SuspectedIllegalFishingActivity",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "FishingEvent"
+      },
+      {
+        "id": "TextEvidence",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TemporalEntity"
+      },
+      {
+        "id": "DeclarationStatement",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TextEvidence"
+      },
+      {
+        "id": "VHFCallEvent",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "CommunicationEvent",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "InspectionObservation",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TextEvidence"
+      },
+      {
+        "id": "IdentityConflict",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "CommunicationAnomaly",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "CommunicationEndpoint",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TemporalEntity"
+      },
+      {
+        "domain": "Plat",
+        "id": "hasPotentialIllegalActivity",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "SensitiveArea"
+      },
+      {
+        "domain": "Event",
+        "id": "hasTextEvidence",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "TextEvidence"
+      },
+      {
+        "domain": "Plat",
+        "id": "declaredAs",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "DeclarationStatement"
+      },
+      {
+        "domain": "Plat",
+        "id": "calledBy",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "VHFCallEvent"
+      },
+      {
+        "domain": "CommunicationEvent",
+        "id": "sentTo",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "CommunicationEndpoint"
+      },
+      {
+        "domain": "DeclarationStatement",
+        "id": "contradicts",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "InspectionObservation"
+      },
+      {
+        "domain": "Event",
+        "id": "reportedBy",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "TextEvidence"
+      },
+      {
+        "datatype": "string",
+        "domain": "TextEvidence",
+        "id": "callSign",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "DeclarationStatement",
+        "id": "declaredVesselType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "DeclarationStatement",
+        "id": "declaredGearType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "VHFCallEvent",
+        "id": "callAttempts",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "VHFCallEvent",
+        "id": "responseStatus",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "CommunicationEvent",
+        "id": "encryptedMessageCount",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "TextEvidence",
+        "id": "textSource",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "TextEvidence",
+        "id": "rawTextSpan",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "id": "R2",
+        "kind": "rule",
+        "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ LoiteringState(?s) ^ locatedIn(?v, ?a) ^ SensitiveArea(?a) -> hasPotentialIllegalActivity(?v, ?a)"
+      },
+      {
+        "id": "R3",
+        "kind": "rule",
+        "swrl": "Event(?e) ^ hasSubject(?e, ?v) ^ hasPotentialIllegalActivity(?v, ?a) -> SuspectedIllegalFishingActivity(?e)"
+      },
+      {
+        "id": "R4",
+        "kind": "rule",
+        "swrl": "DeclarationStatement(?d) ^ contradicts(?d, ?o) ^ Event(?e) ^ hasTextEvidence(?e, ?d) -> IdentityConflict(?e)"
+      },
+      {
+        "id": "R5",
+        "kind": "rule",
+        "swrl": "VHFCallEvent(?c) ^ callAttempts(?c, ?n) ^ swrlb:greaterThan(?n, 2) ^ Event(?e) ^ hasTextEvidence(?e, ?t) -> CommunicationAnomaly(?e)"
+      },
+      {
+        "id": "R6",
+        "kind": "rule",
+        "swrl": "SuspectedIllegalFishingActivity(?e) ^ reportedBy(?e, ?t) -> Event(?e)"
+      }
+    ],
+    "impact": {
+      "affectedNodeIds": [
+        "A-03",
+        "AIS-017",
+        "Radar-017",
+        "S-017-0",
+        "V-017"
+      ],
+      "domains": [
+        "CommunicationEvent",
+        "DeclarationStatement",
+        "Event",
+        "FishingEvent",
+        "Plat",
+        "TemporalEntity",
+        "TextEvidence",
+        "VHFCallEvent"
+      ],
+      "graphNodesExamined": 5,
+      "note": "Conservative review scope: all supplied graph nodes; no existing data is rewritten.",
+      "operatorCount": 29,
+      "rollback": "retain immutable parent version; no graph writes before approval"
+    },
+    "validation": {
+      "cacheHit": false,
+      "cachedDurationMs": null,
+      "checks": {
+        "baseVersion": true,
+        "classHierarchy": true,
+        "disjointness": true,
+        "domainRangeDeclarations": true,
+        "ruleReferences": true
+      },
+      "consistent": true,
+      "durationMs": 1881.88,
+      "engine": "HermiT",
+      "hermitExecuted": true,
+      "hermitResultUsed": true,
+      "ontologyVersion": "01",
+      "proposalId": "EP-d6ace980d393461f99a344a427f94437",
+      "reason": null,
+      "unsatisfiableClasses": [],
+      "violatedConstraints": []
+    },
+    "decision": null,
+    "reviewWaitMs": 55514.224,
+    "workflowElapsedMs": 280563.947,
+    "activeElapsedMs": 225049.723,
+    "timedOut": false,
+    "counts": {
+      "classes": {
+        "base": 14,
+        "candidate": 23
+      },
+      "objectProperties": {
+        "base": 11,
+        "candidate": 18
+      },
+      "dataProperties": {
+        "base": 8,
+        "candidate": 16
+      },
+      "rules": {
+        "base": 1,
+        "candidate": 6
+      }
+    },
+    "fastCommitted": 1,
+    "graphNodeCount": 6
+  },
+  "adminPid": 16460
+}

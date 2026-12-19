@@ -1,0 +1,984 @@
+{
+  "nodes": {
+    "V-017": {
+      "types": [
+        "FishingVessel"
+      ],
+      "properties": {
+        "vesselType": "fishing"
+      }
+    },
+    "A-03": {
+      "types": [
+        "SensitiveArea"
+      ],
+      "properties": {
+        "name": "A-03"
+      }
+    },
+    "S-017-0": {
+      "types": [
+        "UnderWayState"
+      ],
+      "validFrom": "2026-11-11T09:00:00+08:00",
+      "validTo": "2026-11-11T10:06:00+08:00",
+      "properties": {
+        "speed": 8.2
+      }
+    },
+    "AIS-017": {
+      "types": [
+        "Device"
+      ],
+      "properties": {
+        "deviceNumber": "AIS-017"
+      }
+    },
+    "Radar-017": {
+      "types": [
+        "Device"
+      ],
+      "properties": {
+        "deviceNumber": "Radar-017"
+      }
+    },
+    "S-017-FAST": {
+      "types": [
+        "LoiteringState"
+      ],
+      "properties": {}
+    },
+    "S-017-1": {
+      "types": [
+        "LoiteringState"
+      ],
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "validFrom": "2026-11-11T10:06:00+08:00",
+        "validTo": null
+      }
+    },
+    "E-017": {
+      "types": [
+        "SuspectedIllegalFishingActivity"
+      ],
+      "properties": {
+        "reviewStatus": "pending",
+        "confidence": 0.95,
+        "baseConfidence": 0.9,
+        "threatLevel": "elevated",
+        "labels": [
+          "身份矛盾",
+          "通信异常"
+        ],
+        "ruleHits": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      "evidence": [
+        "EV-AIS-1006",
+        "EV-RADAR-1006",
+        "EV-AIS-1012",
+        "EV-RADAR-1012",
+        "EV-AIS-1019",
+        "EV-RADAR-1019",
+        "TX-AIS-017",
+        "TX-EO-017",
+        "TX-VHF-017",
+        "TX-COMM-017",
+        "TX-REPORT-017"
+      ]
+    },
+    "TX-AIS-017": {
+      "types": [
+        "DeclarationStatement"
+      ],
+      "properties": {
+        "textSource": "AISStatic",
+        "rawText": "船名：海研017；呼号：BXYZ7；申报船型：捕捞船；申报渔具：拖网。",
+        "rawTextSpan": "[0, 35]",
+        "timestamp": "2026-11-11T10:05:00+08:00",
+        "vesselName": "海研017",
+        "callSign": "BXYZ7",
+        "declaredVesselType": "捕捞船",
+        "declaredGearType": "拖网"
+      }
+    },
+    "TX-EO-017": {
+      "types": [
+        "InspectionObservation"
+      ],
+      "properties": {
+        "textSource": "EOAnnotation",
+        "rawText": "标注：无渔具；发现定向天线。",
+        "rawTextSpan": "[0, 14]",
+        "timestamp": "2026-11-11T10:12:30+08:00",
+        "hasFishingGear": false,
+        "hasDirectionalAntenna": true
+      }
+    },
+    "TX-VHF-017": {
+      "types": [
+        "VHFCallEvent",
+        "TextEvidence"
+      ],
+      "properties": {
+        "textSource": "VHFTranscript",
+        "rawText": "呼叫3次，均无应答。",
+        "rawTextSpan": "[0, 10]",
+        "timestamp": "2026-11-11T10:15:00+08:00",
+        "callAttempts": 3,
+        "responseStatus": "no_response"
+      },
+      "evidence": [
+        "TX-VHF-017"
+      ]
+    },
+    "TX-COMM-017": {
+      "types": [
+        "CommunicationEvent",
+        "TextEvidence"
+      ],
+      "properties": {
+        "textSource": "CommunicationMonitor",
+        "rawText": "窗口内监测到加密短报文25条；境外地址：203.0.113.17。",
+        "rawTextSpan": "[0, 33]",
+        "timestamp": "2026-11-11T10:18:00+08:00",
+        "encryptedMessageCount": 25,
+        "foreignAddress": "203.0.113.17"
+      },
+      "evidence": [
+        "TX-COMM-017"
+      ]
+    },
+    "TX-REPORT-017": {
+      "types": [
+        "TextEvidence"
+      ],
+      "properties": {
+        "textSource": "PublicReport",
+        "rawText": "举报：疑似非法捕捞，请核查该船。",
+        "rawTextSpan": "[0, 16]",
+        "timestamp": "2026-11-11T10:20:00+08:00",
+        "reportedSuspicion": true
+      }
+    },
+    "ENDPOINT-c607e1c549bd": {
+      "types": [
+        "CommunicationEndpoint"
+      ],
+      "properties": {
+        "address": "203.0.113.17"
+      }
+    },
+    "V-017-IDENTITY-R-001": {
+      "types": [
+        "IdentityConflict"
+      ],
+      "properties": {
+        "reviewStatus": "pending",
+        "rule": "R4",
+        "confidence": 0.92
+      },
+      "evidence": [
+        "TX-AIS-017",
+        "TX-EO-017"
+      ]
+    },
+    "V-017-COMM-R-001": {
+      "types": [
+        "CommunicationAnomaly"
+      ],
+      "properties": {
+        "reviewStatus": "pending",
+        "rule": "R5",
+        "confidence": 0.93
+      },
+      "evidence": [
+        "TX-COMM-017",
+        "TX-VHF-017"
+      ]
+    }
+  },
+  "temporalValues": {
+    "T0": "2026-11-11T09:00:00+08:00",
+    "T3": "2026-11-11T10:19:00+08:00"
+  },
+  "relations": [
+    {
+      "s": "V-017",
+      "p": "locatedIn",
+      "o": "A-03"
+    },
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-0"
+    },
+    {
+      "s": "S-017-0",
+      "p": "hasInstant",
+      "o": "T0"
+    },
+    {
+      "s": "V-017",
+      "p": "hasDevice",
+      "o": "AIS-017"
+    },
+    {
+      "s": "V-017",
+      "p": "hasDevice",
+      "o": "Radar-017"
+    },
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-FAST"
+    },
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    },
+    {
+      "s": "V-017",
+      "p": "hasPotentialIllegalActivity",
+      "o": "A-03"
+    },
+    {
+      "s": "E-017",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "E-017",
+      "p": "hasObject",
+      "o": "A-03"
+    },
+    {
+      "s": "E-017",
+      "p": "hasInstant",
+      "o": "T3"
+    },
+    {
+      "s": "V-017",
+      "p": "declaredAs",
+      "o": "TX-AIS-017"
+    },
+    {
+      "s": "E-017",
+      "p": "hasTextEvidence",
+      "o": "TX-AIS-017"
+    },
+    {
+      "s": "E-017",
+      "p": "hasTextEvidence",
+      "o": "TX-EO-017"
+    },
+    {
+      "s": "V-017",
+      "p": "calledBy",
+      "o": "TX-VHF-017"
+    },
+    {
+      "s": "TX-VHF-017",
+      "p": "hasTextEvidence",
+      "o": "TX-VHF-017"
+    },
+    {
+      "s": "E-017",
+      "p": "hasTextEvidence",
+      "o": "TX-VHF-017"
+    },
+    {
+      "s": "TX-COMM-017",
+      "p": "hasTextEvidence",
+      "o": "TX-COMM-017"
+    },
+    {
+      "s": "E-017",
+      "p": "hasTextEvidence",
+      "o": "TX-COMM-017"
+    },
+    {
+      "s": "E-017",
+      "p": "hasTextEvidence",
+      "o": "TX-REPORT-017"
+    },
+    {
+      "s": "TX-COMM-017",
+      "p": "sentTo",
+      "o": "ENDPOINT-c607e1c549bd"
+    },
+    {
+      "s": "V-017-IDENTITY-R-001",
+      "p": "hasTextEvidence",
+      "o": "TX-AIS-017"
+    },
+    {
+      "s": "V-017-IDENTITY-R-001",
+      "p": "hasTextEvidence",
+      "o": "TX-EO-017"
+    },
+    {
+      "s": "V-017-IDENTITY-R-001",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "TX-AIS-017",
+      "p": "contradicts",
+      "o": "TX-EO-017"
+    },
+    {
+      "s": "V-017-COMM-R-001",
+      "p": "hasTextEvidence",
+      "o": "TX-COMM-017"
+    },
+    {
+      "s": "V-017-COMM-R-001",
+      "p": "hasTextEvidence",
+      "o": "TX-VHF-017"
+    },
+    {
+      "s": "V-017-COMM-R-001",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "E-017",
+      "p": "reportedBy",
+      "o": "TX-REPORT-017"
+    }
+  ],
+  "evidence": {
+    "EV-AIS-1006": {
+      "id": "EV-AIS-1006",
+      "type": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:06:00+08:00",
+      "confidence": 0.95,
+      "source": "AIS",
+      "trajectoryPattern": "circling"
+    },
+    "EV-RADAR-1006": {
+      "id": "EV-RADAR-1006",
+      "type": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:06:10+08:00",
+      "confidence": 0.9,
+      "source": "Radar"
+    },
+    "EV-AIS-1012": {
+      "id": "EV-AIS-1012",
+      "type": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:12:00+08:00",
+      "confidence": 0.96,
+      "source": "AIS",
+      "trajectoryPattern": "circling"
+    },
+    "EV-RADAR-1012": {
+      "id": "EV-RADAR-1012",
+      "type": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:12:10+08:00",
+      "confidence": 0.91,
+      "source": "Radar"
+    },
+    "EV-AIS-1019": {
+      "id": "EV-AIS-1019",
+      "type": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:19:00+08:00",
+      "confidence": 0.95,
+      "source": "AIS",
+      "trajectoryPattern": "circling"
+    },
+    "EV-RADAR-1019": {
+      "id": "EV-RADAR-1019",
+      "type": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:19:10+08:00",
+      "confidence": 0.92,
+      "source": "Radar"
+    },
+    "TX-AIS-017": {
+      "id": "TX-AIS-017",
+      "source": "AISStatic",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:05:00+08:00",
+      "confidence": 0.95,
+      "rawText": "船名：海研017；呼号：BXYZ7；申报船型：捕捞船；申报渔具：拖网。",
+      "span": [
+        0,
+        35
+      ],
+      "type": "TextEvidence",
+      "modality": "text"
+    },
+    "TX-EO-017": {
+      "id": "TX-EO-017",
+      "source": "EOAnnotation",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:12:30+08:00",
+      "confidence": 0.92,
+      "rawText": "标注：无渔具；发现定向天线。",
+      "span": [
+        0,
+        14
+      ],
+      "type": "TextEvidence",
+      "modality": "text"
+    },
+    "TX-VHF-017": {
+      "id": "TX-VHF-017",
+      "source": "VHFTranscript",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:15:00+08:00",
+      "confidence": 0.94,
+      "rawText": "呼叫3次，均无应答。",
+      "span": [
+        0,
+        10
+      ],
+      "type": "TextEvidence",
+      "modality": "text"
+    },
+    "TX-COMM-017": {
+      "id": "TX-COMM-017",
+      "source": "CommunicationMonitor",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:18:00+08:00",
+      "confidence": 0.93,
+      "rawText": "窗口内监测到加密短报文25条；境外地址：203.0.113.17。",
+      "span": [
+        0,
+        33
+      ],
+      "type": "TextEvidence",
+      "modality": "text"
+    },
+    "TX-REPORT-017": {
+      "id": "TX-REPORT-017",
+      "source": "PublicReport",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:20:00+08:00",
+      "confidence": 0.9,
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "span": [
+        0,
+        16
+      ],
+      "type": "TextEvidence",
+      "modality": "text"
+    }
+  },
+  "provenance": [
+    {
+      "event": "E-017",
+      "evidence": "EV-AIS-1006",
+      "relation": "used"
+    },
+    {
+      "event": "E-017",
+      "evidence": "EV-RADAR-1006",
+      "relation": "used"
+    },
+    {
+      "event": "E-017",
+      "evidence": "EV-AIS-1012",
+      "relation": "used"
+    },
+    {
+      "event": "E-017",
+      "evidence": "EV-RADAR-1012",
+      "relation": "used"
+    },
+    {
+      "event": "E-017",
+      "evidence": "EV-AIS-1019",
+      "relation": "used"
+    },
+    {
+      "event": "E-017",
+      "evidence": "EV-RADAR-1019",
+      "relation": "used"
+    },
+    {
+      "event": "E-017",
+      "evidence": "TX-AIS-017",
+      "relation": "used",
+      "span": [
+        0,
+        35
+      ],
+      "source": "AISStatic",
+      "rawText": "船名：海研017；呼号：BXYZ7；申报船型：捕捞船；申报渔具：拖网。",
+      "timestamp": "2026-11-11T10:05:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "vesselName",
+          "span": [
+            0,
+            8
+          ],
+          "quote": "船名：海研017"
+        },
+        {
+          "predicate": "callSign",
+          "span": [
+            9,
+            17
+          ],
+          "quote": "呼号：BXYZ7"
+        },
+        {
+          "predicate": "declaredVesselType",
+          "span": [
+            18,
+            26
+          ],
+          "quote": "申报船型：捕捞船"
+        },
+        {
+          "predicate": "declaredGearType",
+          "span": [
+            27,
+            34
+          ],
+          "quote": "申报渔具：拖网"
+        }
+      ]
+    },
+    {
+      "event": "E-017",
+      "evidence": "TX-EO-017",
+      "relation": "used",
+      "span": [
+        0,
+        14
+      ],
+      "source": "EOAnnotation",
+      "rawText": "标注：无渔具；发现定向天线。",
+      "timestamp": "2026-11-11T10:12:30+08:00",
+      "factSpans": [
+        {
+          "predicate": "hasFishingGear",
+          "span": [
+            3,
+            6
+          ],
+          "quote": "无渔具"
+        },
+        {
+          "predicate": "hasDirectionalAntenna",
+          "span": [
+            7,
+            13
+          ],
+          "quote": "发现定向天线"
+        }
+      ]
+    },
+    {
+      "event": "E-017",
+      "evidence": "TX-VHF-017",
+      "relation": "used",
+      "span": [
+        0,
+        10
+      ],
+      "source": "VHFTranscript",
+      "rawText": "呼叫3次，均无应答。",
+      "timestamp": "2026-11-11T10:15:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "callAttempts",
+          "span": [
+            0,
+            4
+          ],
+          "quote": "呼叫3次"
+        },
+        {
+          "predicate": "responseStatus",
+          "span": [
+            6,
+            9
+          ],
+          "quote": "无应答"
+        }
+      ]
+    },
+    {
+      "event": "E-017",
+      "evidence": "TX-COMM-017",
+      "relation": "used",
+      "span": [
+        0,
+        33
+      ],
+      "source": "CommunicationMonitor",
+      "rawText": "窗口内监测到加密短报文25条；境外地址：203.0.113.17。",
+      "timestamp": "2026-11-11T10:18:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "encryptedMessageCount",
+          "span": [
+            6,
+            14
+          ],
+          "quote": "加密短报文25条"
+        },
+        {
+          "predicate": "foreignAddress",
+          "span": [
+            15,
+            32
+          ],
+          "quote": "境外地址：203.0.113.17"
+        }
+      ]
+    },
+    {
+      "event": "E-017",
+      "evidence": "TX-REPORT-017",
+      "relation": "used",
+      "span": [
+        0,
+        16
+      ],
+      "source": "PublicReport",
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "timestamp": "2026-11-11T10:20:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "reportedSuspicion",
+          "span": [
+            0,
+            9
+          ],
+          "quote": "举报：疑似非法捕捞"
+        }
+      ]
+    },
+    {
+      "event": "TX-VHF-017",
+      "evidence": "TX-VHF-017",
+      "relation": "used",
+      "span": [
+        0,
+        10
+      ],
+      "source": "VHFTranscript",
+      "rawText": "呼叫3次，均无应答。",
+      "timestamp": "2026-11-11T10:15:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "callAttempts",
+          "span": [
+            0,
+            4
+          ],
+          "quote": "呼叫3次"
+        },
+        {
+          "predicate": "responseStatus",
+          "span": [
+            6,
+            9
+          ],
+          "quote": "无应答"
+        }
+      ]
+    },
+    {
+      "event": "TX-COMM-017",
+      "evidence": "TX-COMM-017",
+      "relation": "used",
+      "span": [
+        0,
+        33
+      ],
+      "source": "CommunicationMonitor",
+      "rawText": "窗口内监测到加密短报文25条；境外地址：203.0.113.17。",
+      "timestamp": "2026-11-11T10:18:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "encryptedMessageCount",
+          "span": [
+            6,
+            14
+          ],
+          "quote": "加密短报文25条"
+        },
+        {
+          "predicate": "foreignAddress",
+          "span": [
+            15,
+            32
+          ],
+          "quote": "境外地址：203.0.113.17"
+        }
+      ]
+    },
+    {
+      "event": "V-017-IDENTITY-R-001",
+      "evidence": "TX-AIS-017",
+      "relation": "used",
+      "span": [
+        0,
+        35
+      ],
+      "source": "AISStatic",
+      "rawText": "船名：海研017；呼号：BXYZ7；申报船型：捕捞船；申报渔具：拖网。",
+      "timestamp": "2026-11-11T10:05:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "vesselName",
+          "span": [
+            0,
+            8
+          ],
+          "quote": "船名：海研017"
+        },
+        {
+          "predicate": "callSign",
+          "span": [
+            9,
+            17
+          ],
+          "quote": "呼号：BXYZ7"
+        },
+        {
+          "predicate": "declaredVesselType",
+          "span": [
+            18,
+            26
+          ],
+          "quote": "申报船型：捕捞船"
+        },
+        {
+          "predicate": "declaredGearType",
+          "span": [
+            27,
+            34
+          ],
+          "quote": "申报渔具：拖网"
+        }
+      ]
+    },
+    {
+      "event": "V-017-IDENTITY-R-001",
+      "evidence": "TX-EO-017",
+      "relation": "used",
+      "span": [
+        0,
+        14
+      ],
+      "source": "EOAnnotation",
+      "rawText": "标注：无渔具；发现定向天线。",
+      "timestamp": "2026-11-11T10:12:30+08:00",
+      "factSpans": [
+        {
+          "predicate": "hasFishingGear",
+          "span": [
+            3,
+            6
+          ],
+          "quote": "无渔具"
+        },
+        {
+          "predicate": "hasDirectionalAntenna",
+          "span": [
+            7,
+            13
+          ],
+          "quote": "发现定向天线"
+        }
+      ]
+    },
+    {
+      "event": "V-017-COMM-R-001",
+      "evidence": "TX-COMM-017",
+      "relation": "used",
+      "span": [
+        0,
+        33
+      ],
+      "source": "CommunicationMonitor",
+      "rawText": "窗口内监测到加密短报文25条；境外地址：203.0.113.17。",
+      "timestamp": "2026-11-11T10:18:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "encryptedMessageCount",
+          "span": [
+            6,
+            14
+          ],
+          "quote": "加密短报文25条"
+        },
+        {
+          "predicate": "foreignAddress",
+          "span": [
+            15,
+            32
+          ],
+          "quote": "境外地址：203.0.113.17"
+        }
+      ]
+    },
+    {
+      "event": "V-017-COMM-R-001",
+      "evidence": "TX-VHF-017",
+      "relation": "used",
+      "span": [
+        0,
+        10
+      ],
+      "source": "VHFTranscript",
+      "rawText": "呼叫3次，均无应答。",
+      "timestamp": "2026-11-11T10:15:00+08:00",
+      "factSpans": [
+        {
+          "predicate": "callAttempts",
+          "span": [
+            0,
+            4
+          ],
+          "quote": "呼叫3次"
+        },
+        {
+          "predicate": "responseStatus",
+          "span": [
+            6,
+            9
+          ],
+          "quote": "无应答"
+        }
+      ]
+    }
+  ],
+  "commits": [
+    {
+      "commitId": "C-0001",
+      "planId": "P-FAST-WAITING",
+      "summary": {
+        "streamInputDigest": null,
+        "planId": "P-FAST-WAITING",
+        "planDigest": "7230a762c6d142c78e58a01d81fac684b5b2de8d6eb87e6e0f23fa4d0a942e89",
+        "commitId": "C-0001",
+        "success": true,
+        "idempotentReplay": false,
+        "changedSubgraph": [
+          "V-017",
+          "S-017-FAST"
+        ],
+        "createdNodes": 1,
+        "createdRelations": 1,
+        "createdTypeAssertions": 1,
+        "closedStates": 0,
+        "attachedEvidence": 0,
+        "registeredEvidence": 0,
+        "toolCalls": 4,
+        "failure": null
+      }
+    },
+    {
+      "commitId": "C-0002",
+      "planId": "P-V-017-R-001",
+      "summary": {
+        "streamInputDigest": null,
+        "planId": "P-V-017-R-001",
+        "planDigest": "323960323ae0237508548c9ae96768c1310d62984a1243ae40c0e9a171f42351",
+        "commitId": "C-0002",
+        "success": true,
+        "idempotentReplay": false,
+        "changedSubgraph": [
+          "V-017",
+          "A-03",
+          "S-017-1",
+          "S-017-0",
+          "E-017",
+          "TX-AIS-017",
+          "TX-EO-017",
+          "TX-VHF-017",
+          "TX-COMM-017",
+          "TX-REPORT-017",
+          "ENDPOINT-c607e1c549bd",
+          "V-017-IDENTITY-R-001",
+          "V-017-COMM-R-001"
+        ],
+        "createdNodes": 10,
+        "createdRelations": 23,
+        "createdTypeAssertions": 12,
+        "closedStates": 1,
+        "attachedEvidence": 17,
+        "registeredEvidence": 11,
+        "toolCalls": 76,
+        "failure": null
+      }
+    }
+  ],
+  "appliedPlans": {
+    "P-FAST-WAITING": {
+      "streamInputDigest": null,
+      "planId": "P-FAST-WAITING",
+      "planDigest": "7230a762c6d142c78e58a01d81fac684b5b2de8d6eb87e6e0f23fa4d0a942e89",
+      "commitId": "C-0001",
+      "success": true,
+      "idempotentReplay": false,
+      "changedSubgraph": [
+        "V-017",
+        "S-017-FAST"
+      ],
+      "createdNodes": 1,
+      "createdRelations": 1,
+      "createdTypeAssertions": 1,
+      "closedStates": 0,
+      "attachedEvidence": 0,
+      "registeredEvidence": 0,
+      "toolCalls": 4,
+      "failure": null
+    },
+    "P-V-017-R-001": {
+      "streamInputDigest": null,
+      "planId": "P-V-017-R-001",
+      "planDigest": "323960323ae0237508548c9ae96768c1310d62984a1243ae40c0e9a171f42351",
+      "commitId": "C-0002",
+      "success": true,
+      "idempotentReplay": false,
+      "changedSubgraph": [
+        "V-017",
+        "A-03",
+        "S-017-1",
+        "S-017-0",
+        "E-017",
+        "TX-AIS-017",
+        "TX-EO-017",
+        "TX-VHF-017",
+        "TX-COMM-017",
+        "TX-REPORT-017",
+        "ENDPOINT-c607e1c549bd",
+        "V-017-IDENTITY-R-001",
+        "V-017-COMM-R-001"
+      ],
+      "createdNodes": 10,
+      "createdRelations": 23,
+      "createdTypeAssertions": 12,
+      "closedStates": 1,
+      "attachedEvidence": 17,
+      "registeredEvidence": 11,
+      "toolCalls": 76,
+      "failure": null
+    }
+  }
+}

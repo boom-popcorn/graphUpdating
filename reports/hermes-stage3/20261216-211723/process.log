@@ -1,0 +1,17 @@
+{"status": "awaiting_review", "runDirectory": "D:\\HZAU\\KG\\code\\code0\\reports\\hermes-stage3\\20261216-211723", "proposalId": "EP-76006e34dee8456ba009e38112989428", "planValidated": true}
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\scripts\run_dual_lane.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "D:\HZAU\KG\code\code0\scripts\run_dual_lane.py", line 37, in main
+    delta = read_json(directory / 'normalized_input.json')
+            ^^^^^^^^^
+UnboundLocalError: cannot access local variable 'read_json' where it is not associated with a value
+Ontology-evolution run failed. Artifacts: D:\HZAU\KG\code\code0\reports\hermes-stage3\20261216-211723
+ËùÔÚÎ»ÖÃ D:\HZAU\KG\code\code0\scripts\run_stage3_hermes.ps1:27 ×Ö·û: 30
++ ... DE -ne 0) { throw "Ontology-evolution run failed. Artifacts: $RunDire ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Ontology-evolut...20261216-211723:String) [], RuntimeException
+    + FullyQualifiedErrorId : Ontology-evolution run failed. Artifacts: D:\HZAU\KG\code\code0\reports\hermes-stage3\20 
+   261216-211723
+ 

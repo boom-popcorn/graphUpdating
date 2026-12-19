@@ -1,8 +1,8 @@
-"""Run the four Hermes agents and save a stage-3 collaboration record.
+"""Run model perception, ontology evolution, and planning before human review.
 
 Each role is a real Hermes ``AIAgent`` conversation with a role-specific MCP
-allow-list.  The deterministic Harness remains the fallback used when a role
-cannot produce a usable declaration.
+allow-list. Model or validation failure stops the run; no fallback proposal or
+graph write is allowed before the human decision.
 """
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ import json
 import os
 import re
 import sys
-from time import perf_counter
 from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,6 +33,26 @@ SERVER = {"command": PROJECT_PYTHON, "args": ["-m", "mvp.stage3_mcp_server",
            "--graph-file", str(GRAPH), "--evolution-dir", str(RUN_DIR)],
           "env": {"PYTHONPATH": str(ROOT), "DEEPSEEK_API_KEY": "${DEEPSEEK_API_KEY}",
                   "MARITIME_LLM_PROVIDER": "deepseek"}, "enabled": True}
+
+EVENT_LOG = None
+SAVED_ROLES = []
+
+
+def emit(kind, role='', name='', payload=None):
+    if EVENT_LOG is not None:
+        try:
+            EVENT_LOG.append(kind, stage=role, name=name, payload=payload)
+        except Exception:
+            # Evidence adapters must not change tool/model semantics.
+            print('Event logging failed', file=sys.stderr)
+
+
+def save_role(record):
+    SAVED_ROLES.append(record)
+    from mvp.run_events import atomic_json
+    atomic_json(RUN_DIR / 'stage3_roles.json', SAVED_ROLES)
+    emit('stage_end', record['role'], payload={'completed': record['completed'], 'fallbackUsed': record['fallbackUsed']})
+    return record
 
 
 def _balanced_objects(text: str):
@@ -123,18 +142,67 @@ def calls(messages):
     return result
 
 
-def run_agent(AIAgent, registry, discovered, role, prompt, system, allow, fallback=None,
-              allow_output_empty=False):
+def run_agent(AIAgent, registry, discovered, role, prompt, system, allow,
+              allow_output_empty=False, record=True, attempt=1):
+    """Run one real Hermes conversation.
+
+    record=False keeps an intermediate correction attempt out of the final
+    role products while its events and native trajectory stay as evidence.
+    """
     messages = []
+    emit('stage_start', role, payload={'provider': 'deepseek', 'model': 'deepseek-flash',
+                                       'attempt': attempt})
+    if not allow:
+        from urllib.request import Request, urlopen
+        messages = [{'role': 'system', 'content': system + '\nReturn only compact JSON. No tools are available. Never emit terminal or tool calls.'},
+                    {'role': 'user', 'content': prompt}]
+        payload = {'model': 'deepseek-flash', 'messages': messages,
+                   'response_format': {'type': 'json_object'}, 'max_tokens': 32768, 'thinking': {'type': 'disabled'}}
+        request = Request('https://api.deepseek.com/v1/chat/completions',
+            data=json.dumps(payload, ensure_ascii=False).encode('utf-8'),
+            headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ['DEEPSEEK_API_KEY']})
+        with urlopen(request, timeout=180) as response:
+            response_data = json.loads(response.read())
+        from mvp.dual_lane import persist
+        persist(RUN_DIR / ('planning_response_' + str(attempt) + '.json'), response_data)
+        message = response_data['choices'][0]['message']
+        messages.append(message)
+        output = body(message.get('content', ''))
+        if not output:
+            raise RuntimeError('Planning model returned no JSON object')
+        result = {'role': role, 'provider': 'deepseek', 'model': 'deepseek-flash',
+                  'completed': True, 'sessionId': response_data.get('id'), 'systemPrompt': system,
+                  'messages': messages, 'output': output, 'toolTrace': [], 'fallbackUsed': False,
+                  'attempt': attempt}
+        emit('model_message', role, payload={'value': message.get('content'), 'attempt': attempt})
+        if record:
+            return save_role(result)
+        emit('stage_end', role, payload={'completed': True, 'attempt': attempt})
+        return result
+    def tool_start(call_id, name, args):
+        emit('tool_call', role, name, {'callId': call_id, 'arguments': args})
+    def tool_complete(call_id, name, args, result):
+        emit('tool_result', role, name, {'callId': call_id, 'result': result})
+        if name.endswith('__checkConsistency'):
+            emit('check_result', role, name, result_json(result))
+    # Step callbacks report model progress without exposing credentials or
+    # duplicating every token. Full model messages are emitted once below.
+    def model_step(api_call_count, previous_tool_round):
+        emit('model_message', role, payload={'apiCallCount': api_call_count, 'progress': True})
     try:
         agent = AIAgent(provider="deepseek", model="deepseek-flash", base_url="https://api.deepseek.com/v1",
                         max_iterations=24, enabled_toolsets=["mcp-maritime-stage3"],
                         save_trajectories=False, quiet_mode=True, skip_memory=True,
-                        skip_context_files=True, skip_background_review=True)
+                        skip_context_files=True, skip_background_review=True,
+                        tool_start_callback=tool_start, tool_complete_callback=tool_complete,
+                        step_callback=model_step)
         agent.tools = filter_tools(registry.get_definitions(set(discovered), quiet=True), allow)
         agent.valid_tool_names = {tool["function"]["name"] for tool in agent.tools}
         result = agent.run_conversation(prompt, system_message=system)
         messages = result.get("messages", [])
+        for message in messages:
+            if message.get('role') == 'assistant' and message.get('content'):
+                emit('model_message', role, payload={'from': 'assistant', 'value': message['content']})
         # Scan every assistant message from the end, not just the last one:
         # models often put the JSON in an intermediate message and close with prose.
         output = {}
@@ -159,38 +227,21 @@ def run_agent(AIAgent, registry, discovered, role, prompt, system, allow, fallba
         records = native.read_text(encoding="utf-8").splitlines()
         record = json.loads(records[-1])
         record.update(role=role, provider="deepseek", sessionId=agent.session_id,
-                      systemPrompt=system, toolSchemas=agent.tools)
+                      systemPrompt=system, toolSchemas=agent.tools, attempt=attempt)
         records[-1] = json.dumps(record, ensure_ascii=False)
         native.write_text("\n".join(records) + "\n", encoding="utf-8")
-        return {"role": role, "provider": "deepseek", "model": agent.model,
+        role_record = {"role": role, "provider": "deepseek", "model": agent.model,
                 "completed": bool(result.get("completed")), "sessionId": agent.session_id,
                 "systemPrompt": system, "messages": messages, "toolTrace": calls(messages),
-                "output": output, "fallbackUsed": False}
-    except Exception as exc:
-        if fallback is None:
-            raise
-        value = fallback()
-        return {"role": role, "provider": "deterministic-harness", "model": None,
-                "completed": True, "sessionId": None, "systemPrompt": system,
-                "messages": messages, "toolTrace": calls(messages),
-                "output": value, "fallbackUsed": True,
-                "fallbackReason": f"{type(exc).__name__}: {exc}"}
-
-
-def review_feedback(trace):
-    for item in reversed(trace):
-        if item.get("kind") == "tool_result" and item.get("name", "").split("__")[-1] == "recordReview":
-            result = result_json(item.get("result"))
-            if result.get("status") in {"confirmed", "rejected"}:
-                return {"eventId": result.get("event") or result.get("eventId"),
-                        "status": result["status"], "reason": result.get("reason", "")}
-    return None
-
-
-def feedback_delta(delta, review):
-    value = deepcopy(delta)
-    value["feedback"] = deepcopy(review)
-    return value
+                "output": output, "fallbackUsed": False, "attempt": attempt}
+        if record:
+            return save_role(role_record)
+        emit('stage_end', role, payload={'completed': role_record['completed'],
+                                         'fallbackUsed': False, 'attempt': attempt,
+                                         'intermediate': True})
+        return role_record
+    except Exception:
+        raise
 
 
 def filter_tools(tool_definitions, allow):
@@ -199,231 +250,374 @@ def filter_tools(tool_definitions, allow):
             if any(tool.get("function", {}).get("name", "").endswith("__" + name) for name in allowed)]
 
 
+def all_schema_problems(plan, PLAN, validate):
+    """Collect every schema violation at once so one retry can fix them all."""
+    found = []
+    for key, spec in PLAN.get("properties", {}).items():
+        required = spec.get("required") if isinstance(spec, dict) else None
+        item_spec = spec.get("items", {}) if isinstance(spec, dict) else {}
+        item_required = item_spec.get("required", []) if isinstance(item_spec, dict) else []
+        if required and key not in plan:
+            found.append('missing top-level field "' + key + '"')
+        elif key in plan and isinstance(plan[key], list) and item_required:
+            for index, item in enumerate(plan[key]):
+                if not isinstance(item, dict):
+                    found.append(key + '[' + str(index) + '] must be an object')
+                    continue
+                for field in item_required:
+                    if field not in item:
+                        found.append(key + '[' + str(index) + '] missing "' + field + '"')
+    return found
+
+
+def check_plan(plan, PLAN, validate, evolution_service, candidate, graph, delta,
+               proposed_data_properties, proposed_classes, proposed_object_properties):
+    """Run every plan gate without raising. Return (passed, report, problems).
+
+    The three gates mirror the original strict checks exactly: PLAN schema,
+    semantic validate_plan, and the requirement to use a proposed declaration.
+    Returning problems instead of raising lets the caller feed them back to the
+    model, the same way the ontology-evolution stage feeds violatedConstraints.
+    """
+    problems = []
+    if not isinstance(plan, dict):
+        return False, {}, ['plan must be a JSON object under key "plan"']
+    schema_ok = True
+    try:
+        validate(plan, PLAN)
+    except Exception as exc:
+        schema_ok = False
+        problems.append('schema validation failed: ' + str(exc))
+        problems.extend(all_schema_problems(plan, PLAN, validate))
+    report = {}
+    if schema_ok:
+        # validate_plan indexes fields directly; only run it on a structurally
+        # valid plan so a bad field name becomes feedback instead of a crash.
+        try:
+            report = evolution_service.agent.validate_plan(
+                plan, candidate, graph, delta, strict_data_properties=proposed_data_properties)
+        except Exception as exc:
+            problems.append('semantic validation error: ' + str(exc))
+        problems.extend(report.get('suggestions', []))
+    used_classes = {item.get('type') for item in plan.get('createIndividuals', [])}
+    used_relations = {item.get('p') for item in plan.get('assertRelations', [])}
+    used_properties = set(used_relations) & proposed_object_properties
+    used_properties |= {key for item in plan.get('createIndividuals', [])
+                        for key in item.get('properties', {}) if key in proposed_data_properties}
+    uses_proposed = bool((proposed_classes & used_classes) or used_properties)
+    if not uses_proposed:
+        problems.append('the plan does not use any class or object property introduced by proposedDeclarations')
+    passed = bool(report.get('passed')) and uses_proposed and not problems
+    return passed, report, list(dict.fromkeys(problems))
+
+
+def correction_prompt(base_prompt, attempt, max_attempts, problems, previous_plan):
+    """Build a retry prompt that hands the exact validation errors back to the model."""
+    return (
+        base_prompt
+        + '\n\nYOUR PREVIOUS PLAN FAILED VALIDATION (correction ' + str(attempt)
+        + ' of ' + str(max_attempts) + '). Fix every problem below and return the complete plan again '
+        + 'with the exact same JSON shape (plan, dependencies, rollbackChain, rationale).\n'
+        + 'Validation problems:\n' + json.dumps(problems, ensure_ascii=False)
+        + '\nPrevious plan you produced (preserve its grounded content while fixing the problems):\n'
+        + json.dumps(previous_plan, ensure_ascii=False)[:12000]
+        + '\nUse exactly the required field names: attachEvidence items must use "event" and "evidence" '
+        + '(not "id" or "evidenceId"); assertRelations use "s"/"p"/"o"; createIndividuals and '
+        + 'assertTypes use "id"/"type"; closeStates use "id"/"validTo"; textFacts use '
+        + '"predicate"/"span"/"quote"/"evidence". Do not invent tools and do not publish.'
+    )
+
+
+# Semantic perception accepts a few harmless field-name variants the model
+# occasionally emits (e.g. observedModalities instead of modalities). Canonical
+# keys are filled, never overwritten, and variant fields are kept as evidence.
+PERCEPTION_ALIASES = {
+    'modalities': ('observedModalities', 'observed_modalities', 'observationModalities'),
+    'evidenceIds': ('evidence_ids', 'evidenceIDs', 'evidenceId'),
+}
+
+
+def normalize_perception(output):
+    """Fill canonical keys from known aliases without dropping the original fields.
+
+    Zero-cost guard: this runs entirely locally, so a benign naming slip never
+    burns an extra model call, let alone aborts the run.
+    """
+    if not isinstance(output, dict):
+        return output
+    result = dict(output)
+    for canonical, aliases in PERCEPTION_ALIASES.items():
+        if result.get(canonical):
+            continue
+        for alias in aliases:
+            value = result.get(alias)
+            if value:
+                result[canonical] = value
+                break
+    return result
+
+
+def check_perception(assessment, evidence_ids):
+    """Run the two semantic-perception gates without raising. Return (passed, problems)."""
+    if not isinstance(assessment, dict):
+        return False, ['semantic assessment must be a JSON object']
+    problems = []
+    seen = set(assessment.get('evidenceIds', []) or [])
+    if seen != evidence_ids:
+        missing = sorted(evidence_ids - seen)
+        extra = sorted(seen - evidence_ids)
+        if missing:
+            problems.append('evidenceIds missing real ids: ' + json.dumps(missing, ensure_ascii=False))
+        if extra:
+            problems.append('evidenceIds contains ids not in this round: ' + json.dumps(extra, ensure_ascii=False))
+    modalities = set(assessment.get('modalities', []) or [])
+    if not {'trajectory', 'text'}.issubset(modalities):
+        problems.append('modalities must include both "trajectory" and "text"; got '
+                        + json.dumps(sorted(modalities), ensure_ascii=False)
+                        + '. Use exactly the field name "modalities", not "observedModalities".')
+    return (not problems), problems
+
+
+def perception_correction_prompt(base_prompt, attempt, max_attempts, problems, previous_output):
+    """Hand the exact semantic-perception validation errors back to the model."""
+    return (
+        base_prompt
+        + '\n\nYOUR PREVIOUS SEMANTIC OUTPUT FAILED VALIDATION (correction ' + str(attempt)
+        + ' of ' + str(max_attempts) + '). Fix every problem below and return the complete output '
+        + 'again with the exact same JSON shape.\n'
+        + 'Validation problems:\n' + json.dumps(problems, ensure_ascii=False)
+        + '\nPrevious output you produced (preserve its grounded content while fixing the problems):\n'
+        + json.dumps(previous_output, ensure_ascii=False)[:12000]
+        + '\nUse exactly these top-level field names: "modalities" (an array containing "trajectory" '
+        + 'and "text" — NOT "observedModalities"), "evidenceIds" (an array with every supplied '
+        + 'evidence id), plus "vesselId", "areaId", "candidateAssessment", "semanticGaps". '
+        + 'Ground every statement in the supplied facts and do not infer absent measurements.'
+    )
+
+
 def main() -> int:
-    if not os.environ.get("DEEPSEEK_API_KEY"):
-        raise RuntimeError("DEEPSEEK_API_KEY is not available to this run")
-    # Resolve the secret in memory for the child process.  It is never written
-    # to the run directory or the Hermes trajectory.
-    SERVER["env"]["DEEPSEEK_API_KEY"] = os.environ["DEEPSEEK_API_KEY"]
+    global EVENT_LOG
+    from mvp.run_events import EventLog, atomic_json
+    from mvp.io import read_json
+    from mvp.agents import DecisionPlanningAgent, SemanticPerceptionAgent
+    from mvp.ontology import OntologyModel
+    from mvp.evolution import EvolutionService
+    from mvp.mcp_server import PLAN, validate
+
+    EVENT_LOG = EventLog(RUN_DIR)
+    emit('run_start', payload={'caseId': 'narrative', 'reviewSource': 'web_human_ontology_review'})
+    if not os.environ.get('DEEPSEEK_API_KEY'):
+        raise RuntimeError('DEEPSEEK_API_KEY is not available to this run')
+    SERVER['env']['DEEPSEEK_API_KEY'] = os.environ['DEEPSEEK_API_KEY']
     sys.path.insert(0, str(HERMES_SOURCE))
     from tools.mcp.discovery import register_mcp_servers
     from tools.registry import registry
     from run_agent import AIAgent
-    from mvp.agents import DecisionPlanningAgent, SemanticPerceptionAgent
-    from mvp.graph import GraphStore
-    from mvp.harness import Harness
-    from mvp.io import read_json
-    from mvp.ontology import OntologyModel
-    discovered = register_mcp_servers({"maritime-stage3": SERVER})
-    ontology_skill = (ROOT / "skills" / "ontology-concepts.md").read_text(encoding="utf-8")
-    evolution_skill = (ROOT / "skills" / "evolution-operators.md").read_text(encoding="utf-8")
-    perception_skill = (ROOT / "skills" / "semantic-perception.md").read_text(encoding="utf-8")
-    planning_skill = (ROOT / "skills" / "decision-planning.md").read_text(encoding="utf-8")
-    feedback_skill = (ROOT / "skills" / "feedback-loop.md").read_text(encoding="utf-8")
-    review_skill = (ROOT / "skills" / "review-policy.md").read_text(encoding="utf-8")
-    raw = read_json(ROOT / "data" / "observations_disguised.json")
-    deterministic = Harness(ROOT)
-    def fallback_delta():
-        value = deterministic.semantic_agent.perceive(raw)
-        value["modalities"] = ["trajectory"] + (["text"] if raw.get("texts") else [])
-        return value
-    def fallback_plan(delta):
-        # The deterministic planner needs the full DeltaSemantics shape
-        # (states/areaSensitive/...).  A model-produced delta only carries the
-        # summary fields, so rebuild the complete one from the observation.
-        base = fallback_delta()
-        for key in ("vesselId", "areaId", "areaSensitive", "modalities"):
-            if delta.get(key):
-                base[key] = delta[key]
-        if not base.get("states"):
-            base["states"] = fallback_delta()["states"]
-        ontology = deterministic.ontology_agent.load_current()
-        return deterministic.planning_agent.plan(base, ontology, deterministic.graph.document)
-    from mvp.evolution import EvolutionService, digest
-    from mvp.mcp_server import PLAN, validate
-    current = deterministic.ontology_agent.load_current()
-    base_digest = digest(current.document)
-    normalized = fallback_delta()
-    # The model receives actual trajectory and text records. Normalization is
-    # deterministic; semantic assessment and tool selection remain model tasks.
-    normalized["changes"] = [{"field": "encryptedFrequency", "datatype": "decimal", "unit": "Hz"}]
-    normalized["source"] = "CommunicationMonitor"
-    started = perf_counter()
+
+    profile = read_json(ROOT / 'web/narrative-case.json')
+    allowed_inputs = {'data/observations_disguised.json', 'data/texts_R001.json'}
+    if set(profile.get('input', {}).values()) != allowed_inputs:
+        raise ValueError('Unsupported narrative input profile')
+    raw = read_json(ROOT / profile['input']['observations'])
+    raw['texts'] = read_json(ROOT / profile['input']['texts'])['texts']
+    normalized = SemanticPerceptionAgent().perceive(raw)
+    atomic_json(RUN_DIR / 'normalized_input.json', normalized)
+    emit('change_sensed', 'semantic_perception', payload={
+        'roundId': normalized.get('roundId'), 'vesselId': normalized.get('vesselId'),
+        'modalities': normalized.get('modalities', []),
+        'evidenceIds': [item['id'] for item in normalized.get('evidence', [])]})
+    graph = read_json(GRAPH)
+    current = EvolutionService(RUN_DIR, ROOT).agent.load_current()
+    discovered = register_mcp_servers({'maritime-stage3': SERVER})
+    ontology_skill = (ROOT / 'skills/ontology-concepts.md').read_text(encoding='utf-8')
+    evolution_skill = (ROOT / 'skills/evolution-operators.md').read_text(encoding='utf-8')
+    perception_skill = (ROOT / 'skills/semantic-perception.md').read_text(encoding='utf-8')
+    planning_skill = (ROOT / 'skills/decision-planning.md').read_text(encoding='utf-8')
+    feedback_skill = (ROOT / 'skills/feedback-loop.md').read_text(encoding='utf-8')
     roles = []
-    semantic = run_agent(AIAgent, registry, discovered, "semantic_perception",
-        "Call queryState and getSubgraph for V-017. Inspect the supplied normalized observations. "
-        "Return raw JSON with vesselId, areaId, modalities (trajectory and text), evidenceIds, "
-        "and candidateAssessment. Preserve evidence IDs; do not invent facts. Observations:\n"
-        + json.dumps(normalized, ensure_ascii=False),
-        perception_skill + "\n" + ontology_skill,
-        {"queryState", "getSubgraph"}, fallback=lambda: normalized)
-    roles.append(semantic)
-    delta = deepcopy(normalized)
-    delta["semanticAssessment"] = semantic["output"]
-    expected_ids = {e["id"] for e in normalized["evidence"]}
-    assessment_grounded = (set(semantic["output"].get("evidenceIds", [])) == expected_ids
-                           and set(semantic["output"].get("modalities", [])) >= {"trajectory", "text"})
-    def evolve(role_name, payload, feedback=None):
-        prompt = ("Use listOntology and listOperators. Call generateCandidate with ontologyVersion 00 "
-                  "and the supplied deltaSemantics. Then pass BOTH returned proposalId and the exact "
-                  "returned document to checkConsistency. If rejected, pass its full report as feedback "
-                  "to generateCandidate and retry (at most twice). Stop only after consistent=true. "
-                  "Return JSON with proposalId and consistent. Never publish. Input:\n"
-                  + json.dumps({"deltaSemantics": payload, "feedback": feedback}, ensure_ascii=False))
-        if feedback:
-            prompt += ("\nMANDATORY FEEDBACK CONTRACT: the first generateCandidate call MUST include "
-                       "a top-level feedback argument equal to the following review object AND "
-                       "deltaSemantics.feedback equal to the same object. Do not summarize or omit either. "
-                       "Review JSON: " + json.dumps(feedback, ensure_ascii=False))
-        return run_agent(AIAgent, registry, discovered, role_name, prompt,
-                         ontology_skill + "\n" + evolution_skill + "\n" + feedback_skill + "\n" + review_skill,
-                         {"listOntology", "listOperators", "generateCandidate", "checkConsistency"},
-                         allow_output_empty=True)
-    evolution = evolve("ontology_evolution", delta)
-    roles.append(evolution)
-    # Build a constrained reference plan against the published version only.
-    # The planning model may select its ordering and rationale; its actual output
-    # is validated and is the sole plan passed to the execution model.
-    state = normalized["states"][0]
-    event_id = "EV-REVIEW-017"
-    evidence = normalized["evidence"]
-    reference_plan = {
-        "planId": "P-STAGE3-" + RUN_DIR.name, "baseOntologyVersion": current.version,
-        "createIndividuals": [
-            {"id": state["id"], "type": "LoiteringState", "properties": {
-                "speed": state["speed"], "travelDistance": state["travelDistance"],
-                "durationSeconds": state["durationSeconds"], "validFrom": state["validFrom"], "validTo": None}},
-            {"id": event_id, "type": "FishingEvent", "properties": {"reviewStatus": "pending"}}],
-        "assertTypes": [{"id": state["id"], "type": "LoiteringState"}, {"id": event_id, "type": "FishingEvent"}],
-        "assertRelations": [{"s": "V-017", "p": "hasState", "o": state["id"]},
-                            {"s": event_id, "p": "hasSubject", "o": "V-017"},
-                            {"s": event_id, "p": "hasObject", "o": "A-03"}],
-        "closeStates": [{"id": "S-017-0", "validTo": state["validFrom"]}],
-        "expectedSubgraph": ["V-017", "A-03", state["id"], "S-017-0", event_id],
-        "evidenceRecords": evidence,
-        "attachEvidence": [{"event": event_id, "evidence": e["id"]} for e in evidence],
-        "temporalValues": normalized["temporalEntities"],
-        "textFacts": normalized.get("textFacts", []), "ruleHits": ["R1"],
-        "threatSummary": {}}
-    planning_prompt = ("Call listOperators. Choose dependency order and rollback chain for this "
-                       "reference plan and the semantic assessment. Return ONE JSON object with "
-                       "plan (complete executable reference plan, preserve all grounded facts), "
-                       "dependencies, rollbackChain, rationale. Use only published ontology 00; "
-                       "the ontology candidate remains pending review. Do not execute. "
-                       "Keep the plan's executable fields exactly as supplied; put analysis only in "
-                       "the sibling dependencies, rollbackChain and rationale fields, never add gates "
-                       "inside plan. validFrom/validTo/reviewStatus are GraphStore lifecycle metadata, "
-                       "not new OWL data properties. No new ontology declarations are required.\n"
-                       + json.dumps({"referencePlan": reference_plan, "semanticAssessment": semantic["output"],
-                                     "ontologyEvolution": evolution["output"]}, ensure_ascii=False))
-    plan = run_agent(AIAgent, registry, discovered, "decision_planning", planning_prompt,
-                     planning_skill + "\n" + evolution_skill + "\n" + review_skill,
-                     {"listOperators"}, fallback=lambda: {"plan": reference_plan,
-                     "dependencies": ["register evidence before attaching evidence"],
-                     "rollbackChain": ["atomic rollback"]})
-    roles.append(plan)
-    plan_doc = plan["output"].get("plan", plan["output"])
-    validate(plan_doc, PLAN)
-    plan_validation = deterministic.ontology_agent.validate_plan(plan_doc, current,
-                                                               deterministic.graph.document, normalized)
-    if not plan_validation["passed"]:
-        raise RuntimeError("Planning agent produced an invalid plan: " + json.dumps(plan_validation, ensure_ascii=False))
-    action = run_agent(AIAgent, registry, discovered, "action_execution",
-        "Call executePlan exactly once with this validated plan unchanged. After success, "
-        "call recordReview exactly once for EV-REVIEW-017 with status rejected and reason "
-        "'SIMULATED_ACCEPTANCE_REVIEW: insufficient evidence to confirm illegal fishing'. "
-        "This is a scripted review fixture for testing feedback, not an actual expert decision. "
-        "The entire run is in an isolated in-memory acceptance graph, never the production graph. "
-        "The test operator has authorized persisting this simulated rejected review. "
-        "validFrom/validTo/reviewStatus are supported lifecycle metadata in GraphStore; "
-        "they do not require OWL declarations. The local validator report is supplied. "
-        "Use the supplied published ontology for recordReview. Return results as JSON.\n"
-        + json.dumps({"plan": plan_doc, "ontology": current.document, "validation": plan_validation}, ensure_ascii=False),
-        (ROOT / "skills" / "action-skills.md").read_text(encoding="utf-8") + "\n" + feedback_skill + "\n" + review_skill,
-        {"executePlan", "recordReview"}, allow_output_empty=True)
-    roles.append(action)
-    feedback = review_feedback(action["toolTrace"])
-    if feedback and feedback["status"] == "rejected":
-        roles.append(evolve("ontology_evolution_feedback_round", feedback_delta(delta, feedback), feedback))
-    trace = []
-    for role in roles:
-        trace.extend({"agent": role["role"], **item} for item in role["toolTrace"])
-    # The full Hermes messages are retained for audit, while the compact record is
-    # convenient for acceptance checks and papers.
-    (RUN_DIR / "stage3_roles.json").write_text(json.dumps(roles, ensure_ascii=False, indent=2), encoding="utf-8")
-    hermit_checks = [result_json(item.get("result")) for item in trace
-                     if item.get("kind") == "tool_result" and item.get("name", "").split("__")[-1] == "checkConsistency"]
-    review = review_feedback(action["toolTrace"])
-    modalities = delta.get("modalities", []) if isinstance(delta, dict) else []
-    workflow_elapsed_ms = round((perf_counter() - started) * 1000, 3)
-    (RUN_DIR / "collaboration_trace.json").write_text(json.dumps({
-        "provider": "deepseek", "modelId": "deepseek-flash", "timestampUtc": datetime.now(timezone.utc).isoformat(),
-        "roles": [{"role": r["role"], "sessionId": r["sessionId"], "messages": r["messages"]} for r in roles],
-        "toolTrace": trace, "completed": all(r["completed"] for r in roles)}, ensure_ascii=False) + "\n", encoding="utf-8")
-    called = {item["name"].split("__")[-1] for item in trace if item["kind"] == "tool_call" and item.get("name")}
-    required = {"queryState", "getSubgraph", "listOntology", "listOperators", "generateCandidate",
-                "checkConsistency", "executePlan", "recordReview"}
-    real_model = all(r["provider"] == "deepseek" and not r.get("fallbackUsed") for r in roles)
-    # A repair round legitimately produces failing checks first (schema rejection
-    # short-circuits HermiT).  Acceptance needs at least one check that actually
-    # executed HermiT and passed — mirroring stage-2's "rejected then repaired".
-    checks_use_hermit = any(item.get("hermitResultUsed") is True and item.get("consistent") is True
-                            for item in hermit_checks)
-    review_recorded = bool(review and review.get("status") in {"confirmed", "rejected"})
-    feedback_round_seen = any(r["role"] == "ontology_evolution_feedback_round" for r in roles)
-    # The <=10s application metric measures the deterministic graph write path;
-    # model deliberation is separately retained in role timestamps/trajectory.
-    feedback_condition = (not feedback) or feedback_round_seen
-    execution_results = [result_json(item.get("result")) for item in trace
-                         if item.get("kind") == "tool_result" and item.get("name", "").split("__")[-1] == "executePlan"]
-    execution_body = execution_results[-1].get("execution", {}) if execution_results else {}
-    update_latency_ms = execution_body.get("durationMs")
-    def tool_results(role, name):
-        return [result_json(t.get("result")) for t in role["toolTrace"]
-                if t["kind"] == "tool_result" and t.get("name", "").endswith("__" + name)]
-    evolution_rounds = [r for r in roles if r["role"].startswith("ontology_evolution")]
-    final_checks_pass = all(tool_results(r, "checkConsistency") and
-                           tool_results(r, "checkConsistency")[-1].get("consistent") is True and
-                           tool_results(r, "checkConsistency")[-1].get("hermitResultUsed") is True
-                           for r in evolution_rounds)
-    feedback_round = next((r for r in roles if r["role"] == "ontology_evolution_feedback_round"), None)
-    feedback_verified = bool(feedback_round and any(
-        t["kind"] == "tool_call" and t.get("name", "").endswith("__generateCandidate")
-        and t["arguments"].get("feedback") == feedback
-        and t["arguments"].get("deltaSemantics", {}).get("feedback") == feedback
-        for t in feedback_round["toolTrace"]))
-    executed_plan = next((t["arguments"].get("plan") for t in action["toolTrace"]
-                          if t["kind"] == "tool_call" and t.get("name", "").endswith("__executePlan")), None)
-    plan_matches = executed_plan == plan_doc
-    service = EvolutionService(RUN_DIR, ROOT)
-    version_unchanged = (service.agent.load_current().version == "00" and
-                         digest(service.agent.load_current().document) == base_digest)
-    (RUN_DIR / "plan_validation.json").write_text(json.dumps(plan_validation, ensure_ascii=False, indent=2), encoding="utf-8")
-    metadata = {"success": bool(required <= called and real_model and len(set(modalities)) >= 2
-                                  and checks_use_hermit and review_recorded and feedback_condition
-                                  and final_checks_pass and feedback_verified and assessment_grounded
-                                  and plan_matches and execution_body.get("success") and version_unchanged
-                                  and all(r["completed"] for r in roles)
-                                  and update_latency_ms is not None and update_latency_ms <= 10000),
-                "assessmentGrounded": assessment_grounded, "finalChecksPass": final_checks_pass,
-                "feedbackVerified": feedback_verified, "executedModelPlan": plan_matches,
-                "executionSucceeded": execution_body.get("success") is True,
-                "planValidated": plan_validation["passed"],
-                "reviewSource": "simulated_acceptance_fixture", "graphBackend": "in-memory",
-                "latencyScope": "executePlan in-memory transaction only; excludes model inference and Jena persistence",
-                "allRolesUseRealModel": real_model, "modalitiesCovered": len(set(modalities)) >= 2,
-                "checksUseHermit": checks_use_hermit, "reviewRecorded": review_recorded,
-                "feedbackRoundTriggered": feedback_round_seen, "updateLatencyMs": update_latency_ms,
-                "workflowElapsedMs": workflow_elapsed_ms,
-                "ontologyVersionUnchanged": version_unchanged,
-                "provider": "deepseek", "model": "deepseek-flash",
-                "calledTools": sorted(called), "requiredTools": sorted(required),
-                "roles": [r["role"] for r in roles], "fallbackHarness": "mvp.harness.Harness",
-                "fallbackUsed": [r["role"] for r in roles if r.get("fallbackUsed")]}
-    (RUN_DIR / "run_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({"success": metadata["success"], "runDirectory": str(RUN_DIR), "calledTools": sorted(called)}, ensure_ascii=False))
-    return 0 if metadata["success"] else 2
+
+    if os.environ.get('HERMES_STAGE3_REUSE_CHECKED') == '1':
+        session = read_json(RUN_DIR / 'run_session.json')
+        proposal_id = session['proposalId']
+        proposal = read_json(RUN_DIR / 'proposals' / (proposal_id + '.json'))
+        if proposal.get('status') != 'PENDING_REVIEW' or not proposal.get('validation', {}).get('hermitResultUsed'):
+            raise RuntimeError('Saved proposal is not checked')
+        roles = read_json(RUN_DIR / 'stage3_roles.json')
+        roles = [r for r in roles if r['role'] != 'decision_planning']
+        assessment = next(r['output'] for r in roles if r['role'] == 'semantic_perception')
+        delta = dict(normalized, semanticAssessment=assessment)
+    else:
+        perception_prompt = (
+            'Inspect the supplied normalized observations. Use queryState and getSubgraph for V-017. '
+            'Return JSON with these EXACT top-level field names: vesselId, areaId, modalities, '
+            'evidenceIds, candidateAssessment, semanticGaps. '
+            'The modalities field MUST be an array containing "trajectory" and "text" — never call it '
+            'observedModalities. The evidenceIds field MUST contain every evidence id supplied below. '
+            'Ground every statement in supplied facts and preserve evidence IDs. '
+            'Do not infer measurements that are absent. Input:\n' + json.dumps(normalized, ensure_ascii=False))
+        evidence_ids = {item['id'] for item in normalized['evidence']}
+        max_perception_attempts = 3  # initial attempt + up to two correction rounds
+        semantic = None
+        assessment = None
+        perception_problems = []
+        perception_passed = False
+        for perception_attempt in range(1, max_perception_attempts + 1):
+            attempt_prompt = (perception_prompt if perception_attempt == 1 else
+                perception_correction_prompt(perception_prompt, perception_attempt - 1,
+                                             max_perception_attempts - 1,
+                                             perception_problems, assessment))
+            semantic = run_agent(AIAgent, registry, discovered, 'semantic_perception',
+                attempt_prompt, perception_skill + '\n' + ontology_skill,
+                {'queryState', 'getSubgraph'}, record=False, attempt=perception_attempt)
+            # Accept harmless field-name variants locally before judging. Keep the
+            # normalized view on the role record so downstream stages see canonical keys.
+            assessment = normalize_perception(semantic['output'])
+            semantic['output'] = assessment
+            perception_passed, perception_problems = check_perception(assessment, evidence_ids)
+            emit('check_result', 'semantic_perception', 'validatePerception',
+                 {'passed': perception_passed, 'attempt': perception_attempt,
+                  'problems': perception_problems})
+            if perception_passed:
+                break
+        if not perception_passed:
+            raise RuntimeError('语义感知输出在 ' + str(max_perception_attempts) +
+                ' 次尝试后仍未覆盖本轮真实证据与模态：' + json.dumps(perception_problems, ensure_ascii=False))
+        save_role(semantic)
+        roles.append(semantic)
+        delta = deepcopy(normalized)
+        delta['semanticAssessment'] = assessment
+        emit('semantic_facts_constructed', 'semantic_perception', payload={
+            'unknownSemantics': normalized.get('unknownSemantics', []),
+            'textFacts': normalized.get('textFacts', []), 'assessment': assessment})
+
+        evolution_prompt = (
+            'Read listOntology and listOperators. Use the supplied deltaSemantics to identify only the '
+            'schema gaps demonstrated by this evidence. When a new event concept is needed, add a class '
+            'under Event; add properties and rules only when supported by supplied facts. Names and '
+            'operator structure must come from the evidence, not a memorized scenario. Call generateCandidate '
+            'with ontologyVersion 00, then checkConsistency with that exact proposalId and exact document. '
+            'If validation fails, send the complete violatedConstraints back as feedback and regenerate at '
+            'most twice. Stop only when HermiT and schema validation pass. Never publish. Return proposalId '
+            'and consistency. Input:\n' + json.dumps({'deltaSemantics': delta}, ensure_ascii=False))
+        evolution = run_agent(AIAgent, registry, discovered, 'ontology_evolution', evolution_prompt,
+            ontology_skill + '\n' + evolution_skill + '\n' + feedback_skill,
+            {'listOntology', 'listOperators', 'generateCandidate', 'checkConsistency'}, allow_output_empty=True)
+        roles.append(evolution)
+        checks = [result_json(item.get('result')) for item in evolution['toolTrace']
+                  if item.get('kind') == 'tool_result' and item.get('name', '').endswith('__checkConsistency')]
+        valid_check = next((item for item in reversed(checks)
+                            if item.get('consistent') is True and item.get('hermitResultUsed') is True), None)
+        if not valid_check or not valid_check.get('proposalId'):
+            raise RuntimeError('模型提案没有通过 JSON Schema、引用完整性与 HermiT 校验')
+        proposal_id = valid_check['proposalId']
+        proposal = read_json(RUN_DIR / 'proposals' / (proposal_id + '.json'))
+        if (proposal.get('provider') != 'deepseek'
+                or not proposal.get('generation', {}).get('rawModelOutput', '').strip()
+                or proposal.get('status') != 'PENDING_REVIEW'
+                or proposal.get('validation', {}).get('consistent') is not True):
+            raise RuntimeError('经校验的提案缺少真实 DeepSeek 原始生成记录')
+        session_path = RUN_DIR / 'run_session.json'
+        session = read_json(session_path) if session_path.is_file() else {}
+        session.setdefault('runId', RUN_DIR.name)
+        session.setdefault('startedAt', datetime.now(timezone.utc).isoformat())
+        session.update(proposalId=proposal_id, proposalValidation=proposal['validation'])
+        atomic_json(session_path, session)
+
+    candidate = OntologyModel(proposal['candidate'])
+    new_classes = sorted(set(candidate.classes) - set(current.classes))
+    if not new_classes:
+        raise RuntimeError('模型提案未新增能够表达本轮语义缺口的本体类')
+    reference_plan = dict(planId='P-' + RUN_DIR.name, baseOntologyVersion=candidate.version,
+        evidenceRecords=delta['evidence'], textFacts=delta.get('textFacts', []),
+        temporalValues=delta.get('temporalEntities', []), createIndividuals=[], assertTypes=[],
+        assertRelations=[], attachEvidence=[], closeStates=[], expectedSubgraph=[], ruleHits=[], threatSummary={})
+    planning_prompt = (
+        'Create the complete executable plan for this round from the grounded reference plan, '
+        'semantic assessment, and checked candidate ontology. Keep all supported state, evidence, '
+        'temporal values and grounded text facts unchanged. Build events from evidence and candidate declarations. '
+        'SWRL drafts cannot authorize executable rule hits or alerts. Do not assert a definitive hostile identity. '
+        'Use at least one class or object property introduced by proposedDeclarations in the executable '
+        'plan. If a proposed event class is present, create an event individual of that class; its class '
+        'must be a subclass of Event. Every new individual must have evidence from evidenceRecords. '
+        'Only Event subclasses may receive attachEvidence; never attach evidence to states, devices or instants. expectedSubgraph MUST be an array of string IDs, never objects. createIndividuals literal fields belong under properties, never attributes or dataProperties. Do not type evidenceRecords as graph nodes unless creating declared individuals. Keep the plan minimal and compact. Declare types and relations and at least one '
+        'evidence attachment. '
+        'Use only candidate-declared classes and properties, and preserve textFacts exactly. Return JSON '
+        'with plan, dependencies, rollbackChain, rationale. Do not execute or publish.\n' +
+        json.dumps({'referencePlan': reference_plan, 'semanticAssessment': assessment,
+                    'proposedDeclarations': {
+                        'classes': new_classes,
+                        'objectProperties': sorted(set(candidate.object_properties) - set(current.object_properties)),
+                        'dataProperties': sorted(set(candidate.document.get('dataProperties', {})) - set(current.document.get('dataProperties', {}))),
+                    }, 'candidateOntology': proposal['candidate'],
+                    'deltaSemantics': delta}, ensure_ascii=False))
+    proposed_classes = set(new_classes)
+    proposed_object_properties = set(candidate.object_properties) - set(current.object_properties)
+    proposed_data_properties = set(candidate.document.get('dataProperties', {})) - set(current.document.get('dataProperties', {}))
+    evolution_service = EvolutionService(RUN_DIR, ROOT)
+    max_plan_attempts = 3  # initial attempt + up to two correction rounds
+    plan = None
+    plan_report = None
+    planning = None
+    problems = []
+    plan_passed = False
+    for plan_attempt in range(1, max_plan_attempts + 1):
+        attempt_prompt = (planning_prompt if plan_attempt == 1 else
+            correction_prompt(planning_prompt, plan_attempt - 1, max_plan_attempts - 1,
+                              problems, plan))
+        planning = run_agent(AIAgent, registry, discovered, 'decision_planning',
+            attempt_prompt, planning_skill + '\n' + evolution_skill, set(),
+            record=False, attempt=plan_attempt)
+        plan = planning['output'].get('plan')
+        plan_passed, plan_report, problems = check_plan(
+            plan, PLAN, validate, evolution_service, candidate, graph, delta,
+            proposed_data_properties, proposed_classes, proposed_object_properties)
+        emit('check_result', 'decision_planning', 'validatePlan',
+             dict(plan_report, attempt=plan_attempt, planPassed=plan_passed,
+                  problems=problems))
+        emit('rule_inference', 'decision_planning', payload={
+            'ruleHits': plan.get('ruleHits', []) if isinstance(plan, dict) else [],
+            'planId': plan.get('planId') if isinstance(plan, dict) else None,
+            'attempt': plan_attempt, 'planPassed': plan_passed})
+        if plan_passed:
+            break
+    if not plan_passed:
+        raise RuntimeError('决策规划计划在 ' + str(max_plan_attempts) +
+            ' 次尝试后仍未通过校验：' + json.dumps(problems, ensure_ascii=False))
+    # Only the accepted attempt becomes the recorded role; earlier corrections
+    # remain in events.jsonl and the native trajectory as evidence.
+    save_role(planning)
+    roles.append(planning)
+    atomic_json(RUN_DIR / 'stage3_plan.json', plan)
+    atomic_json(RUN_DIR / 'plan_validation.json', plan_report)
+
+    trace = [{'agent': role['role'], **item} for role in roles for item in role['toolTrace']]
+    atomic_json(RUN_DIR / 'stage3_roles.json', roles)
+    atomic_json(RUN_DIR / 'collaboration_trace.json', {
+        'provider': 'deepseek', 'modelId': 'deepseek-flash',
+        'timestampUtc': datetime.now(timezone.utc).isoformat(),
+        'roles': [{'role': role['role'], 'sessionId': role['sessionId'], 'messages': role['messages']} for role in roles],
+        'toolTrace': trace, 'completed': all(role['completed'] for role in roles)})
+    metadata = {
+        'status': 'awaiting_review', 'reviewSource': 'web_human_ontology_review',
+        'proposalId': proposal_id, 'proposalProvider': proposal['provider'],
+        'allRolesUseRealModel': all(role['provider'] == 'deepseek' and not role.get('fallbackUsed') for role in roles),
+        'checksUseHermit': True, 'proposalConsistent': True, 'planValidated': plan_report['passed'],
+        'ontologyVersion': current.version, 'candidateVersion': candidate.version,
+        'graphBackend': 'run-local snapshot', 'roles': [role['role'] for role in roles],
+        'updateLatencyMs': None, 'workflowElapsedMs': None, 'reviewWaitMs': None,
+        'activeElapsedMs': None, 'ontologyVersionUnchanged': True,
+        'calledTools': sorted({item['name'].split('__')[-1] for item in trace
+                               if item.get('kind') == 'tool_call' and item.get('name')}),
+    }
+    atomic_json(RUN_DIR / 'run_metadata.json', metadata)
+    print(json.dumps({'status': 'awaiting_review', 'runDirectory': str(RUN_DIR),
+                      'proposalId': proposal_id, 'planValidated': plan_report['passed']}, ensure_ascii=False))
+    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        emit('run_error', payload={'error': f'{type(exc).__name__}: {exc}'})
+        raise

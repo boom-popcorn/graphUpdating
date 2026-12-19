@@ -72,7 +72,17 @@ class SemanticPerceptionAgent:
                 {"s": raw["vesselId"], "p": "hasState", "o": raw["newStateId"]},
             ],
             "evidence": evidence,
-            "unknownSemantics": ["敏感海域持续低速小范围徘徊"],
+            "unknownSemantics": [{
+                "kind": "unmapped_observation_pattern",
+                "observationIds": [item["id"] for item in ais],
+                "annotatedPatterns": sorted({item["trajectoryPattern"] for item in ais
+                                               if item.get("trajectoryPattern")}),
+                "speedRangeKn": [min(float(item["speedKn"]) for item in ais),
+                                 max(float(item["speedKn"]) for item in ais)],
+                "durationSeconds": duration_seconds,
+                "travelDistanceNm": total_distance,
+                "areaSensitive": bool(raw["areaSensitive"]),
+            }],
             "validFrom": start,
             "validTo": end,
             "temporalEntities": [{"id": "T3", "timestamp": end}],

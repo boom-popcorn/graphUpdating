@@ -134,18 +134,24 @@ class ThreatTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 agent.record_expert_review(*args)
 
-    def test_web_scenarios_and_disabled_text(self):
+    def test_removed_web_demo_endpoint_does_not_run_the_harness(self):
+        import json
+        from http.client import HTTPConnection
+        from http.server import ThreadingHTTPServer
+        import threading
+        server = ThreadingHTTPServer(('127.0.0.1', 0), web_server.Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
         try:
-            for name in ("disguised", "insufficient"):
-                result = web_server._run(scenario_name=name)
-                self.assertEqual(result["report"]["status"], "COMMITTED")
-                self.assertEqual(result["report"]["updatePlan"]["threatSummary"]["threatLevel"] == "high", name == "disguised")
-            result = web_server._run(scenario_name="disguised", include_text=False)
-            self.assertIsNone(result["report"]["updatePlan"]["threatSummary"]["alertId"])
+            connection = HTTPConnection(*server.server_address)
+            connection.request('POST', '/api/legacy-run-disabled', json.dumps({'mode': 'standard'}),
+                              {'Content-Type': 'application/json'})
+            response = connection.getresponse()
+            self.assertEqual(response.status, 404)
+            response.read()
+            connection.close()
         finally:
-            if web_server.CURRENT.get("temp"):
-                web_server.CURRENT["temp"].cleanup()
-            web_server.CURRENT.update(harness=None, report=None, temp=None)
+            server.shutdown(); server.server_close(); thread.join(timeout=5)
 
 
 if __name__ == "__main__":

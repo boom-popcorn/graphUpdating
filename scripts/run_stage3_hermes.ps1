@@ -1,4 +1,4 @@
-param([string]$RunDirectory = "")
+param([string]$RunDirectory = "", [switch]$ResumeOnly)
 $ErrorActionPreference = "Stop"
 $HermesHome = Join-Path $env:LOCALAPPDATA "hermes"
 $HermesSource = Join-Path $HermesHome "hermes-agent"
@@ -20,6 +20,11 @@ $env:HERMES_STAGE3_SITE_PACKAGES = Join-Path (Split-Path (Split-Path $HermesPyth
 $env:HERMES_STAGE3_PROJECT_PYTHON = (Get-Command python).Source
 $env:PYTHONPATH = "$HermesSource;$($PSScriptRoot)\..;$env:PYTHONPATH"; $env:PYTHONUTF8 = "1"
 Push-Location $env:TEMP
-try { & $HermesPython (Join-Path $PSScriptRoot "run_stage3_hermes.py"); if ($LASTEXITCODE -ne 0) { throw "Stage-3 acceptance failed. Artifacts: $RunDirectory" } }
+try {
+  $runnerArgs = @('--run-directory', $RunDirectory)
+  if ($ResumeOnly) { $runnerArgs += '--resume-only' }
+  & $HermesPython (Join-Path $PSScriptRoot "run_dual_lane.py") @runnerArgs
+  if ($LASTEXITCODE -ne 0) { throw "Ontology-evolution run failed. Artifacts: $RunDirectory" }
+}
 finally { Pop-Location; Remove-Item Env:\DEEPSEEK_API_KEY -ErrorAction SilentlyContinue }
 Write-Host "Stage-3 run artifacts: $RunDirectory"

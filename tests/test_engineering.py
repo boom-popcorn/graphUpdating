@@ -346,22 +346,6 @@ class CLITests(ScenarioTest):
 
 
 class HTTPTests(unittest.TestCase):
-    def test_extended_scenario_and_ontology_review_api(self):
-        self.assertEqual(self.request("POST", "/api/ontology-review", {})[0], 409)
-        for scenario_name in ([], "unknown", True):
-            self.assertEqual(self.request("POST", "/api/run", {"scenario": scenario_name})[0], 400)
-        status, result = self.request("POST", "/api/run", {"scenario": "disguised"})
-        self.assertEqual(status, 200)
-        report = result["report"]
-        self.assertEqual(report["updatePlan"]["threatSummary"]["threatLevel"], "high")
-        body = {"version": report["ontologyVersion"], "status": "approved",
-                "reviewer": "API test reviewer", "reason": "Test record only"}
-        status, review = self.request("POST", "/api/ontology-review", body)
-        self.assertEqual(status, 200)
-        self.assertEqual(review["status"], "approved")
-        body["version"] = "../00"
-        self.assertEqual(self.request("POST", "/api/ontology-review", body)[0], 400)
-
     @classmethod
     def setUpClass(cls):
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), web_server.Handler)
@@ -374,25 +358,14 @@ class HTTPTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(timeout=5)
 
-    def setUp(self):
-        self.clear_session()
-
-    def tearDown(self):
-        self.clear_session()
-
-    def clear_session(self):
-        with web_server.LOCK:
-            if web_server.CURRENT["temp"]:
-                web_server.CURRENT["temp"].cleanup()
-            web_server.CURRENT.update(harness=None, report=None, temp=None)
-
-    def request(self, method, path, body=None):
-        conn = HTTPConnection(*self.server.server_address, timeout=30)
+    def request(self, method, path, body=None, headers=None):
+        conn = HTTPConnection(*self.server.server_address, timeout=10)
         self.addCleanup(conn.close)
         data = body if isinstance(body, str) else json.dumps(body) if body is not None else None
-        conn.request(method, path, data, {"Content-Type": "application/json"})
+        conn.request(method, path, data, headers or {"Content-Type": "application/json"})
         response = conn.getresponse()
-        return response.status, json.loads(response.read())
+        raw = response.read()
+        return response.status, json.loads(raw) if raw else None
 
     def test_health_reports_jar_presence_without_starting_java(self):
         with patch("mvp.ontology.subprocess.run", side_effect=AssertionError("Java must not run")):
@@ -401,63 +374,28 @@ class HTTPTests(unittest.TestCase):
         self.assertTrue(body["ok"])
         self.assertEqual(body["reasoner"], "HermiT")
 
-    def test_run_all_modes_returns_real_reports(self):
-        for mode, expected in (("standard", "COMMITTED"), ("ontology_conflict", "REJECTED"),
-                               ("plan_rejected", "COMMITTED"), ("execution_rollback", "EXECUTION_FAILED")):
-            with self.subTest(mode=mode):
-                status, body = self.request("POST", "/api/run", {"mode": mode})
-                self.assertEqual(status, 200)
-                self.assertEqual(body["report"]["status"], expected)
-                self.assertEqual(body["mode"], mode)
-                if expected != "COMMITTED":
-                    self.assertEqual(body["graph"], body["initialGraph"])
+    def test_run_endpoint_requires_confirmed_model_cost(self):
+        with patch.object(web_server.JOBS, 'start', side_effect=ValueError('请先确认 DeepSeek 模型调用及 token 费用')) as start:
+            status, body = self.request("POST", "/api/run", {})
+        self.assertEqual(status, 400)
+        self.assertIn('费用', body['error'])
+        start.assert_called_once_with({})
 
-    def test_review_before_run_is_conflict(self):
-        self.assertEqual(self.request("POST", "/api/review", {})[0], 409)
+    def test_legacy_mutation_endpoints_are_removed(self):
+        for path in ('/api/review', '/api/ontology-review', '/api/evolution', '/api/evolution/propose',
+                     '/api/evolution/review', '/api/legacy-run-disabled', '/ontology-proposals'):
+            with self.subTest(path=path):
+                method = 'POST' if path.startswith('/api/') and path not in ('/api/evolution',) else 'GET'
+                status, _ = self.request(method, path, {} if method == 'POST' else None)
+                self.assertEqual(status, 404)
 
-    def test_text_input_is_default_and_can_be_disabled(self):
-        status, payload = self.request("POST", "/api/run", {})
-        self.assertEqual(status, 200)
-        self.assertEqual(len(payload["graph"]["nodes"]["E-017"]["evidence"]), 11)
-        self.assertIn("R4", payload["report"]["feedback"]["ruleHits"])
-        status, payload = self.request("POST", "/api/run", {"includeText": False})
-        self.assertEqual(status, 200)
-        self.assertEqual(len(payload["graph"]["nodes"]["E-017"]["evidence"]), 6)
-        self.assertNotIn("R4", payload["report"]["feedback"]["ruleHits"])
-        self.assertEqual(self.request("POST", "/api/run", {"includeText": "false"})[0], 400)
-
-    def test_review_confirm_reject_and_invalid_inputs(self):
-        self.assertEqual(self.request("POST", "/api/run", {})[0], 200)
-        for status in ("confirmed", "rejected"):
-            code, body = self.request("POST", "/api/review", {"eventId": "E-017", "status": status, "reason": "人工复核"})
-            self.assertEqual(code, 200)
-            self.assertTrue(body["review"]["eventRetained"])
-            self.assertEqual(body["graph"]["nodes"]["E-017"]["properties"]["reviewStatus"], status)
-        for payload in ({"status": "invalid"}, {"eventId": "S-017-0"}, {"eventId": "missing"}, {"reason": []}):
-            self.assertEqual(self.request("POST", "/api/review", payload)[0], 400)
-
-    def test_invalid_run_requests_are_client_errors(self):
-        for body in ("{", "[]", "null", {"mode": "unknown"}, {"mode": []}):
-            with self.subTest(body=body):
-                self.assertEqual(self.request("POST", "/api/run", body)[0], 400)
-        self.assertIsNone(web_server.CURRENT["harness"])
-
-    def test_failed_run_keeps_previous_session_and_cleans_new_workspace(self):
-        self.request("POST", "/api/run", {})
-        previous = dict(web_server.CURRENT)
-        created = []
-        factory = tempfile.TemporaryDirectory
-        def temporary_directory(*args, **kwargs):
-            temporary = factory(*args, **kwargs)
-            created.append(Path(temporary.name))
-            return temporary
-        with patch("mvp.web_server.tempfile.TemporaryDirectory", side_effect=temporary_directory), \
-             patch.object(Harness, "run_round", side_effect=RuntimeError("injected failure")):
-            status, _ = self.request("POST", "/api/run", {})
-        self.assertEqual(status, 500)
-        self.assertEqual(web_server.CURRENT, previous)
-        self.assertTrue(Path(previous["temp"].name).exists())
-        self.assertTrue(all(not path.exists() for path in created))
+    def test_foreign_origin_cannot_start_a_paid_run(self):
+        with patch.object(web_server.JOBS, 'start') as start:
+            status, body = self.request('POST', '/api/run', {'caseId': 'narrative', 'confirmedCost': True},
+                                        {'Origin': 'https://foreign.test', 'Content-Type': 'application/json'})
+        self.assertEqual(status, 403)
+        self.assertIn('外部网页', body['error'])
+        start.assert_not_called()
 
 
 if __name__ == "__main__":

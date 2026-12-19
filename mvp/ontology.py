@@ -357,6 +357,7 @@ class OntologyAgent:
         ontology: OntologyModel,
         graph: dict[str, Any],
         delta: dict[str, Any],
+        strict_data_properties: set[str] | None = None,
     ) -> dict[str, Any]:
         started_checks: dict[str, bool] = {
             "typeCheck": True,
@@ -383,6 +384,26 @@ class OntologyAgent:
             if individual["type"] not in ontology.classes:
                 started_checks["typeCheck"] = False
                 suggestions.append(f"use a declared class for {individual['id']}")
+            declared_properties = ontology.document.get("dataProperties", {})
+            for property_id, value in individual.get("properties", {}).items():
+                if strict_data_properties is None or property_id not in strict_data_properties:
+                    continue
+                signature = declared_properties.get(property_id)
+                if not signature:
+                    started_checks["typeCheck"] = False
+                    suggestions.append(f"use a declared data property for {individual['id']}.{property_id}")
+                    continue
+                if not ontology.is_subclass(individual["type"], signature.get("domain", "")):
+                    started_checks["typeCheck"] = False
+                    suggestions.append(f"{property_id} requires a {signature.get('domain')} subject")
+                datatype = signature.get("datatype")
+                valid_value = ((datatype == "string" and isinstance(value, str))
+                    or (datatype == "integer" and isinstance(value, int) and not isinstance(value, bool))
+                    or (datatype == "decimal" and isinstance(value, (int, float)) and not isinstance(value, bool))
+                    or (datatype == "dateTime" and isinstance(value, str)))
+                if not valid_value:
+                    started_checks["typeCheck"] = False
+                    suggestions.append(f"{property_id} value does not match declared datatype {datatype}")
 
         for assertion in plan.get("assertTypes", []):
             entity_id, class_id = assertion["id"], assertion["type"]

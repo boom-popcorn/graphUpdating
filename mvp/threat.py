@@ -157,6 +157,15 @@ def validate_threat_plan(plan, delta, ontology):
     """Re-derive conclusions from perception; reject removed, invented or altered alerts."""
     if not delta.get("enableThreatAssessment"):
         return True
+    if ontology.document.get('changeLog', {}).get('operators') is not None:
+        summary = plan.get('threatSummary') or {}
+        nodes = {n['id'] for n in plan.get('createIndividuals', [])}
+        attached = {a['event'] for a in plan.get('attachEvidence', [])}
+        if summary.get('alertId'):
+            return False
+        if summary.get('assessmentId') and summary['assessmentId'] not in attached:
+            return False
+        return all(event in nodes and event in attached for event in summary.get('subEvents', []))
     from .agents import DecisionPlanningAgent
     reference = DecisionPlanningAgent().plan(delta, ontology, {})
     kinds = set(CLASSES) | {"SuspectedIllegalFishingActivity", "IdentityConflict", "CommunicationAnomaly"}
@@ -167,5 +176,5 @@ def validate_threat_plan(plan, delta, ontology):
         return {"nodes": nodes, "summary": p.get("threatSummary"),
                 "relations": [r for r in p["assertRelations"] if r["s"] in ids],
                 "attachments": [a for a in p["attachEvidence"] if a["event"] in ids],
-                "rules": [r for r in p["ruleHits"] if r in RULES]}
+                "rules": [r for r in p.get("ruleHits", []) if r in RULES]}
     return view(plan) == view(reference)

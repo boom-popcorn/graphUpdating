@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys, runpy; sys.path.insert(0, 'C:\\Users\\Lenovo\\AppData\\Local\\hermes\\hermes-agent'); sys.argv = ['D:\\HZAU\\KG\\code\\code0\\scripts\\run_stage3_hermes.py']; sys._hermes_relaunched = True; runpy.run_path('D:\\HZAU\\KG\\code\\code0\\scripts\\run_stage3_hermes.py', run_name='__main__')
+                                                                                                                                                                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\HZAU\KG\code\code0\scripts\run_stage3_hermes.py", line 380, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\HZAU\KG\code\code0\scripts\run_stage3_hermes.py", line 333, in main
+    validate(plan, PLAN)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "D:\HZAU\KG\code\code0\mvp\mcp_server.py", line 117, in validate
+    validate(item, props[key])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\HZAU\KG\code\code0\mvp\mcp_server.py", line 122, in validate
+    validate(item, spec["items"])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HZAU\KG\code\code0\mvp\mcp_server.py", line 113, in validate
+    raise ValueError(f"missing {key}")
+ValueError: missing event
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\scripts\run_dual_lane.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "D:\HZAU\KG\code\code0\scripts\run_dual_lane.py", line 35, in main
+    raise RuntimeError('DeepSeek 多智能体准备阶段失败；未打开审核门禁')
+RuntimeError: DeepSeek 多智能体准备阶段失败；未打开审核门禁
+Ontology-evolution run failed. Artifacts: D:\HZAU\KG\code\code0\reports\hermes-stage3\20261216-205751
+����λ�� D:\HZAU\KG\code\code0\scripts\run_stage3_hermes.ps1:27 �ַ�: 30
++ ... DE -ne 0) { throw "Ontology-evolution run failed. Artifacts: $RunDire ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Ontology-evolut...20261216-205751:String) [], RuntimeException
+    + FullyQualifiedErrorId : Ontology-evolution run failed. Artifacts: D:\HZAU\KG\code\code0\reports\hermes-stage3\20 
+   261216-205751
+ 

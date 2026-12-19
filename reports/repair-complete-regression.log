@@ -1,0 +1,39 @@
+[demo] "POST /api/run HTTP/1.1" 403 -
+[demo] "GET /api/health HTTP/1.1" 200 -
+[demo] "POST /api/review HTTP/1.1" 404 -
+[demo] "POST /api/ontology-review HTTP/1.1" 404 -
+[demo] "GET /api/evolution HTTP/1.1" 404 -
+[demo] "POST /api/evolution/propose HTTP/1.1" 404 -
+[demo] "POST /api/evolution/review HTTP/1.1" 404 -
+[demo] "POST /api/legacy-run-disabled HTTP/1.1" 404 -
+[demo] "GET /ontology-proposals HTTP/1.1" 404 -
+[demo] "POST /api/run HTTP/1.1" 400 -
+[demo] "GET /api/hermes/runs HTTP/1.1" 200 -
+[demo] "GET /api/hermes/run?id=20261209-170157 HTTP/1.1" 200 -
+[demo] "GET /api/hermes/run?id=%2e%2e%2f HTTP/1.1" 400 -
+[demo] "GET /api/hermes/run?id=%252e%252e HTTP/1.1" 400 -
+[demo] "GET /hermes.css HTTP/1.1" 200 -
+[demo] "GET /hermes.js HTTP/1.1" 200 -
+[demo] "GET /narrative-case.json HTTP/1.1" 200 -
+[demo] "GET / HTTP/1.1" 200 -
+[demo] "GET /api/runs/current HTTP/1.1" 200 -
+[demo] "GET /api/cases HTTP/1.1" 200 -
+[demo] "GET /api/runs HTTP/1.1" 200 -
+[demo] "GET /api/runs/20261209-170157/business HTTP/1.1" 200 -
+[demo] "GET /api/runs/20261209-170157/events HTTP/1.1" 200 -
+[demo] "POST /api/run HTTP/1.1" 400 -
+[demo] "POST /api/run HTTP/1.1" 403 -
+[demo] "POST /api/evolution/propose HTTP/1.1" 404 -
+[demo] "GET /api/stream-metrics HTTP/1.1" 200 -
+[demo] "GET /stream.js HTTP/1.1" 200 -
+[demo] "GET /stream.css HTTP/1.1" 200 -
+[demo] "GET / HTTP/1.1" 200 -
+[demo] "GET /guide HTTP/1.1" 200 -
+[demo] "GET /guide-stream.png HTTP/1.1" 200 -
+[demo] "GET /guide-playback.png HTTP/1.1" 200 -
+{"status": "READY", "stream": "test", "consumer": "test"}
+[demo] "POST /api/legacy-run-disabled HTTP/1.1" 404 -
+----------------------------------------------------------------------
+Ran 124 tests in 139.658s
+
+OK

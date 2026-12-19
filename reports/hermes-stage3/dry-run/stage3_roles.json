@@ -1,0 +1,20 @@
+[
+  {
+    "role": "semantic",
+    "provider": "deterministic-harness",
+    "model": null,
+    "completed": true,
+    "sessionId": null,
+    "systemPrompt": "s",
+    "messages": [],
+    "toolTrace": [],
+    "output": {
+      "modalities": [
+        "AIS",
+        "radar"
+      ]
+    },
+    "fallbackUsed": true,
+    "fallbackReason": "RuntimeError: offline"
+  }
+]

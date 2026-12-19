@@ -34,25 +34,11 @@ class Stage3HelpersTests(unittest.TestCase):
         value = {"content": [{"type": "text", "text": json.dumps({"status": "rejected"})}]}
         self.assertEqual(self.stage3.result_json(value)["status"], "rejected")
 
-    def test_rejected_review_becomes_next_round_delta_feedback(self):
-        trace = [{"kind": "tool_result", "name": "mcp__stage3__recordReview", "result": {
-            "content": [{"type": "text", "text": '{"event":"E-1","status":"rejected","reason":"insufficient evidence"}'}]}}]
-        review = self.stage3.review_feedback(trace)
-        next_delta = self.stage3.feedback_delta({"vesselId": "V-017"}, review)
-        self.assertEqual(next_delta["feedback"]["status"], "rejected")
-        self.assertEqual(next_delta["feedback"]["eventId"], "E-1")
-
-    def test_run_agent_filters_allow_list_and_falls_back(self):
-        tool_defs = [{"function": {"name": "mcp__stage3__queryState"}},
-                     {"function": {"name": "mcp__stage3__publishApproved"}}]
+    def test_model_failure_stops_without_a_fallback_result(self):
         registry = Mock()
-        registry.get_definitions.return_value = tool_defs
-        agent_cls = Mock()
-        agent_cls.side_effect = RuntimeError("offline")
-        result = self.stage3.run_agent(agent_cls, registry, ["stage3"], "semantic", "p", "s",
-                                       {"queryState"}, fallback=lambda: {"modalities": ["AIS", "radar"]})
-        self.assertTrue(result["fallbackUsed"])
-        self.assertEqual(result["output"]["modalities"], ["AIS", "radar"])
+        agent_cls = Mock(side_effect=RuntimeError("model unavailable"))
+        with self.assertRaisesRegex(RuntimeError, "model unavailable"):
+            self.stage3.run_agent(agent_cls, registry, ["stage3"], "semantic", "p", "s", {"queryState"})
         self.assertEqual(registry.get_definitions.call_count, 0)
 
     def test_tool_allow_list_excludes_other_roles_and_admin_tools(self):

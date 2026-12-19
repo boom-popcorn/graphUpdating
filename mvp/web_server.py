@@ -1,31 +1,22 @@
 from __future__ import annotations
 
 import json
+import re
 import os
-import shutil
-import tempfile
-import threading
 import traceback
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 from typing import Any
 
-from .harness import Harness
-from .io import read_json, with_text_input
+from .io import read_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = ROOT / "web"
-LOCK = threading.RLock()
-CURRENT: dict[str, Any] = {"harness": None, "report": None, "temp": None}
-
-
-def evolution_service():
-    from .evolution import EvolutionService
-    configured = Path(os.environ.get("MARITIME_EVOLUTION_DIR", "storage/evolution-review"))
-    return EvolutionService(configured if configured.is_absolute() else ROOT / configured, ROOT)
+from .run_jobs import RunJobs, JobConflict
+JOBS = RunJobs(ROOT)
 
 
 def tail_jsonl(path: Path, count: int = 20, max_bytes: int = 256 * 1024) -> list[dict]:
@@ -120,54 +111,6 @@ def stream_metrics() -> dict:
                         "historical": status in {"archived", "completed", "stopped", "failed"}}}
 
 
-def _run(mode: str = "standard", include_text: bool = True, scenario_name: str = "narrative") -> dict[str, Any]:
-    with LOCK:
-        temp = tempfile.TemporaryDirectory(prefix="maritime_demo_ui_")
-        try:
-            working = Path(temp.name)
-            (working / "ontology").mkdir()
-            shutil.copytree(ROOT / "ontology" / "00", working / "ontology" / "00")
-            graph = read_json(ROOT / "data" / "initial_graph.json")
-            dataset = os.environ.get("MARITIME_DATASET_DIR")
-            dataset_dir = Path(dataset).resolve() if dataset else None
-            if dataset_dir is not None and (dataset_dir / "ontology" / "00").is_dir():
-                from run_demo import export_ontology
-                export_ontology(dataset_dir / "ontology", working / "ontology")
-            harness = Harness(working, graph, dataset_dir=dataset_dir)
-            initial_graph = harness.graph.snapshot()
-            scenario = read_json(ROOT / "data" / "observations_R001.json")
-            if scenario_name not in {"narrative", "disguised", "insufficient"}:
-                raise ValueError("unsupported scenario")
-            if scenario_name != "narrative":
-                scenario = read_json(ROOT / "data" / f"observations_{scenario_name}.json")
-                if not include_text:
-                    scenario.pop("texts", None)
-            elif include_text:
-                scenario = with_text_input(scenario, ROOT / "data" / "texts_R001.json")
-            report = harness.run_round(scenario, demo_mode=mode)
-            report["storage"] = {"backend": "jena-tdb2" if dataset_dir else "memory",
-                                 "transport": "mcp-stdio" if dataset_dir else "local",
-                                 "fusekiUrl": getattr(harness.graph, "fuseki_url", None) or None}
-            if dataset_dir is not None:
-                from run_demo import export_ontology
-                export_ontology(working / "ontology", dataset_dir / "ontology")
-        except Exception:
-            temp.cleanup()
-            raise
-        old_temp = CURRENT.get("temp")
-        CURRENT["harness"] = harness
-        CURRENT["report"] = report
-        CURRENT["temp"] = temp
-        if old_temp:
-            old_temp.cleanup()
-        return {
-            "report": report,
-            "graph": harness.graph.snapshot(),
-            "initialGraph": initial_graph,
-            "mode": mode,
-        }
-
-
 class Handler(BaseHTTPRequestHandler):
     server_version = "MaritimeKnowledgeDemo/1.0"
 
@@ -189,13 +132,51 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlparse(self.path).path
+        if path == '/api/cases':
+            self._json(200, JOBS.cases()); return
+        if path == '/api/runs/current':
+            self._json(200, JOBS.current()); return
+        if path == '/api/runs':
+            from .hermes_view import list_runs
+            self._json(200, list_runs(ROOT)); return
+        match = re.fullmatch(r'/api/runs/([^/]+)(?:/(events|business|lanes))?', path)
+        if match:
+            from .hermes_view import run_path, read_run
+            from .run_events import read_events
+            try:
+                run_id, resource = match.groups()
+                directory = run_path(ROOT, run_id)
+                if not directory.is_dir(): raise FileNotFoundError('运行不存在')
+                if resource == 'events':
+                    query = parse_qs(urlparse(self.path).query)
+                    after = max(0, int(query.get('after', ['0'])[0]))
+                    limit = max(1, min(200, int(query.get('limit', ['200'])[0])))
+                    value = read_events(directory, after, limit)
+                elif resource == 'lanes':
+                    from .dual_lane import state
+                    value = state(directory, ROOT)
+                elif resource == 'business':
+                    from .business_view import from_directory
+                    value = from_directory(directory, ROOT)
+                else:
+                    value = read_run(ROOT, run_id)
+                self._json(200, value)
+            except FileNotFoundError as exc:
+                self._json(404, {'error': str(exc)})
+            except (ValueError, OSError) as exc:
+                self._json(400, {'error': str(exc)})
+            return
         if path in {"/", "/index.html"}:
             page = (WEB_ROOT / "index.html").read_bytes()
             self._send(200, page, "text/html; charset=utf-8")
             return
         assets = {"/stream.css": ("stream.css", "text/css; charset=utf-8"),
-                  "/ontology-proposals": ("evolution.html", "text/html; charset=utf-8"),
-                  "/evolution.js": ("evolution.js", "text/javascript; charset=utf-8"),
+                  "/playback.js": ("playback.js", "text/javascript; charset=utf-8"),
+                  "/playback.css": ("playback.css", "text/css; charset=utf-8"),
+                  "/hermes.css": ("hermes.css", "text/css; charset=utf-8"),
+                  "/hermes.js": ("hermes.js", "text/javascript; charset=utf-8"),
+                  "/observer.js": ("observer.js", "text/javascript; charset=utf-8"),
+                  "/narrative-case.json": ("narrative-case.json", "application/json; charset=utf-8"),
                   "/stream.js": ("stream.js", "text/javascript; charset=utf-8"),
                   "/guide-stream.png": ("guide-stream.png", "image/png"),
                   "/guide-playback.png": ("guide-playback.png", "image/png"),
@@ -204,14 +185,21 @@ class Handler(BaseHTTPRequestHandler):
             filename, content_type = assets[path]
             self._send(200, (WEB_ROOT / filename).read_bytes(), content_type)
             return
+        if path in {"/api/hermes/runs", "/api/hermes/run"}:
+            from .hermes_view import list_runs, read_run
+            try:
+                query = parse_qs(urlparse(self.path).query)
+                value = list_runs(ROOT) if path.endswith('/runs') else read_run(ROOT, query.get('id', [''])[0])
+                self._json(200, value)
+            except FileNotFoundError as exc:
+                self._json(404, {"error": str(exc)})
+            except ValueError as exc:
+                self._json(400, {"error": str(exc)})
+            except OSError:
+                self._json(500, {"error": "本地产物暂不可读"})
+            return
         if path == "/api/stream-metrics":
             self._json(200, stream_metrics())
-            return
-        if path == "/api/evolution":
-            try:
-                self._json(200, evolution_service().list())
-            except Exception as exc:
-                self._json(500, {"error": str(exc)})
             return
         if path == "/api/health":
             jar = ROOT / "hermit" / "target" / "hermit-validator.jar"
@@ -222,79 +210,18 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         path = urlparse(self.path).path
         try:
-            if path == "/api/evolution/propose":
-                from .evolution import CompatibleModel, FixtureModel
-                body = self._read_body()
-                provider_name = body.get("provider", "fixture")
-                if provider_name not in {"fixture", "model"}:
-                    raise ValueError("provider must be fixture or model")
-                conflict = body.get("conflict", False)
-                if not isinstance(conflict, bool):
-                    raise ValueError("conflict must be boolean")
-                provider = CompatibleModel() if provider_name == "model" else FixtureModel(body.get("scenario", "communication"), conflict)
-                graph = read_json(ROOT / "data" / "initial_graph.json")
-                # Demonstration assertion deliberately conflicts with State/Env disjointness.
-                if provider_name == "fixture" and conflict:
-                    graph.setdefault("relations", []).append({"s": "V-017", "p": "invalidAreaLink", "o": "A-03"})
-                delta = body.get("deltaSemantics", {"scenario": body.get("scenario", "communication")})
-                if not isinstance(delta, dict):
-                    raise ValueError("deltaSemantics must be an object")
-                self._json(200, evolution_service().submit(delta, graph, provider, body.get("maxAttempts", 3)))
-                return
-            if path == "/api/evolution/review":
-                body = self._read_body()
-                self._json(200, evolution_service().review(body.get("id"), body.get("status"),
-                           body.get("reviewer"), body.get("reason"), body.get("document")))
-                return
-            if path == "/api/run":
-                body = self._read_body()
-                mode = body.get("mode", "standard")
-                include_text = body.get("includeText", True)
-                if not isinstance(include_text, bool):
-                    raise ValueError("includeText must be a boolean")
-                if not isinstance(mode, str):
-                    raise ValueError("mode must be a string")
-                if mode not in {"standard", "ontology_conflict", "plan_rejected", "execution_rollback"}:
-                    self._json(400, {"error": "unsupported demo mode"})
-                    return
-                scenario_name = body.get("scenario", "narrative")
-                if scenario_name not in ("narrative", "disguised", "insufficient"):
-                    raise ValueError("unsupported scenario")
-                self._json(200, _run(mode, include_text, scenario_name))
-                return
-            if path == "/api/ontology-review":
-                body = self._read_body()
-                with LOCK:
-                    harness = CURRENT.get("harness")
-                    if harness is None:
-                        self._json(409, {"error": "run a case before ontology review"})
-                        return
-                    result = harness.ontology_agent.record_expert_review(
-                        body.get("version"), body.get("status"), body.get("reviewer"), body.get("reason"))
-                    CURRENT["report"]["ontologyValidation"]["expertReview"] = result
-                    if hasattr(harness.graph, "dataset_dir"):
-                        from run_demo import export_ontology
-                        export_ontology(harness.root / "ontology", harness.graph.dataset_dir / "ontology")
-                    self._json(200, result)
-                return
-            if path == "/api/review":
-                body = self._read_body()
-                for field in ("eventId", "status", "reason"):
-                    if field in body and not isinstance(body[field], str):
-                        raise ValueError(f"{field} must be a string")
-                with LOCK:
-                    harness = CURRENT.get("harness")
-                    if harness is None:
-                        self._json(409, {"error": "run the case before reviewing its event"})
-                        return
-                    result = harness.execution_agent.record_review(
-                        body.get("eventId", "E-017"),
-                        body.get("status", "confirmed"),
-                        body.get("reason", "reviewed in presentation demo"),
-                    )
-                    self._json(200, {"review": result, "graph": harness.graph.document})
-                return
+            # Local web commands cannot be triggered from a foreign web origin.
+            origin = self.headers.get('Origin')
+            if origin and origin != 'http://' + self.headers.get('Host', ''):
+                self._json(403, {'error': '不接受外部网页发起的操作'}); return
+            if path in {'/api/run', '/api/runs'}:
+                self._json(202, JOBS.start(self._read_body())); return
+            match = re.fullmatch(r'/api/runs/([^/]+)/review', path)
+            if match:
+                self._json(202, JOBS.review(match.group(1), self._read_body())); return
             self._json(404, {"error": "not found"})
+        except JobConflict as exc:
+            self._json(409, {'error': str(exc)})
         except (ValueError, UnicodeDecodeError) as exc:
             self._json(400, {"error": str(exc), "type": type(exc).__name__})
         except Exception as exc:

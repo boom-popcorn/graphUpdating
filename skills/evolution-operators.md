@@ -12,6 +12,8 @@
 
 候选只允许新增，不允许覆盖既有声明。每个候选应填写 `baseOntologyVersion`、`rationale` 和 `operators`。`generateCandidate` 只产生候选并保存提案记录；`checkConsistency` 独立调用 JSON Schema 和 HermiT；两者均不会发布本体。
 
+提案必须从本轮真实 `deltaSemantics` 推导：使用 `unknownSemantics`、`textFacts`、`modalities` 和对应证据 ID 找出当前本体无法表达的语义。新类、属性、映射和规则应能解释这批证据（例如 AIS 身份字段、视觉装备类别、轨迹行为、VHF 应答或通信特征），不得猜测输入中不存在的字段、数值或单位，也不得复用固定场景模板。名称与结构由本轮证据决定。若新增事件类，决策规划必须在候选本体上为其生成有证据来源的实例；计划、提案、校验报告与发布必须引用同一 `proposalId`。
+
 建议流程：
 
 1. 读取 `listOntology` 和 `listOperators`；

@@ -35,7 +35,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     server = Server(EvidenceGraph(read_json(args.graph_file)),
                     EvolutionService(args.evolution_dir, ROOT),
-                    require_model=True, evolution_only=True)
+                    evolution_only=True)
     for line in sys.stdin:
         request = None
         try:

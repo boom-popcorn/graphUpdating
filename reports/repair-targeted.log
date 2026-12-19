@@ -1,0 +1,47 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 65024)
+Traceback (most recent call last):
+  File "D:\anaconda\Anaconda3\lib\socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "D:\anaconda\Anaconda3\lib\socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "D:\anaconda\Anaconda3\lib\socketserver.py", line 747, in __init__
+    self.handle()
+  File "D:\anaconda\Anaconda3\lib\http\server.py", line 425, in handle
+    self.handle_one_request()
+  File "D:\anaconda\Anaconda3\lib\http\server.py", line 413, in handle_one_request
+    method()
+  File "D:\HZAU\KG\code\code0\mvp\web_server.py", line 138, in do_GET
+    self._json(200, JOBS.current()); return
+  File "D:\HZAU\KG\code\code0\mvp\run_jobs.py", line 73, in current
+    dual = state(directory, self.root)
+  File "D:\HZAU\KG\code\code0\mvp\dual_lane.py", line 297, in state
+    started = datetime.fromisoformat(read_json(session_path)['startedAt'])
+KeyError: 'startedAt'
+----------------------------------------
+======================================================================
+[demo] "GET /api/hermes/runs HTTP/1.1" 200 -
+[demo] "GET /api/hermes/run?id=20261209-170157 HTTP/1.1" 200 -
+[demo] "GET /api/hermes/run?id=%2e%2e%2f HTTP/1.1" 400 -
+[demo] "GET /api/hermes/run?id=%252e%252e HTTP/1.1" 400 -
+[demo] "GET /hermes.css HTTP/1.1" 200 -
+[demo] "GET /hermes.js HTTP/1.1" 200 -
+[demo] "GET /narrative-case.json HTTP/1.1" 200 -
+[demo] "GET / HTTP/1.1" 200 -
+ERROR: test_api_reads_and_foreign_origin_or_unconfirmed_run_cannot_spend (tests.test_run_observer.ObserverTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\tests\test_run_observer.py", line 101, in test_api_reads_and_foreign_origin_or_unconfirmed_run_cannot_spend
+    response=connection.getresponse();self.assertEqual(response.status,expected);response.read();connection.close()
+  File "D:\anaconda\Anaconda3\lib\http\client.py", line 1377, in getresponse
+    response.begin()
+  File "D:\anaconda\Anaconda3\lib\http\client.py", line 320, in begin
+    version, status, reason = self._read_status()
+  File "D:\anaconda\Anaconda3\lib\http\client.py", line 289, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.816s
+
+FAILED (errors=1)

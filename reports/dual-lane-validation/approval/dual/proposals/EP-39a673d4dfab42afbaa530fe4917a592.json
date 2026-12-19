@@ -1,0 +1,676 @@
+{
+  "attempts": [
+    {
+      "document": {
+        "baseOntologyVersion": "00",
+        "operators": [
+          {
+            "id": "SuspectedIllegalFishingActivity",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "FishingEvent"
+          },
+          {
+            "id": "TextEvidence",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "TemporalEntity"
+          },
+          {
+            "id": "DeclarationStatement",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "TextEvidence"
+          },
+          {
+            "id": "VHFCallEvent",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "id": "CommunicationEvent",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "id": "InspectionObservation",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "TextEvidence"
+          },
+          {
+            "id": "IdentityConflict",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "id": "CommunicationAnomaly",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "id": "CommunicationEndpoint",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "TemporalEntity"
+          },
+          {
+            "id": "ThreatAssessment",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "id": "AbnormalTrajectory",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "id": "HighRiskBehavior",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "id": "ThreatAlert",
+            "kind": "ontology",
+            "operation": "addClass",
+            "parent": "Event"
+          },
+          {
+            "domain": "Plat",
+            "id": "hasPotentialIllegalActivity",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "SensitiveArea"
+          },
+          {
+            "domain": "Event",
+            "id": "hasTextEvidence",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "TextEvidence"
+          },
+          {
+            "domain": "Plat",
+            "id": "declaredAs",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "DeclarationStatement"
+          },
+          {
+            "domain": "Plat",
+            "id": "calledBy",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "VHFCallEvent"
+          },
+          {
+            "domain": "CommunicationEvent",
+            "id": "sentTo",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "CommunicationEndpoint"
+          },
+          {
+            "domain": "DeclarationStatement",
+            "id": "contradicts",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "InspectionObservation"
+          },
+          {
+            "domain": "Event",
+            "id": "reportedBy",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "TextEvidence"
+          },
+          {
+            "domain": "Event",
+            "id": "hasSubEvent",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "Event"
+          },
+          {
+            "domain": "ThreatAssessment",
+            "id": "triggersAlert",
+            "kind": "ontology",
+            "operation": "addObjectProperty",
+            "range": "ThreatAlert"
+          },
+          {
+            "datatype": "string",
+            "domain": "TextEvidence",
+            "id": "callSign",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "DeclarationStatement",
+            "id": "declaredVesselType",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "DeclarationStatement",
+            "id": "declaredGearType",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "integer",
+            "domain": "VHFCallEvent",
+            "id": "callAttempts",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "VHFCallEvent",
+            "id": "responseStatus",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "integer",
+            "domain": "CommunicationEvent",
+            "id": "encryptedMessageCount",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "TextEvidence",
+            "id": "textSource",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "TextEvidence",
+            "id": "rawTextSpan",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "Event",
+            "id": "threatLevel",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "AbnormalTrajectory",
+            "id": "trajectoryPattern",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "datatype": "string",
+            "domain": "CommunicationEvent",
+            "id": "communicationSilence",
+            "kind": "ontology",
+            "operation": "addDataProperty",
+            "unit": "none"
+          },
+          {
+            "id": "R2",
+            "kind": "rule",
+            "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ LoiteringState(?s) ^ locatedIn(?v, ?a) ^ SensitiveArea(?a) -> hasPotentialIllegalActivity(?v, ?a)"
+          },
+          {
+            "id": "R3",
+            "kind": "rule",
+            "swrl": "Event(?e) ^ hasSubject(?e, ?v) ^ hasPotentialIllegalActivity(?v, ?a) -> SuspectedIllegalFishingActivity(?e)"
+          },
+          {
+            "id": "R4",
+            "kind": "rule",
+            "swrl": "DeclarationStatement(?d) ^ contradicts(?d, ?o) ^ Event(?e) ^ hasTextEvidence(?e, ?d) -> IdentityConflict(?e)"
+          },
+          {
+            "id": "R5",
+            "kind": "rule",
+            "swrl": "VHFCallEvent(?c) ^ callAttempts(?c, ?n) ^ swrlb:greaterThan(?n, 2) ^ Event(?e) ^ hasTextEvidence(?e, ?t) -> CommunicationAnomaly(?e)"
+          },
+          {
+            "id": "R6",
+            "kind": "rule",
+            "swrl": "SuspectedIllegalFishingActivity(?e) ^ reportedBy(?e, ?t) -> Event(?e)"
+          },
+          {
+            "id": "R7",
+            "kind": "rule",
+            "swrl": null
+          },
+          {
+            "id": "R8",
+            "kind": "rule",
+            "swrl": null
+          },
+          {
+            "id": "R9",
+            "kind": "rule",
+            "swrl": null
+          }
+        ],
+        "rationale": "叙事案例声明输入；非模型生成结论"
+      },
+      "source": "mcp-checkConsistency",
+      "validation": {
+        "cacheHit": false,
+        "cachedDurationMs": null,
+        "checks": {},
+        "consistent": false,
+        "durationMs": null,
+        "engine": "HermiT",
+        "hermitExecuted": false,
+        "hermitResultUsed": false,
+        "proposalId": "EP-39a673d4dfab42afbaa530fe4917a592",
+        "reason": "JSON Schema: {'kind': 'rule', 'id': 'R7', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R8', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R9', 'swrl': None} is not valid under any of the given schemas",
+        "unsatisfiableClasses": [],
+        "violatedConstraints": [
+          "JSON Schema: {'kind': 'rule', 'id': 'R7', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R8', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R9', 'swrl': None} is not valid under any of the given schemas"
+        ]
+      }
+    }
+  ],
+  "baseDigest": "452100c1fdf34d198e333fe13db4739acd0ccdb573294982d778fc7d70537c3b",
+  "deltaSemantics": {},
+  "document": {
+    "baseOntologyVersion": "00",
+    "operators": [
+      {
+        "id": "SuspectedIllegalFishingActivity",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "FishingEvent"
+      },
+      {
+        "id": "TextEvidence",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TemporalEntity"
+      },
+      {
+        "id": "DeclarationStatement",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TextEvidence"
+      },
+      {
+        "id": "VHFCallEvent",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "CommunicationEvent",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "InspectionObservation",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TextEvidence"
+      },
+      {
+        "id": "IdentityConflict",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "CommunicationAnomaly",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "CommunicationEndpoint",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "TemporalEntity"
+      },
+      {
+        "id": "ThreatAssessment",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "AbnormalTrajectory",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "HighRiskBehavior",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "ThreatAlert",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "domain": "Plat",
+        "id": "hasPotentialIllegalActivity",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "SensitiveArea"
+      },
+      {
+        "domain": "Event",
+        "id": "hasTextEvidence",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "TextEvidence"
+      },
+      {
+        "domain": "Plat",
+        "id": "declaredAs",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "DeclarationStatement"
+      },
+      {
+        "domain": "Plat",
+        "id": "calledBy",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "VHFCallEvent"
+      },
+      {
+        "domain": "CommunicationEvent",
+        "id": "sentTo",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "CommunicationEndpoint"
+      },
+      {
+        "domain": "DeclarationStatement",
+        "id": "contradicts",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "InspectionObservation"
+      },
+      {
+        "domain": "Event",
+        "id": "reportedBy",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "TextEvidence"
+      },
+      {
+        "domain": "Event",
+        "id": "hasSubEvent",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "Event"
+      },
+      {
+        "domain": "ThreatAssessment",
+        "id": "triggersAlert",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "ThreatAlert"
+      },
+      {
+        "datatype": "string",
+        "domain": "TextEvidence",
+        "id": "callSign",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "DeclarationStatement",
+        "id": "declaredVesselType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "DeclarationStatement",
+        "id": "declaredGearType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "VHFCallEvent",
+        "id": "callAttempts",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "VHFCallEvent",
+        "id": "responseStatus",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "CommunicationEvent",
+        "id": "encryptedMessageCount",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "TextEvidence",
+        "id": "textSource",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "TextEvidence",
+        "id": "rawTextSpan",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Event",
+        "id": "threatLevel",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "AbnormalTrajectory",
+        "id": "trajectoryPattern",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "CommunicationEvent",
+        "id": "communicationSilence",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "id": "R2",
+        "kind": "rule",
+        "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ LoiteringState(?s) ^ locatedIn(?v, ?a) ^ SensitiveArea(?a) -> hasPotentialIllegalActivity(?v, ?a)"
+      },
+      {
+        "id": "R3",
+        "kind": "rule",
+        "swrl": "Event(?e) ^ hasSubject(?e, ?v) ^ hasPotentialIllegalActivity(?v, ?a) -> SuspectedIllegalFishingActivity(?e)"
+      },
+      {
+        "id": "R4",
+        "kind": "rule",
+        "swrl": "DeclarationStatement(?d) ^ contradicts(?d, ?o) ^ Event(?e) ^ hasTextEvidence(?e, ?d) -> IdentityConflict(?e)"
+      },
+      {
+        "id": "R5",
+        "kind": "rule",
+        "swrl": "VHFCallEvent(?c) ^ callAttempts(?c, ?n) ^ swrlb:greaterThan(?n, 2) ^ Event(?e) ^ hasTextEvidence(?e, ?t) -> CommunicationAnomaly(?e)"
+      },
+      {
+        "id": "R6",
+        "kind": "rule",
+        "swrl": "SuspectedIllegalFishingActivity(?e) ^ reportedBy(?e, ?t) -> Event(?e)"
+      },
+      {
+        "id": "R7",
+        "kind": "rule",
+        "swrl": null
+      },
+      {
+        "id": "R8",
+        "kind": "rule",
+        "swrl": null
+      },
+      {
+        "id": "R9",
+        "kind": "rule",
+        "swrl": null
+      }
+    ],
+    "rationale": "叙事案例声明输入；非模型生成结论"
+  },
+  "graph": {
+    "appliedPlans": {},
+    "commits": [],
+    "evidence": {},
+    "nodes": {
+      "A-03": {
+        "properties": {
+          "name": "A-03"
+        },
+        "types": [
+          "SensitiveArea"
+        ]
+      },
+      "AIS-017": {
+        "properties": {
+          "deviceNumber": "AIS-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "Radar-017": {
+        "properties": {
+          "deviceNumber": "Radar-017"
+        },
+        "types": [
+          "Device"
+        ]
+      },
+      "S-017-0": {
+        "properties": {
+          "speed": 8.2
+        },
+        "types": [
+          "UnderWayState"
+        ],
+        "validFrom": "2026-11-11T09:00:00+08:00",
+        "validTo": null
+      },
+      "V-017": {
+        "properties": {
+          "vesselType": "fishing"
+        },
+        "types": [
+          "FishingVessel"
+        ]
+      }
+    },
+    "provenance": [],
+    "relations": [
+      {
+        "o": "A-03",
+        "p": "locatedIn",
+        "s": "V-017"
+      },
+      {
+        "o": "S-017-0",
+        "p": "hasState",
+        "s": "V-017"
+      },
+      {
+        "o": "T0",
+        "p": "hasInstant",
+        "s": "S-017-0"
+      },
+      {
+        "o": "AIS-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      },
+      {
+        "o": "Radar-017",
+        "p": "hasDevice",
+        "s": "V-017"
+      }
+    ],
+    "temporalValues": {
+      "T0": "2026-11-11T09:00:00+08:00"
+    }
+  },
+  "id": "EP-39a673d4dfab42afbaa530fe4917a592",
+  "provider": "mcp-checkConsistency",
+  "reviewStatus": "pending",
+  "reviews": [],
+  "status": "NEEDS_HUMAN",
+  "validation": {
+    "cacheHit": false,
+    "cachedDurationMs": null,
+    "checks": {},
+    "consistent": false,
+    "durationMs": null,
+    "engine": "HermiT",
+    "hermitExecuted": false,
+    "hermitResultUsed": false,
+    "proposalId": "EP-39a673d4dfab42afbaa530fe4917a592",
+    "reason": "JSON Schema: {'kind': 'rule', 'id': 'R7', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R8', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R9', 'swrl': None} is not valid under any of the given schemas",
+    "unsatisfiableClasses": [],
+    "violatedConstraints": [
+      "JSON Schema: {'kind': 'rule', 'id': 'R7', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R8', 'swrl': None} is not valid under any of the given schemas; {'kind': 'rule', 'id': 'R9', 'swrl': None} is not valid under any of the given schemas"
+    ]
+  }
+}

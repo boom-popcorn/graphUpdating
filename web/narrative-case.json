@@ -1,0 +1,459 @@
+{
+  "title": "V-017 · 敏感海域增量识别",
+  "source": "海上时空知识图谱自动更新_叙事案例_v2.docx",
+  "notice": "叙事案例重现：数值、规则与变化数量来自案例文档；图中位置仅为关系示意，不是实测地理坐标。本区不代表当前选中 Hermes 运行的结果。",
+  "evidence": [
+    {
+      "id": "EV-AIS-1006",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:06:00+08:00",
+      "speedKn": 0.8,
+      "segmentDistanceNm": 0.0,
+      "confidence": 0.95
+    },
+    {
+      "id": "EV-RADAR-1006",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:06:10+08:00",
+      "speedKn": 0.8,
+      "segmentDistanceNm": 0.0,
+      "confidence": 0.9
+    },
+    {
+      "id": "EV-AIS-1012",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:12:00+08:00",
+      "speedKn": 0.6,
+      "segmentDistanceNm": 0.12,
+      "confidence": 0.96
+    },
+    {
+      "id": "EV-RADAR-1012",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:12:10+08:00",
+      "speedKn": 0.6,
+      "segmentDistanceNm": 0.0,
+      "confidence": 0.91
+    },
+    {
+      "id": "EV-AIS-1019",
+      "source": "AIS",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:19:00+08:00",
+      "speedKn": 0.7,
+      "segmentDistanceNm": 0.08,
+      "confidence": 0.95
+    },
+    {
+      "id": "EV-RADAR-1019",
+      "source": "Radar",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:19:10+08:00",
+      "speedKn": 0.7,
+      "segmentDistanceNm": 0.0,
+      "confidence": 0.92
+    },
+    {
+      "id": "TX-AIS-017",
+      "source": "AISStatic",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:05:00+08:00",
+      "confidence": 0.95,
+      "rawText": "船名：海研017；呼号：BXYZ7；申报船型：捕捞船；申报渔具：拖网。",
+      "span": [
+        0,
+        35
+      ]
+    },
+    {
+      "id": "TX-EO-017",
+      "source": "EOAnnotation",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:12:30+08:00",
+      "confidence": 0.92,
+      "rawText": "标注：无渔具；发现定向天线。",
+      "span": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "TX-VHF-017",
+      "source": "VHFTranscript",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:15:00+08:00",
+      "confidence": 0.94,
+      "rawText": "呼叫3次，均无应答。",
+      "span": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "TX-COMM-017",
+      "source": "CommunicationMonitor",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:18:00+08:00",
+      "confidence": 0.93,
+      "rawText": "窗口内监测到加密短报文25条；境外地址：203.0.113.17。",
+      "span": [
+        0,
+        33
+      ]
+    },
+    {
+      "id": "TX-REPORT-017",
+      "source": "PublicReport",
+      "subject": "V-017",
+      "timestamp": "2026-11-11T10:20:00+08:00",
+      "confidence": 0.9,
+      "rawText": "举报：疑似非法捕捞，请核查该船。",
+      "span": [
+        0,
+        16
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "变化感知",
+      "time": "10:06—10:19",
+      "body": "三组 AIS 与雷达观测汇聚到 V-017：末次航速 0.7 kn、累计距离 0.20 nm、持续 780 s。以目标和时间窗口对齐 5 条文本，保留原文与来源。",
+      "focus": [
+        "V-017",
+        "S-017-1"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "title": "本体演化",
+      "time": "O0 → O1",
+      "body": "复用既有 LoiteringState；补充 SuspectedIllegalFishingActivity、潜在非法活动关系与文本/通信语义。按依赖生成提案并经 HermiT 检查，叙事本体由 13 类扩展至 22 类。",
+      "focus": [
+        "S-017-1",
+        "E-017"
+      ],
+      "rules": [
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "title": "规划与校验",
+      "time": "P1 · 生成增量计划",
+      "body": "匹配 R1—R6：轨迹形成疑似非法捕捞候选，申报与光电检查形成身份矛盾，VHF 与通信监测形成通信异常。检查类型、关系、时间和证据来源。",
+      "focus": [
+        "E-017",
+        "IDENTITY",
+        "COMM"
+      ],
+      "rules": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "title": "事务执行",
+      "time": "仅更新受影响子图",
+      "body": "关闭 S-017-0，保留历史；创建 S-017-1、主事件、文本来源、通信端点和异常事件。累计新增 10 节点、23 关系、12 类型断言，登记 11 条证据。",
+      "focus": [
+        "S-017-0",
+        "S-017-1",
+        "E-017"
+      ],
+      "rules": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "title": "复核与反馈",
+      "time": "候选事件 · 待人工复核",
+      "body": "R6 在叙事中将主事件置信度由 0.90 提升至 0.95。主事件关联 11 条证据，所有事件共挂接 17 次；复核结果留作后续规则调整依据，当前不自动优化阈值或训练模型。",
+      "focus": [
+        "E-017",
+        "IDENTITY",
+        "COMM"
+      ],
+      "rules": [
+        "R6"
+      ]
+    }
+  ],
+  "rules": [
+    [
+      "R1",
+      "低速状态",
+      "speed < 5 kn → LoiteringState",
+      "0.7 < 5",
+      "既有"
+    ],
+    [
+      "R2",
+      "区域风险",
+      "徘徊 + 敏感海域 → hasPotentialIllegalActivity",
+      "V-017 位于 A-03",
+      "新增"
+    ],
+    [
+      "R3",
+      "疑似非法捕捞",
+      "duration > 600 s 且 distance < 0.5 nm",
+      "780 s / 0.20 nm",
+      "新增"
+    ],
+    [
+      "R4",
+      "身份矛盾",
+      "申报渔船 + 无渔具或定向天线 → IdentityConflict",
+      "AIS 申报 ↔ 光电标注",
+      "新增"
+    ],
+    [
+      "R5",
+      "通信异常",
+      "同一 VHF 记录呼叫 ≥ 3 次且无应答、无已应答事实；同窗短报文 ≥ 20 条",
+      "3 次无应答 / 25 条",
+      "新增"
+    ],
+    [
+      "R6",
+      "举报佐证",
+      "举报 + 徘徊 + 敏感区域 + 已有主事件 → 提高置信度与威胁等级",
+      "0.90 → 0.95（叙事值）",
+      "新增"
+    ]
+  ],
+  "layers": [
+    [
+      "对象层",
+      "13 → 22 类",
+      "新增疑似非法捕捞、文本证据、申报、检查、通话、通信端点、身份矛盾与通信异常概念。",
+      "createIndividual / assertType"
+    ],
+    [
+      "关系层",
+      "11 → 18 对象属性 · 8 → 16 数据属性",
+      "新增 hasPotentialIllegalActivity、hasTextEvidence、declaredAs、calledBy、sentTo、contradicts、reportedBy；保留定义域、值域与互斥约束。",
+      "assertRelation / attachEvidence"
+    ],
+    [
+      "规则层",
+      "R1 → R1—R6",
+      "以速度、持续时间、距离、敏感区域、身份矛盾和通信证据驱动候选事件，HermiT 负责 OWL 一致性校验。",
+      "规则规划 / checkConsistency"
+    ],
+    [
+      "行动层",
+      "P1 · 增量操作序列",
+      "关闭旧状态、创建实例、写入断言、关联证据；保留历史。行动接口不作为新增 OWL 类或事实。",
+      "closeState / executePlan"
+    ]
+  ],
+  "operators": [
+    [
+      "数据演化",
+      "接入境外目标地址、加密短报文发送频次",
+      "字段新增 / 修改 / 停用 / 删除"
+    ],
+    [
+      "本体演化",
+      "新增通信事件属性、行为类型与关联关系",
+      "对象 / 属性 / 关系扩展"
+    ],
+    [
+      "语义映射演化",
+      "将来源字段映射到本体属性，统一单位与编码",
+      "新增 / 重定向 / 拆分 / 合并 / 格式转换"
+    ],
+    [
+      "规则演化",
+      "新增绕舰侦察、Z 字形搜索、悬停监听的判定条件",
+      "行为条件 / 威胁阈值 / 推理结论"
+    ],
+    [
+      "动作演化",
+      "调整图谱更新、告警与报告输出操作",
+      "更新 / 告警 / 报告动作"
+    ]
+  ],
+  "extensions": [
+    {
+      "id": "orbit",
+      "title": "绕舰航行与 Z 字形搜索",
+      "signal": "连续轨迹相对目标舰呈环绕或 Z 字形（扩展示意，无实测阈值）",
+      "ontology": "扩展 OrbitingBehavior / ZigzagSearchBehavior 及目标关联",
+      "plan": "映射轨迹特征 → 行为规则 → 候选侦察事件 → 校验与复核",
+      "note": "对应申请书的动态行为扩展，用于解释算子依赖；未执行、未计入验收。"
+    },
+    {
+      "id": "hover",
+      "title": "定点悬停与疑似监听",
+      "signal": "定点停留 + 非渔业设备 + VHF 无应答（扩展示意）",
+      "ontology": "扩展 HoveringBehavior 与非渔业设备语义",
+      "plan": "装备类型 → 悬停规则 → 通信证据关联 → 威胁候选",
+      "note": "保持证据来源、时间窗与候选标记，无法据此直接认定身份。"
+    },
+    {
+      "id": "mapping",
+      "title": "字段与单位变化",
+      "signal": "speed_mps 改为 speed_kn，业务语义保持一致（扩展示例）",
+      "ontology": "复用 speed，不新增行为类；1 m/s ≈ 1.94384 kn",
+      "plan": "格式转换映射 → 类型与单位检查 → 实例值更新",
+      "note": "展示语义映射演化；不虚构本体发布版本或运行耗时。"
+    }
+  ],
+  "caseId": "narrative",
+  "label": "叙事案例 · V-017",
+  "sourceDocument": "海上时空知识图谱自动更新_叙事案例_v2.docx",
+  "default": true,
+  "usedBy": [
+    "playback",
+    "hermes"
+  ],
+  "input": {
+    "observations": "data/observations_disguised.json",
+    "texts": "data/texts_R001.json"
+  },
+  "diagram": {
+    "nodes": [
+      [
+        "V-017",
+        270,
+        135,
+        "海研017",
+        "FishingVessel",
+        "原有船舶对象；AIS 申报为捕捞船，不因异常线索直接改判身份。",
+        false
+      ],
+      [
+        "A-03",
+        70,
+        55,
+        "敏感海域",
+        "SensitiveArea",
+        "V-017 位于 A-03；原有区域对象继续保留。",
+        false
+      ],
+      [
+        "S-017-0",
+        70,
+        240,
+        "历史航行状态",
+        "UnderWayState",
+        "speed=8.2 kn；新状态接续时关闭旧状态但不删除历史。",
+        false
+      ],
+      [
+        "Devices",
+        70,
+        145,
+        "AIS / Radar",
+        "原有设备",
+        "AIS-017 与 Radar-017 均为原有设备。",
+        false
+      ],
+      [
+        "S-017-1",
+        455,
+        45,
+        "徘徊状态",
+        "LoiteringState",
+        "0.7 kn · 780 s · 0.20 nm；10:06 起有效。",
+        true
+      ],
+      [
+        "E-017",
+        455,
+        145,
+        "疑似非法捕捞",
+        "候选 · 待复核",
+        "叙事主事件：11 条证据；R6 中置信度 0.90→0.95。",
+        true
+      ],
+      [
+        "IDENTITY",
+        270,
+        255,
+        "身份矛盾",
+        "IdentityConflict",
+        "申报渔船与无渔具/定向天线的光电标注矛盾；待复核。",
+        true
+      ],
+      [
+        "COMM",
+        455,
+        255,
+        "通信异常",
+        "CommunicationAnomaly",
+        "VHF 3 次无应答 + 25 条加密短报文；待复核。",
+        true
+      ],
+      [
+        "Evidence",
+        270,
+        45,
+        "6 轨迹 + 5 文本",
+        "11 条来源证据",
+        "完整子图新增 10 节点、23 关系；本图聚合显示证据、设备及通信端点。",
+        true
+      ]
+    ],
+    "edges": [
+      [
+        "V-017",
+        "A-03",
+        "locatedIn"
+      ],
+      [
+        "V-017",
+        "Devices",
+        "hasDevice"
+      ],
+      [
+        "V-017",
+        "S-017-0",
+        "hasState"
+      ],
+      [
+        "V-017",
+        "S-017-1",
+        "hasState"
+      ],
+      [
+        "E-017",
+        "V-017",
+        "hasSubject"
+      ],
+      [
+        "E-017",
+        "Evidence",
+        "证据"
+      ],
+      [
+        "V-017",
+        "IDENTITY",
+        "身份线索"
+      ],
+      [
+        "V-017",
+        "COMM",
+        "通信线索"
+      ]
+    ]
+  }
+}

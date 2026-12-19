@@ -1,0 +1,28 @@
+#business-playback { margin:16px 0; }
+#business-playback .panel {overflow:hidden;}
+#pb-map {min-height:250px;display:grid;align-items:center;}
+#pb-map p {padding:25px;color:var(--muted);line-height:1.8;text-align:center;}
+#pb-map-nodes {display:grid;gap:6px;font-size:11px;max-height:200px;overflow:auto;}
+.pb-node {padding:8px;border-left:3px solid #9ba6a3;background:var(--surface-muted);overflow-wrap:anywhere;}
+.pb-node.new {border-color:var(--blue);background:var(--blue-soft);}
+#pb-detail {font-size:12px;line-height:1.7;overflow-wrap:anywhere;}
+#playback-view pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:320px;overflow:auto;background:#f3f7f5;padding:10px;}
+#playback-view details summary {font-size:11px;color:var(--blue);cursor:pointer;}
+#pb-evidence .evidence {grid-template-columns:42px minmax(0,1fr) auto;}
+#pb-evidence .evidence.current {background:var(--orange-soft);}
+#pb-evidence .evidence-kind {overflow-wrap:anywhere;}
+.evidence-tabs button[aria-pressed=true] {background:var(--blue-soft);color:var(--blue);}
+#pb-changes {max-height:220px;overflow:auto;}
+#pb-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
+.pb-result-card {border:1px solid var(--line);border-left:3px solid var(--blue);padding:10px;font-size:12px;overflow-wrap:anywhere;}
+.pb-result-card p {color:var(--muted);line-height:1.6;}
+#pb-version-tree {flex-wrap:wrap;}
+#pb-version-tree .version-node {width:auto;min-width:38px;padding:0 6px;}
+#pb-cursor {margin-bottom:12px;}
+#pb-cursor { width:100%; accent-color:var(--green); }
+#pb-map svg {width:100%;display:block;background:#edf5f2;border:1px solid var(--line);}
+#pb-steps {display:grid;gap:6px;max-height:530px;overflow:auto;}
+#pb-steps button {text-align:left;display:block;padding:10px;border:1px solid var(--line);background:white;cursor:pointer;font:inherit;font-size:12px;}
+#pb-steps button[aria-current=true] {border-color:var(--green);background:var(--green-soft);}
+#pb-evidence {max-height:220px;overflow:auto;font-size:12px;}
+#pb-evidence p {border-bottom:1px solid var(--line);padding-bottom:8px;overflow-wrap:anywhere;}

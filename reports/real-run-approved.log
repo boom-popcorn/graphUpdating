@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "D:\HZAU\KG\code\code0\scripts\run_dual_lane.py", line 133, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "D:\HZAU\KG\code\code0\scripts\run_dual_lane.py", line 73, in main
+    feedback_record = service.submit(feedback_delta, lane.graph.snapshot(), provider, max_attempts=3)
+  File "D:\HZAU\KG\code\code0\mvp\evolution.py", line 232, in submit
+    report, candidate = self._validate(current, document, graph, record["id"])
+                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HZAU\KG\code\code0\mvp\evolution.py", line 210, in _validate
+    report, candidate = self.agent.validate_ontology(current, proposal, graph)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HZAU\KG\code\code0\mvp\ontology.py", line 332, in validate_ontology
+    report, candidate_model = self.checker.validate_proposal(current, proposal, graph)
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HZAU\KG\code\code0\mvp\ontology.py", line 238, in validate_proposal
+    reasoner_result = self._reason(turtle)
+  File "D:\HZAU\KG\code\code0\mvp\ontology.py", line 112, in _reason
+    completed = subprocess.run(
+        [self.java_command, "-jar", str(self.jar_path), str(ontology_path)],
+    ...<4 lines>...
+        timeout=60,
+    )
+  File "C:\Users\Lenovo\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\subprocess.py", line 1664, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Program Files\\Java\\jdk-17\\bin\\java.exe', '-jar', 'D:\\HZAU\\KG\\code\\code0\\hermit\\target\\hermit-validator.jar', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\maritime_hermit_26yqkkmr\\candidate.ttl']' timed out after 60 seconds
+Ontology-evolution run failed. Artifacts: D:\HZAU\KG\code\code0\reports\hermes-stage3\20261219-190002
+At D:\HZAU\KG\code\code0\scripts\run_stage3_hermes.ps1:27 char:30
++ ... DE -ne 0) { throw "Ontology-evolution run failed. Artifacts: $RunDire ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Ontology-evolut...20261219-190002:String) [], RuntimeException
+    + FullyQualifiedErrorId : Ontology-evolution run failed. Artifacts: D:\HZAU\KG\code\code0\reports\hermes-stage3\20 
+   261219-190002
+ 
