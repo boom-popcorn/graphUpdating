@@ -1,0 +1,28 @@
+{
+  "id": "1238e690-01e2-4827-9e25-731b0ddad13b",
+  "object": "chat.completion",
+  "created": 1797927911,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"P-20261222-162244\",\"baseOntologyVersion\":\"01\",\"proposalId\":\"EP-e01f998fed8a4ffa9af156f9666207e4\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"State\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780,\"trajectoryPattern\":\"circling\"}}],\"assertTypes\":[],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"S-017-1\",\"p\":\"dependsOn\",\"o\":\"A-03\"},{\"s\":\"S-017-1\",\"p\":\"hasInstant\",\"o\":\"T3\"}],\"closeStates\":[],\"temporalValues\":[],\"evidenceRecords\":[],\"attachEvidence\":[{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1006\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1012\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1019\"}],\"textFacts\":[],\"expectedSubgraph\":[\"S-017-1\",\"V-017\",\"A-03\",\"T3\"],\"ruleHits\":[],\"updateProperties\":[{\"id\":\"V-017\",\"properties\":{\"vesselName\":\"海研017\",\"callSign\":\"BXYZ7\",\"declaredVesselType\":\"捕捞船\",\"declaredGearType\":\"拖网\",\"hasFishingGear\":\"false\",\"hasDirectionalAntenna\":\"true\",\"callAttempts\":3,\"responseStatus\":\"no_response\",\"encryptedMessageCount\":25,\"foreignAddress\":\"203.0.113.17\",\"reportedSuspicion\":\"true\"}}]},\"dependencies\":[\"proposalId EP-e01f998fed8a4ffa9af156f9666207e4 must be published and R_CIRCLING_STATE / R_GEAR_DECLARATION_CONFLICT explicitly activated before any deterministic rule hit is derived; this plan keeps ruleHits empty.\",\"S-017-1 properties must be committed before R_CIRCLING_STATE can derive CirclingState.\",\"V-017 text properties must be committed before R_GEAR_DECLARATION_CONFLICT can derive VesselWithGearDeclarationConflict.\",\"S-017-0 remains open; closing it requires human review and is not performed here.\"],\"rollbackChain\":[\"If executePlan fails, roll back the transaction containing S-017-1 creation, hasState/dependsOn/hasInstant assertions, evidence attachments and V-017 property updates.\",\"If publication or later verification fails, retain parent ontology version 01 and discard this plan's graph writes; no rollback of pre-existing S-017-0, A-03, T3, AIS-017 or Radar-017 is attempted.\"],\"rationale\":\"Minimal declarative plan: create the grounded State S-017-1 with its supplied speed, travelDistance, durationSeconds and trajectoryPattern, attach only the AIS circling evidence to that single state, retain V-017 text facts via updateProperties, and leave ruleHits empty pending human publication and explicit rule activation. No hostile identity is asserted.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15718,
+    "completion_tokens": 689,
+    "total_tokens": 16407,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "prompt_cache_hit_tokens": 1920,
+    "prompt_cache_miss_tokens": 13798
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

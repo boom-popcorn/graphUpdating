@@ -1,0 +1,28 @@
+{
+  "id": "d9bfc888-b97b-4b21-8201-033849324933",
+  "object": "chat.completion",
+  "created": 1797926019,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"planId\":\"P-20261222-154838\",\"baseOntologyVersion\":\"01\",\"proposalId\":\"EP-a36353c786164555becfb115ba3e87c9\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"CirclingState\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780,\"trajectoryPattern\":\"circling\",\"timestamp\":\"2026-11-11T10:19:00+08:00\"}}],\"assertTypes\":[],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"S-017-1\",\"p\":\"dependsOn\",\"o\":\"A-03\"},{\"s\":\"S-017-1\",\"p\":\"hasInstant\",\"o\":\"T3\"}],\"closeStates\":[{\"id\":\"S-017-0\",\"validTo\":\"2026-11-11T10:06:00+08:00\"}],\"temporalValues\":[{\"id\":\"T3\",\"timestamp\":\"2026-11-11T10:19:00+08:00\"}],\"evidenceRecords\":[],\"attachEvidence\":[{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1006\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1012\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1019\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-RADAR-1006\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-RADAR-1012\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-RADAR-1019\"}],\"textFacts\":[],\"expectedSubgraph\":[\"A-03\",\"S-017-1\",\"T3\",\"V-017\"],\"ruleHits\":[],\"dependencies\":[\"EP-a36353c786164555becfb115ba3e87c9\",\"EV-AIS-1006\",\"EV-AIS-1012\",\"EV-AIS-1019\",\"EV-RADAR-1006\",\"EV-RADAR-1012\",\"EV-RADAR-1019\",\"T3\"],\"rollbackChain\":[\"delete S-017-1 state instance and its attached evidence links\",\"reopen S-017-0 by restoring validTo to null\",\"remove hasState(S-017-1), dependsOn(S-017-1,A-03) and hasInstant(S-017-1,T3) assertions\",\"retain base ontology version 01 and parent proposal record\"],\"rationale\":\"One grounded CirclingState node (S-017-1) captures the repeated AIS circling pattern and its trajectory values (speed 0.7, travelDistance 0.2, durationSeconds 780, trajectoryPattern circling); all six same-pattern evidence records attach to that single node. The node uses proposal-declared CirclingState/trajectoryPattern and grounded State properties so R2/R4 can later derive a sensitive-area circling assessment, but no rule hits or hostile identity are asserted here. Changes stay within the V-017/A-03/S-017-1 subgraph; S-017-0 is only closed to remove the overlap. Text facts and source evidence remain server-bound and unchanged.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 19830,
+    "completion_tokens": 696,
+    "total_tokens": 20526,
+    "prompt_tokens_details": {
+      "cached_tokens": 17280
+    },
+    "prompt_cache_hit_tokens": 17280,
+    "prompt_cache_miss_tokens": 2550
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

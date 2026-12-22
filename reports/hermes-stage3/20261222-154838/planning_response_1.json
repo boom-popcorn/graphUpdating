@@ -1,0 +1,28 @@
+{
+  "id": "e4bc07c9-ed3c-4967-a9b2-33e669bc1d1e",
+  "object": "chat.completion",
+  "created": 1797926016,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"P-20261222-154838\",\"baseOntologyVersion\":\"01\",\"proposalId\":\"EP-a36353c786164555becfb115ba3e87c9\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"CirclingState\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780,\"trajectoryPattern\":\"circling\",\"timestamp\":\"2026-11-11T10:19:00+08:00\"}}],\"assertTypes\":[],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"S-017-1\",\"p\":\"dependsOn\",\"o\":\"A-03\"},{\"s\":\"S-017-1\",\"p\":\"hasInstant\",\"o\":\"T3\"}],\"closeStates\":[{\"id\":\"S-017-0\",\"validTo\":\"2026-11-11T10:06:00+08:00\"}],\"temporalValues\":[],\"evidenceRecords\":[],\"attachEvidence\":[{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1006\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1012\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-AIS-1019\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-RADAR-1006\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-RADAR-1012\"},{\"event\":\"S-017-1\",\"evidence\":\"EV-RADAR-1019\"}],\"textFacts\":[],\"expectedSubgraph\":[\"S-017-1\",\"V-017\",\"A-03\",\"T3\"],\"ruleHits\":[]},\"dependencies\":[\"human publication of proposal EP-a36353c786164555becfb115ba3e87c9\",\"explicit activation of R2/R3/R4 before deterministic runtime derivation\",\"server-bound source evidenceRecords/textFacts/temporalValues\"],\"rollbackChain\":[\"retain proposal EP-a36353c786164555becfb115ba3e87c9 and parent ontology version 01\",\"rollback transaction removes S-017-1 and its new relations/attachments\",\"restore prior open state S-017-0 closure if transaction fails\"],\"rationale\":\"Use one grounded State S-017-1 typed with proposed CirclingState, carrying the supplied trajectory values; attach all six circling-pattern evidence records to that single state. Link it to V-017 and sensitive area A-03 so draft R4 can later derive SensitiveAreaCirclingState; leave ruleHits empty and do not assert hostile identity or FishingEvent. Close overlapping open S-017-0 at the new state start time.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 17360,
+    "completion_tokens": 589,
+    "total_tokens": 17949,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 15568
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

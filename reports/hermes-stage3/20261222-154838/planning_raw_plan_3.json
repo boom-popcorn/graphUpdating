@@ -1,0 +1,72 @@
+{
+  "planId": "P-20261222-154838-R001-C2",
+  "proposalId": "EP-a36353c786164555becfb115ba3e87c9",
+  "baseOntologyVersion": "01",
+  "createIndividuals": [
+    {
+      "id": "S-017-1",
+      "type": "State",
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "trajectoryPattern": "circling"
+      }
+    }
+  ],
+  "assertTypes": [],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    },
+    {
+      "s": "S-017-1",
+      "p": "dependsOn",
+      "o": "A-03"
+    },
+    {
+      "s": "S-017-1",
+      "p": "hasInstant",
+      "o": "T3"
+    }
+  ],
+  "closeStates": [],
+  "temporalValues": [],
+  "evidenceRecords": [],
+  "attachEvidence": [
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1006"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1012"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1019"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-RADAR-1006"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-RADAR-1012"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-RADAR-1019"
+    }
+  ],
+  "textFacts": [],
+  "expectedSubgraph": [
+    "S-017-1",
+    "V-017",
+    "A-03",
+    "T3"
+  ],
+  "ruleHits": []
+}

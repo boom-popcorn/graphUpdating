@@ -437,9 +437,15 @@ class OntologyAgent:
                         (datatype == 'decimal' and type(value) in (int, float))):
                     started_checks['typeCheck'] = False
                     suggestions.append(f'Invalid property datatype for {node_id}.{key}')
-                support = [f for f in delta.get('textFacts', []) if f.get('subject') == node_id
-                           and f.get('predicate') == key and type(f.get('value')) is type(value)
-                           and f.get('value') == value]
+                support = []
+                for fact in delta.get('textFacts', []):
+                    if fact.get('subject') != node_id or fact.get('predicate') != key:
+                        continue
+                    fact_value, plan_value = fact.get('value'), value
+                    if isinstance(fact_value, bool) and isinstance(plan_value, str) and plan_value in ('true', 'false'):
+                        fact_value = 'true' if fact_value else 'false'
+                    if type(fact_value) is type(plan_value) and fact_value == plan_value:
+                        support.append(fact)
                 if not support or any(f.get('evidence') not in {e['id'] for e in delta.get('evidence', [])} for f in support):
                     started_checks['provenanceCheck'] = False
                     suggestions.append(f'Property update must match grounded text fact: {node_id}.{key}')

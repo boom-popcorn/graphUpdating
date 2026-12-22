@@ -1,0 +1,182 @@
+{
+  "planId": "P-20261222-160435-R001",
+  "proposalId": "EP-d3ac941571e146dca83733e6f8c61733",
+  "baseOntologyVersion": "01",
+  "createIndividuals": [
+    {
+      "id": "S-017-1",
+      "type": "CirclingState",
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "trajectoryPattern": "circling"
+      }
+    },
+    {
+      "id": "EV-CIRCLING-017",
+      "type": "FishingEvent",
+      "properties": {
+        "trajectoryPattern": "circling"
+      }
+    },
+    {
+      "id": "EV-VHF-017",
+      "type": "UnansweredVhfCall",
+      "properties": {
+        "callAttempts": 3,
+        "responseStatus": "no_response"
+      }
+    },
+    {
+      "id": "EV-COMM-017",
+      "type": "EncryptedCommsBurst",
+      "properties": {
+        "encryptedMessageCount": 25,
+        "foreignAddress": "203.0.113.17"
+      }
+    },
+    {
+      "id": "EV-REPORT-017",
+      "type": "PublicSuspicionReport",
+      "properties": {
+        "reportedSuspicion": "true"
+      }
+    },
+    {
+      "id": "DEV-ANT-017",
+      "type": "DirectionalAntenna"
+    }
+  ],
+  "assertTypes": [
+    {
+      "id": "V-017",
+      "type": "FishingVessel"
+    },
+    {
+      "id": "A-03",
+      "type": "SensitiveArea"
+    }
+  ],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    },
+    {
+      "s": "V-017",
+      "p": "locatedIn",
+      "o": "A-03"
+    },
+    {
+      "s": "EV-CIRCLING-017",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "EV-CIRCLING-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    },
+    {
+      "s": "V-017",
+      "p": "hasDevice",
+      "o": "DEV-ANT-017"
+    },
+    {
+      "s": "EV-VHF-017",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "EV-COMM-017",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "EV-REPORT-017",
+      "p": "hasSubject",
+      "o": "V-017"
+    }
+  ],
+  "closeStates": [],
+  "temporalValues": [
+    {
+      "id": "T3",
+      "timestamp": "2026-11-11T10:19:00+08:00"
+    }
+  ],
+  "evidenceRecords": [],
+  "attachEvidence": [
+    {
+      "event": "EV-CIRCLING-017",
+      "evidence": "EV-AIS-1006"
+    },
+    {
+      "event": "EV-CIRCLING-017",
+      "evidence": "EV-RADAR-1006"
+    },
+    {
+      "event": "EV-CIRCLING-017",
+      "evidence": "EV-AIS-1012"
+    },
+    {
+      "event": "EV-CIRCLING-017",
+      "evidence": "EV-RADAR-1012"
+    },
+    {
+      "event": "EV-CIRCLING-017",
+      "evidence": "EV-AIS-1019"
+    },
+    {
+      "event": "EV-CIRCLING-017",
+      "evidence": "EV-RADAR-1019"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1006"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1012"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1019"
+    },
+    {
+      "event": "EV-VHF-017",
+      "evidence": "TX-VHF-017"
+    },
+    {
+      "event": "EV-COMM-017",
+      "evidence": "TX-COMM-017"
+    },
+    {
+      "event": "EV-REPORT-017",
+      "evidence": "TX-REPORT-017"
+    },
+    {
+      "event": "DEV-ANT-017",
+      "evidence": "TX-EO-017"
+    }
+  ],
+  "textFacts": [],
+  "ruleHits": [],
+  "expectedSubgraph": [
+    "V-017",
+    "A-03",
+    "S-017-1",
+    "EV-CIRCLING-017",
+    "EV-VHF-017",
+    "EV-COMM-017",
+    "EV-REPORT-017",
+    "DEV-ANT-017",
+    "T3"
+  ],
+  "threatSummary": {
+    "level": "elevated_candidate",
+    "summary": "观测到敏感海域内低速盘旋、定向天线、VHF 三次无应答、加密短报文发往境外地址及公开举报线索；均为候选观测与线索，不构成对非法捕捞或威胁性质的已确认结论。"
+  }
+}

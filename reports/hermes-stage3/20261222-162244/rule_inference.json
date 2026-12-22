@@ -1,0 +1,64 @@
+{
+  "ruleHits": [
+    "R1",
+    "R_CIRCLING_STATE",
+    "R_GEAR_DECLARATION_CONFLICT"
+  ],
+  "assertTypes": [
+    {
+      "id": "S-017-1",
+      "type": "LoiteringState"
+    },
+    {
+      "id": "S-017-1",
+      "type": "CirclingState"
+    },
+    {
+      "id": "V-017",
+      "type": "VesselWithGearDeclarationConflict"
+    }
+  ],
+  "assertRelations": [],
+  "proof": [
+    {
+      "rule": "R1",
+      "assertion": {
+        "id": "S-017-1",
+        "type": "LoiteringState"
+      },
+      "bindings": {
+        "?v": "V-017",
+        "?s": "S-017-1",
+        "?x": 0.7
+      }
+    },
+    {
+      "rule": "R_CIRCLING_STATE",
+      "assertion": {
+        "id": "S-017-1",
+        "type": "CirclingState"
+      },
+      "bindings": {
+        "?s": "S-017-1"
+      }
+    },
+    {
+      "rule": "R_GEAR_DECLARATION_CONFLICT",
+      "assertion": {
+        "id": "V-017",
+        "type": "VesselWithGearDeclarationConflict"
+      },
+      "bindings": {
+        "?v": "V-017",
+        "?g": "拖网"
+      }
+    }
+  ],
+  "builtinRules": [
+    "R1"
+  ],
+  "humanActivatedRules": [
+    "R_CIRCLING_STATE",
+    "R_GEAR_DECLARATION_CONFLICT"
+  ]
+}

@@ -290,6 +290,50 @@ def bind_plan_inputs(plan, delta, ontology=None, graph=None):
                 continue
         normalized_relations.append(relation)
     plan['assertRelations'] = normalized_relations
+    # Deterministic cleanup: the planner sometimes repeats a grounded fact on a
+    # node whose type is outside the property's declared domain (e.g. putting
+    # trajectoryPattern on a FishingEvent when its domain is State). When the
+    # identical fact already exists on a type-legal node, drop only the illegal
+    # duplicate. This is conservative: a value with no legal copy is left for
+    # validate_plan to report, never silently discarded.
+    if ontology is not None:
+        individuals = plan.get('createIndividuals', [])
+        types_by_id = {node.get('id'): {node.get('type')} for node in individuals if node.get('id')}
+        if graph is not None:
+            for node_id, node in graph.get('nodes', {}).items():
+                types_by_id.setdefault(node_id, set()).update(node.get('types', []))
+        declared_props = ontology.document.get('dataProperties', {})
+        object_props = ontology.object_properties
+        legal_values = {}
+        for node in individuals:
+            node_type = node.get('type')
+            for key, value in node.get('properties', {}).items():
+                signature = declared_props.get(key)
+                if not signature or not ontology.is_subclass(node_type, signature.get('domain', '')):
+                    continue
+                legal_values.setdefault((key, json.dumps(value, sort_keys=True, ensure_ascii=False)), True)
+        for node in individuals:
+            node_type = node.get('type')
+            for key in list(node.get('properties', {})):
+                signature = declared_props.get(key)
+                if not signature or ontology.is_subclass(node_type, signature.get('domain', '')):
+                    continue
+                value_key = (key, json.dumps(node['properties'][key], sort_keys=True, ensure_ascii=False))
+                if legal_values.get(value_key):
+                    del node['properties'][key]
+        legal_relations = set()
+        for relation in plan.get('assertRelations', []):
+            signature = object_props.get(relation.get('p'))
+            if not signature or not ontology.is_subclass(
+                    next(iter(types_by_id.get(relation.get('s'), set())), None), signature.get('domain', '')):
+                continue
+            legal_relations.add((relation.get('p'), relation.get('o')))
+        plan['assertRelations'] = [
+            relation for relation in plan.get('assertRelations', [])
+            if not (lambda signature: signature and not ontology.is_subclass(
+                next(iter(types_by_id.get(relation.get('s'), set())), None), signature.get('domain', ''))
+                and (relation.get('p'), relation.get('o')) in legal_relations)(object_props.get(relation.get('p')))
+        ]
     attached = {(a.get('event'), a.get('evidence')) for a in plan['attachEvidence']}
     for node in plan.get('createIndividuals', []):
         node_id = node.get('id', '')
@@ -312,6 +356,15 @@ def bind_plan_inputs(plan, delta, ontology=None, graph=None):
             if not declaration or subject not in graph.get('nodes', {}): continue
             if not any(ontology.is_subclass(t, declaration['domain']) for t in graph['nodes'][subject].get('types', [])): continue
             datatype = declaration['datatype']
+            # Perception emits JSON booleans as Python bool, while the ontology
+            # declares these flags as xsd:string (unit "boolean"). Coerce them to
+            # the exact strings SWRL stringEqual expects, instead of silently
+            # dropping grounded facts before updateProperties is built.
+            if isinstance(value, bool):
+                if datatype in ('string', 'dateTime'):
+                    value = 'true' if value else 'false'
+                else:
+                    continue
             if not ((datatype in ('string','dateTime') and isinstance(value,str)) or
                     (datatype == 'integer' and type(value) is int) or
                     (datatype == 'decimal' and type(value) in (int,float))): continue
@@ -565,12 +618,17 @@ def main() -> int:
             'textFacts': normalized.get('textFacts', []), 'assessment': assessment})
 
         evolution_prompt = (
-            'Read listOntology and listOperators. Use the supplied deltaSemantics to identify only the '
-            'schema gaps demonstrated by this evidence. Model ONE semantic pattern (for example a circling '
-            'trajectory observed at several timestamps) as ONE single class, never one class per evidence '
-            'record or per modality. When a new event concept is needed, add that single class under Event; '
-            'add properties and rules only when supported by supplied facts. Do not create multiple '
-            'near-duplicate classes for the same pattern. Names and '
+            'Read listOntology and listOperators. Use the supplied deltaSemantics to identify ALL schema '
+            'gaps demonstrated by this evidence, covering EVERY modality present (trajectory and text, '
+            'and any other listed in modalities) and every distinct pattern in the facts — not just one. '
+            'CRITICAL - do not stop after modeling a single pattern: if textFacts carry vessel identity, '
+            'gear declarations, EO annotations, VHF responses, communication metadata, or suspicion reports, '
+            'each such fact family that the current ontology cannot express needs its own declaration too. '
+            'For each distinct semantic pattern, model it as EXACTLY ONE class (for example one circling '
+            'trajectory class for all its evidence records, not one class per record); never several '
+            'near-duplicate classes for the same pattern, and never skip a modality that has facts. When a '
+            'new event concept is needed, add that class under Event; add properties and rules only when '
+            'supported by supplied facts. Names and '
             'operator structure must come from the evidence, not a memorized scenario. Call generateCandidate '
             'with ontologyVersion 00, then checkConsistency with that exact proposalId and exact document. '
             'If validation fails, send the complete violatedConstraints back as feedback and regenerate at '
@@ -631,6 +689,7 @@ def main() -> int:
         'Source evidenceRecords, textFacts and temporalValues are bound by the server from perception; you may leave these arrays empty. Never edit their source content. '
         'If the proposal only adds properties, use a grounded new State with applicable properties; no event or event evidence attachment is mandatory. Do not fabricate events to satisfy an attachment requirement. Do not recreate existing individuals to change their properties. '
         'CRITICAL - a State node must carry the grounded trajectory facts of that state. Whenever you create a State individual (including the grounded new State above), copy the supplied values into that State\'s own properties: speed (for example 0.7), the observed trajectoryPattern for this state (for example "circling" from the evidence), and every other candidate-declared data property the input supplies for this state (such as travelDistance, durationSeconds, timestamp). Use the exact data-property names declared in candidateOntology and preserve the supplied values. A State created with only id/type and empty properties is not acceptable: the deterministic rule runtime builds SWRL facts only from createIndividuals properties, so a property-less State makes every rule unsatisfiable and ruleHits will stay empty even after activation. '
+        'CRITICAL - carry every grounded text property onto the node it describes. Before returning, check each declared data property in candidateOntology against the supplied textFacts: whenever the input supplies a value for a subject, that property name and value must be present in that subject\'s updateProperties (existing node) or in its properties object (new individual). Do not silently drop a supplied value because its JSON type differs from the declared datatype: a boolean fact for an xsd:string property must be written as the exact string "true" or "false", never a JSON boolean. A rule premise that reads an omitted property stays unsatisfiable even after activation, so completeness here decides whether rules such as R3 can fire. '
         'attachEvidence is a flat array of objects: [{"event":"EVENT-ID","evidence":"EVIDENCE-ID"}]. '
         'For multiple evidence IDs, repeat the event in separate objects; evidence is never an array. '
         'The exact plan JSON Schema is: ' + json.dumps(PLAN, ensure_ascii=False) + '\n' +

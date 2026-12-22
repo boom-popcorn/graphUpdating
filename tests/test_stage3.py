@@ -63,6 +63,35 @@ class Stage3HelpersTests(unittest.TestCase):
         self.assertEqual(self.stage3.body('done: {"a": {"b": 2}}')['a']['b'], 2)
         self.assertEqual(self.stage3.body('```json\n{"a": 3}\n```')['a'], 3)
 
+    def test_illegal_domain_duplicates_are_dropped_only_when_legal_copy_exists(self):
+        from mvp.ontology import OntologyModel
+        ontology = OntologyModel({
+            'classes': {'State': 'TemporalEntity', 'CirclingState': 'State',
+                        'Event': None, 'FishingEvent': 'Event',
+                        'Plat': None, 'FishingVessel': 'Plat'},
+            'dataProperties': {'trajectoryPattern': {'domain': 'State', 'datatype': 'string'}},
+            'objectProperties': {'hasState': {'domain': 'Plat', 'range': 'State'}},
+        })
+        raw = {
+            'createIndividuals': [
+                {'id': 'S-1', 'type': 'CirclingState', 'properties': {'trajectoryPattern': 'circling'}},
+                {'id': 'EV-1', 'type': 'FishingEvent', 'properties': {'trajectoryPattern': 'circling'}},
+                {'id': 'EV-2', 'type': 'FishingEvent', 'properties': {'trajectoryPattern': 'straight'}},
+            ],
+            'assertRelations': [
+                {'s': 'V-1', 'p': 'hasState', 'o': 'S-1'},
+                {'s': 'EV-1', 'p': 'hasState', 'o': 'S-1'},
+            ],
+            'attachEvidence': [], 'expectedSubgraph': [],
+        }
+        graph = {'nodes': {'V-1': {'types': ['FishingVessel']}}}
+        bound = self.stage3.bind_plan_inputs(raw, {'textFacts': []}, ontology, graph)
+        nodes = {n['id']: n for n in bound['createIndividuals']}
+        self.assertIn('trajectoryPattern', nodes['S-1']['properties'])
+        self.assertNotIn('trajectoryPattern', nodes['EV-1']['properties'])
+        self.assertIn('trajectoryPattern', nodes['EV-2']['properties'])
+        self.assertEqual(bound['assertRelations'], [{'s': 'V-1', 'p': 'hasState', 'o': 'S-1'}])
+
     def test_calls_pairs_tool_result_to_call_name(self):
         messages = [
             {"role": "assistant", "tool_calls": [{"id": "c1", "function": {
