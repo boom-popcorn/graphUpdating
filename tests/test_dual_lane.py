@@ -82,13 +82,32 @@ class DualLaneTests(unittest.TestCase):
         lanes = __import__("mvp.dual_lane", fromlist=["state"]).state(self.directory, ROOT)
         self.assertEqual(lanes["proposalId"], generated["proposalId"])
         self.assertTrue(lanes["modelOutput"])
+        # R1 is explicitly activated by this test reviewer; it must derive a type
+        # on a planned individual, rather than relying on model-declared hits.
+        pending['items'][0]['plan']['createIndividuals'].append({
+            'id': 'S-RULE', 'type': 'State', 'properties': {'speed': 0.7}})
+        pending['items'][0]['plan']['assertRelations'].append({
+            's': 'V-017', 'p': 'hasState', 'o': 'S-RULE'})
+        pending['items'][0]['plan']['expectedSubgraph'].append('S-RULE')
+        atomic_json(self.directory / 'pending_writes.json', pending)
 
         write_decision(self.directory, {"proposalId": generated["proposalId"], "status": "approved",
-                                        "reviewer": "integration reviewer", "reason": "candidate plan reviewed"})
+                                        "reviewer": "integration reviewer", "reason": "candidate plan reviewed",
+                                        "activateRules": []})
+        with self.assertRaisesRegex(ValueError, '封存'):
+            write_decision(self.directory, {"proposalId": generated["proposalId"], "status": "approved",
+                                           "reviewer": "integration reviewer", "reason": "candidate plan reviewed",
+                                           "activateRules": ["R1"]})
         self.lane.administer(True)
         completed = DualLane(self.directory, ROOT)
         self.assertEqual(completed.service.agent.load_current().version, candidate.version)
         self.assertIn(event_id, completed.graph.snapshot()["nodes"])
+        self.assertIn('LoiteringState', completed.graph.snapshot()['nodes']['S-RULE']['types'])
+        self.assertEqual(read_json(self.directory / 'rule_inference.json')['ruleHits'], ['R1'])
+        self.assertEqual(read_json(self.directory / 'rule_inference.json')['builtinRules'], ['R1'])
+        self.assertEqual(read_json(self.directory / 'rule_inference.json')['humanActivatedRules'], [])
+        self.lane.administer(True)
+        self.assertEqual(completed.service.agent.load_current().version, candidate.version)
         self.assertEqual(read_json(self.directory / "pending_writes.json")["status"], "COMMITTED")
         rows = __import__("mvp.run_events", fromlist=["read_events"]).read_events(self.directory)["events"]
         kinds = [item["kind"] for item in rows]

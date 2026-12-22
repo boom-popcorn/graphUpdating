@@ -1,0 +1,28 @@
+{
+  "id": "fd9ed752-08fc-4e40-8ed2-fca80f4c0f37",
+  "object": "chat.completion",
+  "created": 1797744014,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plan\": {\n    \"planId\": \"P-20261220-131714-V2\",\n    \"proposalId\": \"EP-51178ec46cdf494f9c919c80a7a36817\",\n    \"baseOntologyVersion\": \"01\",\n    \"createIndividuals\": [\n      {\n        \"id\": \"S-017-1\",\n        \"type\": \"State\",\n        \"properties\": {\n          \"speed\": 0.7,\n          \"travelDistance\": 0.2,\n          \"durationSeconds\": 780\n        }\n      },\n      {\n        \"id\": \"EV-CIRC-1006\",\n        \"type\": \"TrajectoryObservation\",\n        \"properties\": {\n          \"trajectoryPattern\": \"circling\"\n        }\n      },\n      {\n        \"id\": \"EV-CIRC-1012\",\n        \"type\": \"TrajectoryObservation\",\n        \"properties\": {\n          \"trajectoryPattern\": \"circling\"\n        }\n      },\n      {\n        \"id\": \"EV-CIRC-1019\",\n        \"type\": \"TrajectoryObservation\",\n        \"properties\": {\n          \"trajectoryPattern\": \"circling\"\n        }\n      }\n    ],\n    \"assertTypes\": [\n      {\n        \"id\": \"V-017\",\n        \"type\": \"FishingVessel\"\n      },\n      {\n        \"id\": \"A-03\",\n        \"type\": \"SensitiveArea\"\n      }\n    ],\n    \"assertRelations\": [\n      {\n        \"s\": \"V-017\",\n        \"p\": \"hasState\",\n        \"o\": \"S-017-1\"\n      },\n      {\n        \"s\": \"V-017\",\n        \"p\": \"locatedIn\",\n        \"o\": \"A-03\"\n      },\n      {\n        \"s\": \"EV-CIRC-1006\",\n        \"p\": \"hasSubject\",\n        \"o\": \"V-017\"\n      },\n      {\n        \"s\": \"EV-CIRC-1012\",\n        \"p\": \"hasSubject\",\n        \"o\": \"V-017\"\n      },\n      {\n        \"s\": \"EV-CIRC-1019\",\n        \"p\": \"hasSubject\",\n        \"o\": \"V-017\"\n      }\n    ],\n    \"closeStates\": [],\n    \"temporalValues\": [\n      {\n        \"id\": \"T3\",\n        \"timestamp\": \"2026-11-11T10:19:00+08:00\"\n      }\n    ],\n    \"evidenceRecords\": [],\n    \"attachEvidence\": [\n      {\n        \"event\": \"EV-CIRC-1006\",\n        \"evidence\": \"EV-AIS-1006\"\n      },\n      {\n        \"event\": \"EV-CIRC-1012\",\n        \"evidence\": \"EV-AIS-1012\"\n      },\n      {\n        \"event\": \"EV-CIRC-1019\",\n        \"evidence\": \"EV-AIS-1019\"\n      }\n    ],\n    \"textFacts\": [],\n    \"expectedSubgraph\": [\n      \"V-017\",\n      \"A-03\",\n      \"S-017-1\",\n      \"EV-CIRC-1006\",\n      \"EV-CIRC-1012\",\n      \"EV-CIRC-1019\",\n      \"EV-AIS-1006\",\n      \"EV-AIS-1012\",\n      \"EV-AIS-1019\",\n      \"T3\"\n    ],\n    \"ruleHits\": []\n  },\n  \"dependencies\": [\n    \"S-017-1 必须先于 hasState 关系创建\",\n    \"EV-CIRC-1006/1012/1019 必须先于 hasSubject 与 attachEvidence 创建\",\n    \"证据记录 EV-AIS-1006/1012/1019 由服务端绑定；attachEvidence 仅指向 Event 子类个体\",\n    \"SWRL 规则草稿 R2-R5 与动作绑定不产生可执行命中；等待人工发布与显式激活后由确定性运行时推导\"\n  ],\n  \"rollbackChain\": [\n    \"回滚 attachEvidence（EV-CIRC-* 到 EV-AIS-*）\",\n    \"回滚 assertRelations（hasState、locatedIn、hasSubject）\",\n    \"回滚 createIndividuals（S-017-1、EV-CIRC-*）\",\n    \"保留服务端绑定的 evidenceRecords、textFacts、temporalValues 原样\",\n    \"保留父本体版本 01 与提案记录 EP-51178ec46cdf494f9c919c80a7a36817\"\n  ],\n  \"rationale\": \"本轮 proposedDeclarations 新增了 TrajectoryObservation、CirclingObservation、TextObservation、State 相关数据属性及 vesselName 等属性。最小计划创建观测状态 S-017-1（沿用 speed/travelDistance/durationSeconds，不提前断言 LoiteringState），并为三条 AIS circling 轨迹证据分别创建 TrajectoryObservation 个体，写入候选新增的 trajectoryPattern 数据属性，使用 hasSubject 关联 V-017，且仅对这些 Event 子类个体附加来源证据。textFacts 与 temporalValues 由服务端绑定，不在计划中改写；不创建 TextObservation 事件以避免无依据的冗余个体。不关闭 S-017-0（缺少 validTo），不声明敌对身份，不产生 ruleHits；候选子类断言与审查动作待人工发布和规则激活后由运行时推导。\"\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14181,
+    "completion_tokens": 1157,
+    "total_tokens": 15338,
+    "prompt_tokens_details": {
+      "cached_tokens": 1536
+    },
+    "prompt_cache_hit_tokens": 1536,
+    "prompt_cache_miss_tokens": 12645
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

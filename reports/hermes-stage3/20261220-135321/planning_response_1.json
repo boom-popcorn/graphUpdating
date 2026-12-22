@@ -1,0 +1,28 @@
+{
+  "id": "f2d5895d-5a3e-4d05-a273-1b6d4abefbf4",
+  "object": "chat.completion",
+  "created": 1797746137,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"P-20261220-135321-R001\",\"proposalId\":\"EP-da490434677a4f03b70be61c0f68cbec\",\"baseOntologyVersion\":\"01\",\"createIndividuals\":[{\"id\":\"S-017-1-obs\",\"type\":\"CirclingState\"}],\"assertTypes\":[{\"id\":\"S-017-1-obs\",\"type\":\"CirclingState\"}],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1-obs\"},{\"s\":\"V-017\",\"p\":\"locatedIn\",\"o\":\"A-03\"},{\"s\":\"S-017-1-obs\",\"p\":\"dependsOn\",\"o\":\"A-03\"}],\"closeStates\":[{\"id\":\"S-017-0\",\"validTo\":\"2026-11-11T10:06:00+08:00\"}],\"temporalValues\":[],\"evidenceRecords\":[],\"attachEvidence\":[{\"event\":\"S-017-1-obs\",\"evidence\":\"EV-AIS-1006\"},{\"event\":\"S-017-1-obs\",\"evidence\":\"EV-AIS-1012\"},{\"event\":\"S-017-1-obs\",\"evidence\":\"EV-AIS-1019\"},{\"event\":\"S-017-1-obs\",\"evidence\":\"EV-RADAR-1006\"},{\"event\":\"S-017-1-obs\",\"evidence\":\"EV-RADAR-1012\"},{\"event\":\"S-017-1-obs\",\"evidence\":\"EV-RADAR-1019\"}],\"textFacts\":[{\"subject\":\"V-017\",\"predicate\":\"vesselName\",\"value\":\"海研017\",\"evidence\":\"TX-AIS-017\",\"span\":[0,8],\"quote\":\"船名：海研017\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"callSign\",\"value\":\"BXYZ7\",\"evidence\":\"TX-AIS-017\",\"span\":[9,17],\"quote\":\"呼号：BXYZ7\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"declaredVesselType\",\"value\":\"捕捞船\",\"evidence\":\"TX-AIS-017\",\"span\":[18,26],\"quote\":\"申报船型：捕捞船\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"declaredGearType\",\"value\":\"拖网\",\"evidence\":\"TX-AIS-017\",\"span\":[27,34],\"quote\":\"申报渔具：拖网\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"hasFishingGear\",\"value\":false,\"evidence\":\"TX-EO-017\",\"span\":[3,6],\"quote\":\"无渔具\",\"source\":\"EOAnnotation\",\"confidence\":0.92,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"hasDirectionalAntenna\",\"value\":true,\"evidence\":\"TX-EO-017\",\"span\":[7,13],\"quote\":\"发现定向天线\",\"source\":\"EOAnnotation\",\"confidence\":0.92,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"callAttempts\",\"value\":3,\"evidence\":\"TX-VHF-017\",\"span\":[0,4],\"quote\":\"呼叫3次\",\"source\":\"VHFTranscript\",\"confidence\":0.94,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"responseStatus\",\"value\":\"no_response\",\"evidence\":\"TX-VHF-017\",\"span\":[6,9],\"quote\":\"无应答\",\"source\":\"VHFTranscript\",\"confidence\":0.94,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"encryptedMessageCount\",\"value\":25,\"evidence\":\"TX-COMM-017\",\"span\":[6,14],\"quote\":\"加密短报文25条\",\"source\":\"CommunicationMonitor\",\"confidence\":0.93,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"foreignAddress\",\"value\":\"203.0.113.17\",\"evidence\":\"TX-COMM-017\",\"span\":[15,32],\"quote\":\"境外地址：203.0.113.17\",\"source\":\"CommunicationMonitor\",\"confidence\":0.93,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"reportedSuspicion\",\"value\":true,\"evidence\":\"TX-REPORT-017\",\"span\":[0,9],\"quote\":\"举报：疑似非法捕捞\",\"source\":\"PublicReport\",\"confidence\":0.9,\"extractor\":\"regex\"}],\"properties\":[{\"id\":\"S-017-1-obs\",\"trajectoryPattern\":\"circling\",\"speed\":0.7,\"speedUnit\":\"kn\",\"travelDistance\":0.2,\"distanceUnit\":\"nm\",\"durationSeconds\":780,\"validFrom\":\"2026-11-11T10:06:00+08:00\",\"validTo\":null}],\"ruleHits\":[],\"expectedSubgraph\":[\"S-017-1-obs\",\"V-017\",\"A-03\"],\"threatSummary\":{}},\"dependencies\":[{\"action\":\"executePlan\",\"requires\":[\"proposalId EP-da490434677a4f03b70be61c0f68cbec\",\"human publication\",\"checkConsistency passed\"],\"planId\":\"P-20261220-135321-R001\"}],\"rollbackChain\":[{\"step\":\"replace observed state on publication failure\",\"target\":\"S-017-1-obs\",\"revert\":\"disable this plan's assertions, reopen S-017-0 to prior validTo null, retain source evidence and parent ontology version\"}],\"rationale\":\"新增本体声明包含 CirclingState（LoiteringState 子类）及一批数据属性；本轮不新增事件类，故不创建命中或警报。最小执行集为创建并标注一个 CirclingState 实例，关联 V-017、A-03，并闭锁冲突的已开放状态 S-017-0；所有 circling 与雷达证据挂到同一个状态节点，文本事实保持原样。\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 13333,
+    "completion_tokens": 1293,
+    "total_tokens": 14626,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 12821
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

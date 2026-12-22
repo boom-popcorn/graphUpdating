@@ -62,7 +62,7 @@ VARIANTS = [
     object_schema({"kind": {"const": "data"}, "id": NAME, "datatype": {"enum": ["string", "integer", "decimal", "dateTime"]}}),
 ]
 PROPOSAL_SCHEMA = object_schema({"baseOntologyVersion": TEXT, "rationale": TEXT,
-    "operators": {"type": "array", "minItems": 1, "maxItems": 50, "items": {"oneOf": VARIANTS}}})
+    "operators": {"type": "array", "minItems": 0, "maxItems": 50, "items": {"oneOf": VARIANTS}}})
 
 
 def validate_document(document):

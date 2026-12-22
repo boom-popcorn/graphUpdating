@@ -1,0 +1,337 @@
+{
+  "actionBindings": {},
+  "changeLog": {
+    "newClasses": [],
+    "newDataProperties": [
+      "trajectoryPattern",
+      "callSign",
+      "declaredGearType",
+      "hasFishingGear",
+      "hasDirectionalAntenna",
+      "callAttempts",
+      "responseStatus",
+      "encryptedMessageCount",
+      "foreignAddress",
+      "reportedSuspicion"
+    ],
+    "newObjectProperties": [],
+    "newRules": [],
+    "operators": [
+      {
+        "datatype": "string",
+        "domain": "State",
+        "id": "trajectoryPattern",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "callSign",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "declaredGearType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "hasFishingGear",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "hasDirectionalAntenna",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "Plat",
+        "id": "callAttempts",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "count"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "responseStatus",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "Plat",
+        "id": "encryptedMessageCount",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "count"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "foreignAddress",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "reportedSuspicion",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "id": "trajectoryPattern",
+        "kind": "data"
+      },
+      {
+        "datatype": "string",
+        "id": "declaredVesselType",
+        "kind": "data"
+      },
+      {
+        "conversion": "identity",
+        "id": "mapTrajectoryPattern",
+        "kind": "mapping",
+        "sourceField": "trajectoryPattern",
+        "sourceUnit": "none",
+        "target": "trajectoryPattern",
+        "targetUnit": "none"
+      },
+      {
+        "conversion": "identity",
+        "id": "mapDeclaredVesselType",
+        "kind": "mapping",
+        "sourceField": "declaredVesselType",
+        "sourceUnit": "none",
+        "target": "vesselType",
+        "targetUnit": "none"
+      }
+    ],
+    "validationEngine": "HermiT"
+  },
+  "classes": {
+    "Device": null,
+    "Env": null,
+    "Event": "TemporalEntity",
+    "FishingEvent": "Event",
+    "FishingVessel": "Plat",
+    "Image": null,
+    "Instant": null,
+    "LoiteringState": "State",
+    "Plat": null,
+    "SensitiveArea": "Env",
+    "State": "TemporalEntity",
+    "TemporalEntity": null,
+    "UnderWayState": "State",
+    "Video": null
+  },
+  "createdAt": "2026-12-19T10:06:32.996741+00:00",
+  "dataProperties": {
+    "callAttempts": {
+      "datatype": "integer",
+      "domain": "Plat",
+      "unit": "count"
+    },
+    "callSign": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "coordinate": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "declaredGearType": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "deviceNumber": {
+      "datatype": "string",
+      "domain": "Device"
+    },
+    "durationSeconds": {
+      "datatype": "integer",
+      "domain": "State",
+      "unit": "s"
+    },
+    "encryptedMessageCount": {
+      "datatype": "integer",
+      "domain": "Plat",
+      "unit": "count"
+    },
+    "foreignAddress": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "hasDirectionalAntenna": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "hasFishingGear": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "reportedSuspicion": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "responseStatus": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "speed": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "kn"
+    },
+    "timestamp": {
+      "datatype": "dateTime",
+      "domain": "Instant"
+    },
+    "trajectoryPattern": {
+      "datatype": "string",
+      "domain": "State",
+      "unit": "none"
+    },
+    "travelDistance": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "nm"
+    },
+    "vesselType": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "weather": {
+      "datatype": "string",
+      "domain": "Env"
+    }
+  },
+  "disjointClasses": [
+    [
+      "State",
+      "Env"
+    ]
+  ],
+  "expertReview": {
+    "reason": "好",
+    "reviewer": "cbh",
+    "status": "approved",
+    "timestamp": "2026-12-19T10:06:30.540511+00:00"
+  },
+  "inputFields": {
+    "declaredVesselType": {
+      "datatype": "string",
+      "id": "declaredVesselType"
+    },
+    "trajectoryPattern": {
+      "datatype": "string",
+      "id": "trajectoryPattern"
+    }
+  },
+  "objectProperties": {
+    "dependsOn": {
+      "domain": "State",
+      "range": "Env"
+    },
+    "hasDevice": {
+      "domain": "Plat",
+      "range": "Device"
+    },
+    "hasImage": {
+      "domain": "Event",
+      "range": "Image"
+    },
+    "hasInstant": {
+      "domain": "TemporalEntity",
+      "range": "Instant"
+    },
+    "hasObject": {
+      "domain": "Event",
+      "range": "Env"
+    },
+    "hasState": {
+      "domain": "Plat",
+      "range": "State"
+    },
+    "hasSubject": {
+      "domain": "Event",
+      "range": "Plat"
+    },
+    "hasVideo": {
+      "domain": "Event",
+      "range": "Video"
+    },
+    "isEmitterOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "isReceiverOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "locatedIn": {
+      "domain": "Plat",
+      "range": "Env"
+    }
+  },
+  "parentVersion": "00",
+  "proposalId": "EP-f6ee02e5d5514a1ab98f475ba3649a64",
+  "rules": {
+    "R1": {
+      "id": "R1",
+      "name": "low_speed_loitering_state",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -> LoiteringState(?s)",
+      "then": {
+        "stateType": "LoiteringState"
+      },
+      "when": {
+        "speedLessThan": 5
+      }
+    }
+  },
+  "semanticMappings": {
+    "mapDeclaredVesselType": {
+      "conversion": "identity",
+      "id": "mapDeclaredVesselType",
+      "sourceField": "declaredVesselType",
+      "sourceUnit": "none",
+      "target": "vesselType",
+      "targetUnit": "none"
+    },
+    "mapTrajectoryPattern": {
+      "conversion": "identity",
+      "id": "mapTrajectoryPattern",
+      "sourceField": "trajectoryPattern",
+      "sourceUnit": "none",
+      "target": "trajectoryPattern",
+      "targetUnit": "none"
+    }
+  },
+  "versionId": "01"
+}

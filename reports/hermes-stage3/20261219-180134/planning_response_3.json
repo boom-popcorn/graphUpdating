@@ -1,0 +1,28 @@
+{
+  "id": "8458a60c-426a-4f87-bc97-0c66dee156bf",
+  "object": "chat.completion",
+  "created": 1797674617,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"P-20261219-180134-01\",\"baseOntologyVersion\":\"01\",\"proposalId\":\"EP-1555ee3801924a51bd7fbb41ec142c62\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"CirclingLoiteringCandidate\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780,\"validFrom\":\"2026-11-11T10:06:00+08:00\",\"validTo\":\"2026-11-11T10:19:00+08:00\"}},{\"id\":\"GCC-017-1\",\"type\":\"GearConflictCandidate\",\"properties\":{\"declaredGearType\":\"拖网\",\"hasFishingGear\":\"false\"}}],\"assertTypes\":[{\"id\":\"S-017-1\",\"type\":\"State\"}],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"}],\"closeStates\":[{\"id\":\"S-017-0\",\"validTo\":\"2026-11-11T10:06:00+08:00\"}],\"temporalValues\":[],\"evidenceRecords\":[],\"attachEvidence\":[],\"textFacts\":[],\"expectedSubgraph\":[\"V-017\",\"S-017-1\",\"GCC-017-1\"],\"ruleHits\":[]},\"dependencies\":[\"proposalId EP-1555ee3801924a51bd7fbb41ec142c62\",\"baseOntologyVersion 01\",\"closeStates S-017-0 before opening S-017-1\",\"assertTypes S-017-1 State before CirclingLoiteringCandidate subtype reasoning\"],\"rollbackChain\":[\"restore S-017-0 validTo to null\",\"delete S-017-1\",\"delete GCC-017-1\",\"remove hasState relation V-017 -> S-017-1\",\"no ontology publication or rule activation performed\"],\"rationale\":\"Limited to the declared affected subgraph for V-017 and S-017-1 only. Creates the candidate state with grounded speed/travelDistance/duration and evidence-bounded validity, closes the prior open state at the segment start, and creates the grounded gear-conflict candidate without asserting hostile identity. SWRL drafts remain non-executable and no rule hits or evidence attachments are added because no proposed Event class is used; all source textFacts, temporal values and evidence remain server-bound.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15204,
+    "completion_tokens": 518,
+    "total_tokens": 15722,
+    "prompt_tokens_details": {
+      "cached_tokens": 12672
+    },
+    "prompt_cache_hit_tokens": 12672,
+    "prompt_cache_miss_tokens": 2532
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

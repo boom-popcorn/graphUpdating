@@ -147,6 +147,7 @@ class RunJobs:
                     if not isinstance(decision.get(field), str) or not decision[field].strip() or len(decision[field]) > limit:
                         raise ValueError('请填写有效审核人及意见')
                 value = {k: decision[k].strip() for k in ('proposalId', 'status', 'reviewer', 'reason') if k in decision}
+                value['activateRules'] = decision.get('activateRules', [])
                 value = write_decision(directory, value)
                 # The run process consumes the decision and performs publication.
                 # Only restart recovery starts a separate administrative process.

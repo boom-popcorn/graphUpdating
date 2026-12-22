@@ -1,0 +1,49 @@
+{
+  "planId": "P-20261222-134725-R001",
+  "proposalId": "EP-f192133b541741d7aaf635a944b12c66",
+  "baseOntologyVersion": "01",
+  "createIndividuals": [
+    {
+      "id": "S-017-1",
+      "type": "State",
+      "properties": {
+        "speed": 0.7,
+        "speedUnit": "kn",
+        "travelDistance": 0.2,
+        "distanceUnit": "nm",
+        "durationSeconds": 780,
+        "trajectoryPattern": "circling",
+        "validFrom": "2026-11-11T10:06:00+08:00",
+        "validTo": null
+      }
+    },
+    {
+      "id": "EVT-CIRCLING-017",
+      "type": "CirclingState"
+    }
+  ],
+  "assertTypes": [
+    {
+      "id": "S-017-1",
+      "type": "State"
+    }
+  ],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    }
+  ],
+  "closeStates": [],
+  "temporalValues": [],
+  "evidenceRecords": [],
+  "attachEvidence": [],
+  "textFacts": [],
+  "expectedSubgraph": [
+    "S-017-1",
+    "EVT-CIRCLING-017"
+  ],
+  "ruleHits": [],
+  "threatSummary": {}
+}

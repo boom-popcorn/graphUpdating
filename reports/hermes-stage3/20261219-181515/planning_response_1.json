@@ -1,0 +1,28 @@
+{
+  "id": "ae58fc52-cb05-40bd-821c-aeba97c18782",
+  "object": "chat.completion",
+  "created": 1797675419,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"P-20261219-181515-R1\",\"proposalId\":\"EP-98d9f9291eaa4263b4ae63aabc6143c1\",\"baseOntologyVersion\":\"01\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"State\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780}},{\"id\":\"S-017-2\",\"type\":\"CirclingState\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780}},{\"id\":\"S-017-3\",\"type\":\"PossibleNonCooperativeBehaviorIndicator\",\"properties\":{\"vesselName\":\"海研017\",\"callSign\":\"BXYZ7\",\"declaredVesselType\":\"捕捞船\",\"declaredGearType\":\"拖网\",\"hasFishingGear\":\"false\",\"hasDirectionalAntenna\":\"true\",\"callAttempts\":3,\"responseStatus\":\"no_response\",\"encryptedMessageCount\":25,\"foreignAddress\":\"203.0.113.17\",\"reportedSuspicion\":\"true\"}}],\"assertTypes\":[{\"id\":\"S-017-1\",\"type\":\"State\"},{\"id\":\"S-017-2\",\"type\":\"CirclingState\"},{\"id\":\"S-017-3\",\"type\":\"PossibleNonCooperativeBehaviorIndicator\"}],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-2\"},{\"s\":\"S-017-2\",\"p\":\"dependsOn\",\"o\":\"A-03\"},{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-3\"},{\"s\":\"S-017-3\",\"p\":\"dependsOn\",\"o\":\"A-03\"}],\"closeStates\":[{\"id\":\"S-017-0\",\"validTo\":\"2026-11-11T10:06:00+08:00\"}],\"temporalValues\":[{\"id\":\"T3\",\"timestamp\":\"2026-11-11T10:19:00+08:00\"}],\"evidenceRecords\":[],\"attachEvidence\":[],\"textFacts\":[],\"expectedSubgraph\":[\"S-017-1\",\"S-017-2\",\"S-017-3\",\"V-017\",\"A-03\"],\"ruleHits\":[]},\"dependencies\":[\"The plan references proposal EP-98d9f9291eaa4263b4ae63aabc6143c1 and base ontology version 01.\",\"CirclingState and PossibleNonCooperativeBehaviorIndicator must be published and their draft rules explicitly activated before the deterministic runtime derives supported type assertions or verified rule hits.\",\"S-017-0 must be closed at the observed validFrom time before S-017-1 is treated as the current state.\",\"RuleHits remain empty; no SWRL draft authorizes alerts or executable hits.\"],\"rollbackChain\":[\"If the plan fails during executePlan, the transaction rolls back all created individuals, assertions, relations, and state closure.\",\"Do not publish or activate candidate rules as part of this plan; human review and publication remain separate.\",\"If a post-commit correction is needed, preserve S-017-0, S-017-1, S-017-2, S-017-3, and their evidence-linked provenance, then record a compensating rollback rather than overwriting prior declarations.\"],\"rationale\":\"The candidate introduces CirclingState, PossibleNonCooperativeBehaviorIndicator, and the grounded text data properties. The supplied observation is represented as S-017-1 and the supported circling state as S-017-2; the text-grounded indicator is represented as S-017-3 using only supplied textFacts. No event individual is invented because no declarative event class was proposed in this round, no hostile identity is asserted, and SWRL drafts are left unable to authorize executable hits or alerts. Source evidence, textFacts, and temporal values are left untouched for server binding.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 13245,
+    "completion_tokens": 849,
+    "total_tokens": 14094,
+    "prompt_tokens_details": {
+      "cached_tokens": 1536
+    },
+    "prompt_cache_hit_tokens": 1536,
+    "prompt_cache_miss_tokens": 11709
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

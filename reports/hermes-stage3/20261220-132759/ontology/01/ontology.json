@@ -1,0 +1,420 @@
+{
+  "actionBindings": {
+    "AC_R2_RecordCandidate": {
+      "action": "recordCandidate",
+      "id": "AC_R2_RecordCandidate",
+      "rule": "R2_CirclingSensitiveLoiteringCandidate"
+    },
+    "AC_R2_RequestReview": {
+      "action": "requestReview",
+      "id": "AC_R2_RequestReview",
+      "rule": "R2_CirclingSensitiveLoiteringCandidate"
+    }
+  },
+  "changeLog": {
+    "newClasses": [
+      "Observation",
+      "AisObservation",
+      "RadarObservation",
+      "TextObservation"
+    ],
+    "newDataProperties": [
+      "trajectoryPattern",
+      "speedRangeKn",
+      "areaSensitive",
+      "vesselName",
+      "callSign",
+      "declaredVesselType",
+      "declaredGearType",
+      "hasFishingGear",
+      "hasDirectionalAntenna",
+      "callAttempts",
+      "responseStatus",
+      "encryptedMessageCount",
+      "foreignAddress",
+      "reportedSuspicion"
+    ],
+    "newObjectProperties": [
+      "hasObservation"
+    ],
+    "newRules": [
+      "R2_CirclingSensitiveLoiteringCandidate"
+    ],
+    "operators": [
+      {
+        "id": "Observation",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "id": "AisObservation",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Observation"
+      },
+      {
+        "id": "RadarObservation",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Observation"
+      },
+      {
+        "id": "TextObservation",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Observation"
+      },
+      {
+        "domain": "Plat",
+        "id": "hasObservation",
+        "kind": "ontology",
+        "operation": "addObjectProperty",
+        "range": "Observation"
+      },
+      {
+        "datatype": "string",
+        "domain": "Observation",
+        "id": "trajectoryPattern",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "pattern label"
+      },
+      {
+        "datatype": "string",
+        "domain": "Observation",
+        "id": "speedRangeKn",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "kn"
+      },
+      {
+        "datatype": "string",
+        "domain": "SensitiveArea",
+        "id": "areaSensitive",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "boolean"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "vesselName",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "text"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "callSign",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "text"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "declaredVesselType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "text"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "declaredGearType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "text"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "hasFishingGear",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "boolean"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "hasDirectionalAntenna",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "boolean"
+      },
+      {
+        "datatype": "integer",
+        "domain": "FishingVessel",
+        "id": "callAttempts",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "attempts"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "responseStatus",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "text"
+      },
+      {
+        "datatype": "integer",
+        "domain": "FishingVessel",
+        "id": "encryptedMessageCount",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "messages"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "foreignAddress",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "text"
+      },
+      {
+        "datatype": "string",
+        "domain": "FishingVessel",
+        "id": "reportedSuspicion",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "boolean"
+      },
+      {
+        "id": "R2_CirclingSensitiveLoiteringCandidate",
+        "kind": "rule",
+        "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ State(?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) ^ durationSeconds(?s, ?d) ^ swrlb:greaterThanOrEqual(?d, 780) ^ locatedIn(?v, ?a) ^ SensitiveArea(?a) ^ hasObservation(?v, ?o) ^ Observation(?o) ^ trajectoryPattern(?o, \"circling\") -> LoiteringState(?s)"
+      },
+      {
+        "action": "recordCandidate",
+        "id": "AC_R2_RecordCandidate",
+        "kind": "action",
+        "rule": "R2_CirclingSensitiveLoiteringCandidate"
+      },
+      {
+        "action": "requestReview",
+        "id": "AC_R2_RequestReview",
+        "kind": "action",
+        "rule": "R2_CirclingSensitiveLoiteringCandidate"
+      }
+    ],
+    "validationEngine": "HermiT"
+  },
+  "classes": {
+    "AisObservation": "Observation",
+    "Device": null,
+    "Env": null,
+    "Event": "TemporalEntity",
+    "FishingEvent": "Event",
+    "FishingVessel": "Plat",
+    "Image": null,
+    "Instant": null,
+    "LoiteringState": "State",
+    "Observation": "Event",
+    "Plat": null,
+    "RadarObservation": "Observation",
+    "SensitiveArea": "Env",
+    "State": "TemporalEntity",
+    "TemporalEntity": null,
+    "TextObservation": "Observation",
+    "UnderWayState": "State",
+    "Video": null
+  },
+  "createdAt": "2026-12-20T05:32:05.223509+00:00",
+  "dataProperties": {
+    "areaSensitive": {
+      "datatype": "string",
+      "domain": "SensitiveArea",
+      "unit": "boolean"
+    },
+    "callAttempts": {
+      "datatype": "integer",
+      "domain": "FishingVessel",
+      "unit": "attempts"
+    },
+    "callSign": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "text"
+    },
+    "coordinate": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "declaredGearType": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "text"
+    },
+    "declaredVesselType": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "text"
+    },
+    "deviceNumber": {
+      "datatype": "string",
+      "domain": "Device"
+    },
+    "durationSeconds": {
+      "datatype": "integer",
+      "domain": "State",
+      "unit": "s"
+    },
+    "encryptedMessageCount": {
+      "datatype": "integer",
+      "domain": "FishingVessel",
+      "unit": "messages"
+    },
+    "foreignAddress": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "text"
+    },
+    "hasDirectionalAntenna": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "boolean"
+    },
+    "hasFishingGear": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "boolean"
+    },
+    "reportedSuspicion": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "boolean"
+    },
+    "responseStatus": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "text"
+    },
+    "speed": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "kn"
+    },
+    "speedRangeKn": {
+      "datatype": "string",
+      "domain": "Observation",
+      "unit": "kn"
+    },
+    "timestamp": {
+      "datatype": "dateTime",
+      "domain": "Instant"
+    },
+    "trajectoryPattern": {
+      "datatype": "string",
+      "domain": "Observation",
+      "unit": "pattern label"
+    },
+    "travelDistance": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "nm"
+    },
+    "vesselName": {
+      "datatype": "string",
+      "domain": "FishingVessel",
+      "unit": "text"
+    },
+    "vesselType": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "weather": {
+      "datatype": "string",
+      "domain": "Env"
+    }
+  },
+  "disjointClasses": [
+    [
+      "State",
+      "Env"
+    ]
+  ],
+  "expertReview": {
+    "reason": "好",
+    "reviewer": "cbh",
+    "status": "approved",
+    "timestamp": "2026-12-20T05:32:02.852131+00:00"
+  },
+  "inputFields": {},
+  "objectProperties": {
+    "dependsOn": {
+      "domain": "State",
+      "range": "Env"
+    },
+    "hasDevice": {
+      "domain": "Plat",
+      "range": "Device"
+    },
+    "hasImage": {
+      "domain": "Event",
+      "range": "Image"
+    },
+    "hasInstant": {
+      "domain": "TemporalEntity",
+      "range": "Instant"
+    },
+    "hasObject": {
+      "domain": "Event",
+      "range": "Env"
+    },
+    "hasObservation": {
+      "domain": "Plat",
+      "range": "Observation"
+    },
+    "hasState": {
+      "domain": "Plat",
+      "range": "State"
+    },
+    "hasSubject": {
+      "domain": "Event",
+      "range": "Plat"
+    },
+    "hasVideo": {
+      "domain": "Event",
+      "range": "Video"
+    },
+    "isEmitterOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "isReceiverOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "locatedIn": {
+      "domain": "Plat",
+      "range": "Env"
+    }
+  },
+  "parentVersion": "00",
+  "proposalId": "EP-f085e7f6b657478fa63875a32c7b641d",
+  "rules": {
+    "R1": {
+      "id": "R1",
+      "name": "low_speed_loitering_state",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -> LoiteringState(?s)",
+      "then": {
+        "stateType": "LoiteringState"
+      },
+      "when": {
+        "speedLessThan": 5
+      }
+    },
+    "R2_CirclingSensitiveLoiteringCandidate": {
+      "executionStatus": "draft",
+      "id": "R2_CirclingSensitiveLoiteringCandidate",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ State(?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) ^ durationSeconds(?s, ?d) ^ swrlb:greaterThanOrEqual(?d, 780) ^ locatedIn(?v, ?a) ^ SensitiveArea(?a) ^ hasObservation(?v, ?o) ^ Observation(?o) ^ trajectoryPattern(?o, \"circling\") -> LoiteringState(?s)"
+    }
+  },
+  "semanticMappings": {},
+  "versionId": "01"
+}

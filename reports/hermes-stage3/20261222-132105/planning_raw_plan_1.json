@@ -1,0 +1,80 @@
+{
+  "planId": "P-20261222-132105-R1",
+  "baseOntologyVersion": "01",
+  "proposalId": "EP-5fc49852f85a47448c460b999ef59383",
+  "expectedSubgraph": [
+    "E-CIRCLING-017",
+    "S-017-1"
+  ],
+  "createIndividuals": [
+    {
+      "id": "E-CIRCLING-017",
+      "type": "CirclingPatternObservation",
+      "properties": {
+        "trajectoryPattern": "circling",
+        "trajectoryEvidenceId": "EV-AIS-1006,EV-AIS-1012,EV-AIS-1019",
+        "trajectorySource": "AIS",
+        "trajectoryConfidence": 0.9533
+      }
+    },
+    {
+      "id": "S-017-1",
+      "type": "State",
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780
+      }
+    }
+  ],
+  "assertTypes": [],
+  "assertRelations": [
+    {
+      "s": "E-CIRCLING-017",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "E-CIRCLING-017",
+      "p": "hasObject",
+      "o": "A-03"
+    },
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    }
+  ],
+  "attachEvidence": [
+    {
+      "event": "E-CIRCLING-017",
+      "evidence": "EV-AIS-1006"
+    },
+    {
+      "event": "E-CIRCLING-017",
+      "evidence": "EV-RADAR-1006"
+    },
+    {
+      "event": "E-CIRCLING-017",
+      "evidence": "EV-AIS-1012"
+    },
+    {
+      "event": "E-CIRCLING-017",
+      "evidence": "EV-RADAR-1012"
+    },
+    {
+      "event": "E-CIRCLING-017",
+      "evidence": "EV-AIS-1019"
+    },
+    {
+      "event": "E-CIRCLING-017",
+      "evidence": "EV-RADAR-1019"
+    }
+  ],
+  "closeStates": [],
+  "temporalValues": [],
+  "evidenceRecords": [],
+  "textFacts": [],
+  "ruleHits": [],
+  "threatSummary": {}
+}

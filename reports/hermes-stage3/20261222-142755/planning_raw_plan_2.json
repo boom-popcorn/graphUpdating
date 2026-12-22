@@ -1,0 +1,96 @@
+{
+  "planId": "P-20261222-142755-CIRCLING",
+  "baseOntologyVersion": "01",
+  "proposalId": "EP-7715a578499f40a18f5fe8110f32753f",
+  "createIndividuals": [
+    {
+      "id": "CE-017-001",
+      "type": "CirclingEvent",
+      "properties": {
+        "trajectoryPattern": "circling"
+      }
+    },
+    {
+      "id": "S-017-1",
+      "type": "State",
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "trajectoryPattern": "circling",
+        "validFrom": "2026-11-11T10:06:00+08:00",
+        "validTo": null
+      }
+    }
+  ],
+  "assertTypes": [
+    {
+      "id": "CE-017-001",
+      "type": "CirclingEvent"
+    },
+    {
+      "id": "S-017-1",
+      "type": "State"
+    }
+  ],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    },
+    {
+      "s": "CE-017-001",
+      "p": "hasSubject",
+      "o": "V-017"
+    },
+    {
+      "s": "CE-017-001",
+      "p": "hasObject",
+      "o": "A-03"
+    }
+  ],
+  "closeStates": [],
+  "temporalValues": [
+    {
+      "id": "T3",
+      "timestamp": "2026-11-11T10:19:00+08:00"
+    }
+  ],
+  "evidenceRecords": [],
+  "attachEvidence": [
+    {
+      "event": "CE-017-001",
+      "evidence": "EV-AIS-1006"
+    },
+    {
+      "event": "CE-017-001",
+      "evidence": "EV-RADAR-1006"
+    },
+    {
+      "event": "CE-017-001",
+      "evidence": "EV-AIS-1012"
+    },
+    {
+      "event": "CE-017-001",
+      "evidence": "EV-RADAR-1012"
+    },
+    {
+      "event": "CE-017-001",
+      "evidence": "EV-AIS-1019"
+    },
+    {
+      "event": "CE-017-001",
+      "evidence": "EV-RADAR-1019"
+    }
+  ],
+  "textFacts": [],
+  "expectedSubgraph": [
+    "A-03",
+    "CE-017-001",
+    "S-017-1",
+    "T3",
+    "V-017"
+  ],
+  "ruleHits": []
+}

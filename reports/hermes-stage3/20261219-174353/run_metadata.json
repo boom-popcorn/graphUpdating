@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "reviewSource": "web_human_ontology_review",
+  "proposalId": "EP-f6ee02e5d5514a1ab98f475ba3649a64",
+  "proposalProvider": "deepseek",
+  "allRolesUseRealModel": true,
+  "checksUseHermit": true,
+  "proposalConsistent": true,
+  "planValidated": true,
+  "ontologyVersion": "01",
+  "candidateVersion": "01",
+  "graphBackend": "run-local snapshot",
+  "roles": [
+    "semantic_perception",
+    "semantic_perception",
+    "ontology_evolution",
+    "decision_planning"
+  ],
+  "updateLatencyMs": null,
+  "workflowElapsedMs": null,
+  "reviewWaitMs": null,
+  "activeElapsedMs": null,
+  "ontologyVersionUnchanged": false,
+  "calledTools": [
+    "checkConsistency",
+    "generateCandidate",
+    "getSubgraph",
+    "listOntology",
+    "listOperators",
+    "queryState"
+  ],
+  "success": true,
+  "decisionStatus": "approved",
+  "published": true,
+  "feedbackProposalId": "EP-a9b9201d880240909e47def5caa2947e",
+  "feedbackValidated": true
+}

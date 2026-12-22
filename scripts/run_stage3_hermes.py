@@ -252,26 +252,78 @@ def filter_tools(tool_definitions, allow):
 
 def all_schema_problems(plan, PLAN, validate):
     """Collect every schema violation at once so one retry can fix them all."""
-    found = []
-    for key, spec in PLAN.get("properties", {}).items():
-        required = spec.get("required") if isinstance(spec, dict) else None
-        item_spec = spec.get("items", {}) if isinstance(spec, dict) else {}
-        item_required = item_spec.get("required", []) if isinstance(item_spec, dict) else []
-        if required and key not in plan:
-            found.append('missing top-level field "' + key + '"')
-        elif key in plan and isinstance(plan[key], list) and item_required:
-            for index, item in enumerate(plan[key]):
-                if not isinstance(item, dict):
-                    found.append(key + '[' + str(index) + '] must be an object')
-                    continue
-                for field in item_required:
-                    if field not in item:
-                        found.append(key + '[' + str(index) + '] missing "' + field + '"')
-    return found
+    from jsonschema import Draft202012Validator
+    return [
+        '$' + ''.join('[' + str(p) + ']' if isinstance(p, int) else '.' + p
+                      for p in error.absolute_path) + ': ' + error.message
+        for error in Draft202012Validator(PLAN).iter_errors(plan)
+    ]
+
+
+def bind_plan_inputs(plan, delta, ontology=None, graph=None):
+    """Bind immutable source records; never let a planner rewrite perception."""
+    if not isinstance(plan, dict):
+        return plan
+    plan = deepcopy(plan)
+    for key, source in [('evidenceRecords', 'evidence'), ('textFacts', 'textFacts'),
+                        ('temporalValues', 'temporalEntities')]:
+        plan[key] = deepcopy(delta.get(source, []))
+    attachments = []
+    for item in plan.get('attachEvidence', []):
+        if isinstance(item, dict) and isinstance(item.get('evidence'), list) and all(
+                isinstance(e, str) for e in item['evidence']):
+            attachments.extend({**item, 'evidence': e} for e in item['evidence'])
+        else:
+            attachments.append(item)
+    plan['attachEvidence'] = attachments
+    # Normalize common model aliases to the canonical plan contract.
+    normalized_relations = []
+    evidence_by_id = {item.get('id'): item for item in delta.get('evidence', [])}
+    for relation in plan.get('assertRelations', []):
+        relation = dict(relation)
+        if relation.get('p') == 'validFromInstant' and (ontology is None or 'validFromInstant' not in ontology.object_properties):
+            relation['p'] = 'hasInstant'
+        if relation.get('p') == 'hasEvidence' and (ontology is None or 'hasEvidence' not in ontology.object_properties):
+            event_id, evidence_id = relation.get('s'), relation.get('o')
+            if evidence_id in evidence_by_id:
+                plan['attachEvidence'].append({'event': event_id, 'evidence': evidence_id})
+                continue
+        normalized_relations.append(relation)
+    plan['assertRelations'] = normalized_relations
+    attached = {(a.get('event'), a.get('evidence')) for a in plan['attachEvidence']}
+    for node in plan.get('createIndividuals', []):
+        node_id = node.get('id', '')
+        if not node_id.startswith('OBS-'): continue
+        evidence_id = node_id[4:]
+        if evidence_id in evidence_by_id and (node_id, evidence_id) not in attached:
+            plan['attachEvidence'].append({'event': node_id, 'evidence': evidence_id})
+            attached.add((node_id, evidence_id))
+    declared = set(plan.get('expectedSubgraph', []))
+    declared.update(item.get('id') for item in plan.get('createIndividuals', []) if item.get('id'))
+    declared.update(item.get('id') for item in plan.get('temporalValues', []) if item.get('id'))
+    for relation in plan.get('assertRelations', []):
+        declared.update(relation.get(key) for key in ('s', 'o') if relation.get(key))
+    plan['expectedSubgraph'] = sorted(declared)
+    if ontology is not None and graph is not None:
+        updates = {}
+        for fact in delta.get('textFacts', []):
+            subject, key, value = fact.get('subject'), fact.get('predicate'), fact.get('value')
+            declaration = ontology.document.get('dataProperties', {}).get(key)
+            if not declaration or subject not in graph.get('nodes', {}): continue
+            if not any(ontology.is_subclass(t, declaration['domain']) for t in graph['nodes'][subject].get('types', [])): continue
+            datatype = declaration['datatype']
+            if not ((datatype in ('string','dateTime') and isinstance(value,str)) or
+                    (datatype == 'integer' and type(value) is int) or
+                    (datatype == 'decimal' and type(value) in (int,float))): continue
+            updates.setdefault(subject, {})[key] = value
+        plan['updateProperties'] = [{'id': subject, 'properties': props} for subject, props in updates.items()]
+        plan['expectedSubgraph'] = sorted(set(plan['expectedSubgraph']) | set(updates))
+    return plan
 
 
 def check_plan(plan, PLAN, validate, evolution_service, candidate, graph, delta,
-               proposed_data_properties, proposed_classes, proposed_object_properties):
+               proposed_data_properties, proposed_classes, proposed_object_properties,
+               current=None, infer_rules=None):
     """Run every plan gate without raising. Return (passed, report, problems).
 
     The three gates mirror the original strict checks exactly: PLAN schema,
@@ -304,9 +356,29 @@ def check_plan(plan, PLAN, validate, evolution_service, candidate, graph, delta,
     used_properties = set(used_relations) & proposed_object_properties
     used_properties |= {key for item in plan.get('createIndividuals', [])
                         for key in item.get('properties', {}) if key in proposed_data_properties}
+    used_properties |= {key for item in plan.get('updateProperties', []) for key in item.get('properties', {}) if key in proposed_data_properties}
+    has_proposed_declarations = bool(proposed_classes or proposed_object_properties or proposed_data_properties)
     uses_proposed = bool((proposed_classes & used_classes) or used_properties)
+    # Rule-driven updates are a legitimate way to use a proposal: a plan that
+    # builds a grounded node from which a NEW rule derives a new class counts,
+    # even if no createIndividuals literally declares that new class. This is
+    # the schema-rule dual path the runtime is designed to support.
+    rule_derived = set()
+    if not uses_proposed and infer_rules is not None:
+        try:
+            current_rules = current.rules if current is not None else {}
+            changed_rules = [rid for rid, rule in candidate.rules.items()
+                             if current_rules.get(rid) != rule]
+            preview = infer_rules(candidate, graph, plan, changed_rules)
+            rule_derived = {a['type'] for a in preview.get('assertTypes', [])} | {
+                r['p'] for r in preview.get('assertRelations', [])}
+            uses_proposed = bool(rule_derived & (proposed_classes | proposed_object_properties))
+        except Exception:
+            uses_proposed = False
+    if not has_proposed_declarations:
+        uses_proposed = True
     if not uses_proposed:
-        problems.append('the plan does not use any class or object property introduced by proposedDeclarations')
+        problems.append('the plan does not use any class, object property, or rule derivation introduced by proposedDeclarations')
     passed = bool(report.get('passed')) and uses_proposed and not problems
     return passed, report, list(dict.fromkeys(problems))
 
@@ -401,6 +473,7 @@ def main() -> int:
     from mvp.io import read_json
     from mvp.agents import DecisionPlanningAgent, SemanticPerceptionAgent
     from mvp.ontology import OntologyModel
+    from mvp.rule_runtime import infer as infer_rules
     from mvp.evolution import EvolutionService
     from mvp.mcp_server import PLAN, validate
 
@@ -444,6 +517,7 @@ def main() -> int:
             raise RuntimeError('Saved proposal is not checked')
         roles = read_json(RUN_DIR / 'stage3_roles.json')
         roles = [r for r in roles if r['role'] != 'decision_planning']
+        SAVED_ROLES[:] = roles
         assessment = next(r['output'] for r in roles if r['role'] == 'semantic_perception')
         delta = dict(normalized, semanticAssessment=assessment)
     else:
@@ -492,8 +566,11 @@ def main() -> int:
 
         evolution_prompt = (
             'Read listOntology and listOperators. Use the supplied deltaSemantics to identify only the '
-            'schema gaps demonstrated by this evidence. When a new event concept is needed, add a class '
-            'under Event; add properties and rules only when supported by supplied facts. Names and '
+            'schema gaps demonstrated by this evidence. Model ONE semantic pattern (for example a circling '
+            'trajectory observed at several timestamps) as ONE single class, never one class per evidence '
+            'record or per modality. When a new event concept is needed, add that single class under Event; '
+            'add properties and rules only when supported by supplied facts. Do not create multiple '
+            'near-duplicate classes for the same pattern. Names and '
             'operator structure must come from the evidence, not a memorized scenario. Call generateCandidate '
             'with ontologyVersion 00, then checkConsistency with that exact proposalId and exact document. '
             'If validation fails, send the complete violatedConstraints back as feedback and regenerate at '
@@ -525,8 +602,16 @@ def main() -> int:
 
     candidate = OntologyModel(proposal['candidate'])
     new_classes = sorted(set(candidate.classes) - set(current.classes))
-    if not new_classes:
-        raise RuntimeError('模型提案未新增能够表达本轮语义缺口的本体类')
+    schema_gap = any(set(candidate.document.get(key, {})) - set(current.document.get(key, {}))
+                     for key in ('classes', 'objectProperties', 'dataProperties'))
+    if not schema_gap and os.environ.get('HERMES_STAGE3_REQUIRE_EVOLUTION') == '1':
+        raise RuntimeError('模型提案未新增可用于本轮图谱写入的类或属性声明')
+    if not schema_gap:
+        emit('no_schema_gap', 'ontology_evolution', payload={
+            'evidenceIds': [e['id'] for e in delta.get('evidence', [])],
+            'baseOntologyVersion': current.version,
+            'decision': 'reuse_existing_schema',
+            'reason': proposal.get('document', {}).get('rationale', '现有本体已覆盖本批证据')})
     reference_plan = dict(planId='P-' + RUN_DIR.name, baseOntologyVersion=candidate.version,
         evidenceRecords=delta['evidence'], textFacts=delta.get('textFacts', []),
         temporalValues=delta.get('temporalEntities', []), createIndividuals=[], assertTypes=[],
@@ -534,13 +619,21 @@ def main() -> int:
     planning_prompt = (
         'Create the complete executable plan for this round from the grounded reference plan, '
         'semantic assessment, and checked candidate ontology. Keep all supported state, evidence, '
-        'temporal values and grounded text facts unchanged. Build events from evidence and candidate declarations. '
-        'SWRL drafts cannot authorize executable rule hits or alerts. Do not assert a definitive hostile identity. '
-        'Use at least one class or object property introduced by proposedDeclarations in the executable '
+        'temporal values and grounded text facts unchanged. Model ONE semantic pattern as ONE single event '
+        'individual (for example one circling event), then attach ALL evidence records of that same pattern '
+        'to that single event via attachEvidence. Never create one separate node per evidence record for the '
+        'same pattern; repeated observations of one pattern are evidence on ONE node, not multiple nodes. '
+        'SWRL drafts cannot authorize executable rule hits or alerts. Leave ruleHits empty: after human publication and explicit rule activation, the deterministic runtime will derive supported type assertions and record verified hits before commit. Do not assert a definitive hostile identity. '
+        'Use at least one class, object property, or data property introduced by proposedDeclarations when any are present; if there are no proposed declarations, reuse the existing ontology schema and do not invent a declaration. A plan that builds grounded nodes from which a new or changed rule derives a proposed class also counts as using the proposal. '
         'plan. If a proposed event class is present, create an event individual of that class; its class '
         'must be a subclass of Event. Every new individual must have evidence from evidenceRecords. '
-        'Only Event subclasses may receive attachEvidence; never attach evidence to states, devices or instants. expectedSubgraph MUST be an array of string IDs, never objects. createIndividuals literal fields belong under properties, never attributes or dataProperties. Do not type evidenceRecords as graph nodes unless creating declared individuals. Keep the plan minimal and compact. Declare types and relations and at least one '
-        'evidence attachment. '
+        'attachEvidence may reference any individual you create in createIndividuals this round (an Event, a derived State such as CirclingState, or a derived Candidate); never attach evidence to pre-existing entities such as base states, devices, areas or instants. expectedSubgraph MUST be an array of string IDs, never objects. createIndividuals literal fields belong under properties, never attributes or dataProperties. Do not type evidenceRecords as graph nodes unless creating declared individuals. Keep the plan minimal and compact. '
+        'Source evidenceRecords, textFacts and temporalValues are bound by the server from perception; you may leave these arrays empty. Never edit their source content. '
+        'If the proposal only adds properties, use a grounded new State with applicable properties; no event or event evidence attachment is mandatory. Do not fabricate events to satisfy an attachment requirement. Do not recreate existing individuals to change their properties. '
+        'CRITICAL - a State node must carry the grounded trajectory facts of that state. Whenever you create a State individual (including the grounded new State above), copy the supplied values into that State\'s own properties: speed (for example 0.7), the observed trajectoryPattern for this state (for example "circling" from the evidence), and every other candidate-declared data property the input supplies for this state (such as travelDistance, durationSeconds, timestamp). Use the exact data-property names declared in candidateOntology and preserve the supplied values. A State created with only id/type and empty properties is not acceptable: the deterministic rule runtime builds SWRL facts only from createIndividuals properties, so a property-less State makes every rule unsatisfiable and ruleHits will stay empty even after activation. '
+        'attachEvidence is a flat array of objects: [{"event":"EVENT-ID","evidence":"EVIDENCE-ID"}]. '
+        'For multiple evidence IDs, repeat the event in separate objects; evidence is never an array. '
+        'The exact plan JSON Schema is: ' + json.dumps(PLAN, ensure_ascii=False) + '\n' +
         'Use only candidate-declared classes and properties, and preserve textFacts exactly. Return JSON '
         'with plan, dependencies, rollbackChain, rationale. Do not execute or publish.\n' +
         json.dumps({'referencePlan': reference_plan, 'semanticAssessment': assessment,
@@ -567,10 +660,18 @@ def main() -> int:
         planning = run_agent(AIAgent, registry, discovered, 'decision_planning',
             attempt_prompt, planning_skill + '\n' + evolution_skill, set(),
             record=False, attempt=plan_attempt)
-        plan = planning['output'].get('plan')
+        raw_plan = planning['output'].get('plan')
+        from mvp.dual_lane import persist
+        persist(RUN_DIR / ('planning_raw_plan_' + str(plan_attempt) + '.json'), raw_plan)
+        plan = bind_plan_inputs(raw_plan, delta, candidate, graph)
+        planning['output']['plan'] = plan
+        planning['inputBinding'] = {'source': 'normalized_input.json',
+                                   'fields': ['evidenceRecords', 'textFacts', 'temporalValues'],
+                                   'attachmentExpansion': 'one evidence ID per attachment'}
         plan_passed, plan_report, problems = check_plan(
             plan, PLAN, validate, evolution_service, candidate, graph, delta,
-            proposed_data_properties, proposed_classes, proposed_object_properties)
+            proposed_data_properties, proposed_classes, proposed_object_properties,
+            current=current, infer_rules=infer_rules)
         emit('check_result', 'decision_planning', 'validatePlan',
              dict(plan_report, attempt=plan_attempt, planPassed=plan_passed,
                   problems=problems))

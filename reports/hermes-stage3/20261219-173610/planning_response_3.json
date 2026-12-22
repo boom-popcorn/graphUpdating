@@ -1,0 +1,28 @@
+{
+  "id": "b63026bb-4922-4e3d-8128-8c0156e8cec4",
+  "object": "chat.completion",
+  "created": 1797673068,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"PLAN-R-001-20261111-101910-v3\",\"proposalId\":\"EP-14623ef1d81c4ec7b8028032d32dc373\",\"baseOntologyVersion\":\"01\",\"createIndividuals\":[{\"id\":\"EVT-017-LOITER-1\",\"type\":\"FishingEvent\"},{\"id\":\"S-017-1\",\"type\":\"CirclingState\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780}}],\"assertTypes\":[{\"id\":\"EVT-017-LOITER-1\",\"type\":\"FishingEvent\"},{\"id\":\"S-017-1\",\"type\":\"CirclingState\"},{\"id\":\"V-017\",\"type\":\"FishingVessel\"}],\"assertRelations\":[{\"s\":\"EVT-017-LOITER-1\",\"p\":\"hasSubject\",\"o\":\"V-017\"},{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"V-017\",\"p\":\"locatedIn\",\"o\":\"A-03\"}],\"closeStates\":[],\"temporalValues\":[{\"id\":\"T3\",\"timestamp\":\"2026-11-11T10:19:00+08:00\"}],\"evidenceRecords\":[{\"id\":\"EV-AIS-1006\"},{\"id\":\"EV-RADAR-1006\"},{\"id\":\"EV-AIS-1012\"},{\"id\":\"EV-RADAR-1012\"},{\"id\":\"EV-AIS-1019\"},{\"id\":\"EV-RADAR-1019\"},{\"id\":\"TX-AIS-017\"},{\"id\":\"TX-EO-017\"},{\"id\":\"TX-VHF-017\"},{\"id\":\"TX-COMM-017\"},{\"id\":\"TX-REPORT-017\"}],\"attachEvidence\":[{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"EV-AIS-1006\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"EV-RADAR-1006\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"EV-AIS-1012\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"EV-RADAR-1012\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"EV-AIS-1019\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"EV-RADAR-1019\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"TX-AIS-017\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"TX-EO-017\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"TX-VHF-017\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"TX-COMM-017\"},{\"event\":\"EVT-017-LOITER-1\",\"evidence\":\"TX-REPORT-017\"}],\"textFacts\":[{\"predicate\":\"vesselName\",\"value\":\"海研017\",\"span\":[0,8],\"quote\":\"船名：海研017\",\"evidence\":\"TX-AIS-017\"},{\"predicate\":\"callSign\",\"value\":\"BXYZ7\",\"span\":[9,17],\"quote\":\"呼号：BXYZ7\",\"evidence\":\"TX-AIS-017\"},{\"predicate\":\"declaredVesselType\",\"value\":\"捕捞船\",\"span\":[18,26],\"quote\":\"申报船型：捕捞船\",\"evidence\":\"TX-AIS-017\"},{\"predicate\":\"declaredGearType\",\"value\":\"拖网\",\"span\":[27,34],\"quote\":\"申报渔具：拖网\",\"evidence\":\"TX-AIS-017\"},{\"predicate\":\"hasFishingGear\",\"value\":false,\"span\":[3,6],\"quote\":\"无渔具\",\"evidence\":\"TX-EO-017\"},{\"predicate\":\"hasDirectionalAntenna\",\"value\":true,\"span\":[7,13],\"quote\":\"发现定向天线\",\"evidence\":\"TX-EO-017\"},{\"predicate\":\"callAttempts\",\"value\":3,\"span\":[0,4],\"quote\":\"呼叫3次\",\"evidence\":\"TX-VHF-017\"},{\"predicate\":\"responseStatus\",\"value\":\"no_response\",\"span\":[6,9],\"quote\":\"无应答\",\"evidence\":\"TX-VHF-017\"},{\"predicate\":\"encryptedMessageCount\",\"value\":25,\"span\":[6,14],\"quote\":\"加密短报文25条\",\"evidence\":\"TX-COMM-017\"},{\"predicate\":\"foreignAddress\",\"value\":\"203.0.113.17\",\"span\":[15,32],\"quote\":\"境外地址：203.0.113.17\",\"evidence\":\"TX-COMM-017\"},{\"predicate\":\"reportedSuspicion\",\"value\":true,\"span\":[0,9],\"quote\":\"举报：疑似非法捕捞\",\"evidence\":\"TX-REPORT-017\"}],\"expectedSubgraph\":[\"EVT-017-LOITER-1\",\"S-017-1\",\"V-017\",\"A-03\",\"T3\",\"EV-AIS-1006\",\"EV-RADAR-1006\",\"EV-AIS-1012\",\"EV-RADAR-1012\",\"EV-AIS-1019\",\"EV-RADAR-1019\",\"TX-AIS-017\",\"TX-EO-017\",\"TX-VHF-017\",\"TX-COMM-017\",\"TX-REPORT-017\"],\"ruleHits\":[]},\"dependencies\":[\"proposalId EP-14623ef1d81c4ec7b8028032d32dc373 checked consistency passed\",\"candidate declarations CirclingState and data properties speed/travelDistance/durationSeconds available\",\"existing individuals V-017 and A-03 already present\",\"evidence records must pre-exist before attachEvidence execution\"],\"rollbackChain\":[\"delete EVT-017-LOITER-1 and S-017-1 assertions and relations\",\"remove attached evidence links for EVT-017-LOITER-1\",\"retain original evidence and proposal record EP-14623ef1d81c4ec7b8028032d32dc373\",\"restore parent ontology version 01 without execution\"],\"rationale\":\"Minimal declarative plan: creates the event individual EVT-017-LOITER-1 of declared Event subclass FishingEvent supported by trajectory and text evidence, and the candidate state S-017-1 typed with proposal-introduced CirclingState; preserves all grounded textFacts, temporal value T3, and evidence records; attaches only existing evidence to the Event subclass; leaves ruleHits empty because SWRL drafts are not executable until human publication and explicit activation.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 13660,
+    "completion_tokens": 1389,
+    "total_tokens": 15049,
+    "prompt_tokens_details": {
+      "cached_tokens": 12032
+    },
+    "prompt_cache_hit_tokens": 12032,
+    "prompt_cache_miss_tokens": 1628
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

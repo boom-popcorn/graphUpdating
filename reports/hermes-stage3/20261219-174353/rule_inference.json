@@ -1,0 +1,29 @@
+{
+  "ruleHits": [
+    "R1"
+  ],
+  "assertTypes": [
+    {
+      "id": "S-017-1",
+      "type": "LoiteringState"
+    }
+  ],
+  "proof": [
+    {
+      "rule": "R1",
+      "assertion": {
+        "id": "S-017-1",
+        "type": "LoiteringState"
+      },
+      "bindings": {
+        "?v": "V-017",
+        "?s": "S-017-1",
+        "?x": 0.7
+      }
+    }
+  ],
+  "builtinRules": [
+    "R1"
+  ],
+  "humanActivatedRules": []
+}

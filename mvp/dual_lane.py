@@ -16,6 +16,28 @@ from .ontology import OntologyModel
 from .run_events import EventLog
 
 
+def _ontology_counts(service, pending, proposal):
+    """Counts plus the concrete names, so the web cards can expand to real details."""
+    keys = ('classes', 'objectProperties', 'dataProperties', 'rules')
+    result = {}
+    try:
+        base_doc = read_json(service.agent.ontology_root / pending['baseVersion'] / 'ontology.json')
+    except Exception:
+        base_doc = {}
+    candidate_doc = proposal.get('candidate', {})
+    for key in keys:
+        base_names = set((base_doc.get(key, {}) or {}) if isinstance(base_doc.get(key, {}), dict) else {})
+        candidate_names = set((candidate_doc.get(key, {}) or {}) if isinstance(candidate_doc.get(key, {}), dict) else {})
+        result[key] = {
+            'base': len(base_names),
+            'candidate': len(candidate_names),
+            'added': sorted(candidate_names - base_names),
+            'removed': sorted(base_names - candidate_names),
+            'all': sorted(candidate_names),
+        }
+    return result
+
+
 def now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -115,6 +137,7 @@ class DualLane:
             planned_relations = {item.get('p') for item in plan.get('assertRelations', [])}
             planned_data_properties = {key for item in plan.get('createIndividuals', [])
                                        for key in item.get('properties', {})}
+            planned_data_properties |= {k for n in plan.get('updateProperties', []) for k in n.get('properties', {})}
             if ((added_classes & planned_types) or (added_object_properties & planned_relations)
                     or (added_data_properties & planned_data_properties)):
                 raise ValueError('候选本体声明尚未人工批准；依赖该声明的计划必须暂存')
@@ -179,18 +202,40 @@ class DualLane:
         if proposal.get('document') is None or proposal.get('baseDigest') != digest(current.document):
             raise ValueError('提案不是基于本轮当前本体生成，拒绝暂存')
         delta, plan = deepcopy(delta), deepcopy(plan)
+        if plan.get('ruleHits'):
+            raise ValueError('模型暂存计划不能声明未经激活执行器验证的规则命中')
         candidate = OntologyModel(proposal['candidate'])
         new_classes = set(candidate.classes) - set(current.classes)
         new_object_properties = set(candidate.object_properties) - set(current.object_properties)
         new_data_properties = set(candidate.document.get('dataProperties', {})) - set(current.document.get('dataProperties', {}))
+        no_schema_gap = not (new_classes or new_object_properties or new_data_properties)
         planned_types = {item.get('type') for item in plan.get('createIndividuals', [])}
         planned_relations = {item.get('p') for item in plan.get('assertRelations', [])}
         planned_data_properties = {key for item in plan.get('createIndividuals', [])
                                    for key in item.get('properties', {})}
-        if not ((new_classes & planned_types) or (new_object_properties & planned_relations)
+        planned_data_properties |= {k for n in plan.get('updateProperties', []) for k in n.get('properties', {})}
+        if not no_schema_gap and not ((new_classes & planned_types) or (new_object_properties & planned_relations)
                 or (new_data_properties & planned_data_properties)):
             raise ValueError('决策规划必须在图谱写入中使用至少一个本轮提案新增声明')
-        self.route(plan, delta, proposal)
+        if no_schema_gap:
+            plan['baseOntologyVersion'] = current.version
+            checked = self.service.agent.validate_plan(plan, current, self.graph.snapshot(), delta)
+            if not checked['passed']:
+                raise ValueError('常规更新计划校验失败: ' + json.dumps(checked, ensure_ascii=False))
+            pending = {'proposalId': proposal['id'], 'candidateVersion': current.version,
+                       'baseVersion': current.version, 'status': 'WAITING_REVIEW', 'items': [],
+                       'decision': None, 'decidedAt': None, 'requestedAt': now(),
+                       'roundType': 'no_schema_gap', 'schemaDecision': 'reuse_existing_schema'}
+            pending['items'].append({'planId': plan['planId'], 'plan': plan, 'delta': delta,
+                                     'reason': '现有本体已覆盖本批证据，复用当前版本',
+                                     'validation': checked, 'baseValidation': checked})
+            persist(self.directory / 'pending_writes.json', pending)
+            self.log.append('no_schema_gap', stage='ontology_evolution', payload={
+                'evidenceIds': [e['id'] for e in delta.get('evidence', [])],
+                'baseOntologyVersion': current.version, 'decision': 'reuse_existing_schema',
+                'reason': proposal.get('document', {}).get('rationale', '现有本体已覆盖本批证据')})
+        else:
+            self.route(plan, delta, proposal)
         persist(self.directory / 'review_request.json', {'proposalId': proposal_id, 'requestedAt': now()})
         # Publish the request only after candidate validation and durable staging.
         self.log.append('review_request', stage='human_review', payload={
@@ -211,6 +256,12 @@ class DualLane:
             pending.update(decision=decision, decidedAt=decision['decidedAt'])
             self.log.append('review_decision', stage='human_review', payload=decision)
             proposal = self.proposal()
+            activation = decision.get('activateRules', [])
+            from .rule_runtime import compile_rule, infer, builtin_rules
+            candidate_model = OntologyModel(proposal['candidate'])
+            for rid in activation:
+                if rid not in candidate_model.rules: raise ValueError('未知激活规则: ' + rid)
+                compile_rule(candidate_model.rules[rid], candidate_model)
             if decision['status'] == 'rejected':
                 if proposal['status'] != 'REJECTED':
                     self.service.review(pending['proposalId'], 'rejected', decision['reviewer'], decision['reason'])
@@ -220,22 +271,61 @@ class DualLane:
             else:
                 admin = Server(self.graph, self.service, allow_admin_tools=True)
                 admin.dispatch('initialize', {})
-                if proposal['status'] != 'PUBLISHED':
+                if proposal['status'] != 'PUBLISHED' and pending['candidateVersion'] != pending['baseVersion']:
                     call(admin, 'publishApproved', {k: decision[k] for k in ('proposalId', 'status', 'reviewer', 'reason')})
                 current = self.service.agent.load_current()
+                effective_rules = sorted(set(activation) | set(builtin_rules(current)))
                 if current.version != pending['candidateVersion']: raise ValueError('实际发布版本不匹配')
                 session_path = self.directory / 'run_session.json'
                 session = read_json(session_path)
                 session['publishedProposalId'] = pending['proposalId']
                 session['publishedOntologyVersion'] = current.version
                 persist(session_path, session)
-                self.log.append('ontology_published', payload={'baseVersion': pending['baseVersion'], 'ontologyVersion': current.version})
+                if pending['candidateVersion'] != pending['baseVersion']:
+                    self.log.append('ontology_published', payload={'baseVersion': pending['baseVersion'], 'ontologyVersion': current.version})
+                else:
+                    self.log.append('schema_reused', payload={'ontologyVersion': current.version, 'reason': pending.get('schemaDecision')})
                 pending['status'] = 'RELEASED'
                 persist(self.directory / 'pending_writes.json', pending)
                 base_ontology = read_json(self.service.agent.ontology_root / pending['baseVersion'] / 'ontology.json')
                 strict_data_properties = (set(proposal['candidate'].get('dataProperties', {}))
                                           - set(base_ontology.get('dataProperties', {})))
                 for item in pending['items']:
+                    if effective_rules and not item.get('ruleInference'):
+                        original = deepcopy(item['plan'])
+                        inference = infer(current, self.graph.snapshot(), original, effective_rules)
+                        inference['builtinRules'] = builtin_rules(current)
+                        inference['humanActivatedRules'] = activation
+                        item['preRulePlan'] = original
+                        item['ruleInference'] = inference
+                        item['plan']['ruleHits'] = inference['ruleHits']
+                        for assertion in inference['assertTypes']:
+                            if assertion not in item['plan']['assertTypes']:
+                                item['plan']['assertTypes'].append(assertion)
+                            if assertion['id'] not in item['plan']['expectedSubgraph']:
+                                item['plan']['expectedSubgraph'].append(assertion['id'])
+                        for assertion in inference.get('assertRelations', []):
+                            if assertion not in item['plan'].setdefault('assertRelations', []):
+                                item['plan']['assertRelations'].append(assertion)
+                            for endpoint in (assertion['s'], assertion['o']):
+                                if endpoint not in item['plan']['expectedSubgraph']:
+                                    item['plan']['expectedSubgraph'].append(endpoint)
+                        item['validation'] = self.service.agent.validate_plan(
+                            item['plan'], current, self.graph.snapshot(), item['delta'],
+                            strict_data_properties=strict_data_properties)
+                        if not item['validation']['passed']:
+                            raise ValueError('规则结论未通过计划复核: ' + json.dumps(item['validation'], ensure_ascii=False))
+                        # Save the exact executable plan before execution for crash recovery.
+                        persist(self.directory / 'pending_writes.json', pending)
+                        persist(self.directory / 'stage3_plan.json', item['plan'])
+                        persist(self.directory / 'rule_inference.json', inference)
+                        self.log.append('rule_inference', stage='decision_planning', payload=inference)
+                    if activation:
+                        persist(self.directory / 'rule_activation.json', {
+                            'ontologyVersion': current.version, 'proposalId': proposal['id'],
+                            'activateRules': activation, 'decision': decision,
+                            'scope': 'run-local immutable publication overlay',
+                            'executionStatus': 'active'})
                     item['execution'] = self.execute(item['plan'], item['delta'], strict_data_properties)
                     persist(self.directory / 'pending_writes.json', pending)
                 pending['status'] = 'COMMITTED'
@@ -250,6 +340,10 @@ def signature(value):
 def verify_decision(value):
     if value.get('status') not in {'approved', 'rejected'} or value.get('signature') != signature(value):
         raise ValueError('审核决定校验失败')
+    ids = value.get('activateRules', [])
+    if (not isinstance(ids, list) or any(not isinstance(i, str) for i in ids)
+            or len(ids) != len(set(ids)) or (value['status'] == 'rejected' and ids)):
+        raise ValueError('规则激活选择无效')
 
 
 def write_decision(directory, value):
@@ -257,11 +351,27 @@ def write_decision(directory, value):
         path = Path(directory) / 'review_decision.json'
         pending = read_json(Path(directory) / 'pending_writes.json')
         if value.get('proposalId') != pending['proposalId']: raise ValueError('必须审核当前提案 ID')
+        ids = value.get('activateRules', [])
+        if value.get('status') == 'approved' and not ids and '激活' in value.get('reason', ''):
+            raise ValueError('审核意见提到激活，请明确勾选规则；若仅批准发布，请修改意见')
+        if (not isinstance(ids, list) or any(not isinstance(i, str) for i in ids)
+                or len(ids) != len(set(ids)) or (value.get('status') != 'approved' and ids)):
+            raise ValueError('只有批准发布时才能选择规则激活')
+        service = EvolutionService(Path(directory), Path(__file__).resolve().parents[1])
+        proposal = read_json(service._path(pending['proposalId']))
+        candidate = OntologyModel(proposal['candidate'])
+        from .rule_runtime import compile_rule
+        for rid in ids:
+            if rid not in candidate.rules: raise ValueError('未知规则: ' + rid)
+            compile_rule(candidate.rules[rid], candidate)
+        value = {**value, 'activateRules': sorted(ids)}
         if path.exists():
             previous = read_json(path)
             verify_decision(previous)
             if any(previous[k] != value[k] for k in ('proposalId', 'status', 'reviewer', 'reason')):
                 raise ValueError('审核决定已封存，禁止修改')
+            if sorted(previous.get('activateRules', [])) != value['activateRules']:
+                raise ValueError('规则激活决定已封存，禁止修改')
             return previous
         if pending['status'] != 'WAITING_REVIEW': raise ValueError('暂存区不在等待审核状态')
         value = {**value, 'decidedAt': now()}
@@ -285,6 +395,18 @@ def state(directory, root):
             raise FileNotFoundError('本轮提案记录不存在')
         service, proposal_path, legacy_layout = legacy_service, legacy_path, True
     proposal = read_json(proposal_path)
+    from .rule_runtime import compile_rule, builtin_rules
+    rule_options = []
+    candidate_model = OntologyModel(proposal['candidate'])
+    for rid, rule in candidate_model.rules.items():
+        try:
+            compile_rule(rule, candidate_model)
+            supported, error = True, None
+        except ValueError as exc:
+            supported, error = False, str(exc)
+        rule_options.append({'id': rid, 'swrl': rule.get('swrl'), 'supported': supported,
+                             'builtin': rid in builtin_rules(candidate_model),
+                             'error': error, 'executionStatus': 'draft'})
     current = service.agent.load_current()
     requested = datetime.fromisoformat(pending['requestedAt'])
     decision_path = directory / 'review_decision.json'
@@ -319,9 +441,10 @@ def state(directory, root):
                 'plan': i['plan'], 'validation': i['validation'], 'baseValidation': i['baseValidation']}
                 for i in pending['items']],
             'operators': proposal['document']['operators'], 'rationale': proposal['document']['rationale'],
+            'ruleOptions': rule_options, 'activeRules': decision.get('activateRules', []) if decision and pending['status'] == 'COMMITTED' else [],
             'modelOutput': proposal.get('generation', {}).get('rawModelOutput'),
             'impact': proposal['impact'], 'validation': proposal['validation'],
             'decision': decision, 'reviewWaitMs': wait, 'workflowElapsedMs': workflow, 'activeElapsedMs': max(0, workflow - wait),
             'timedOut': not decision and wait >= float(os.getenv('HERMES_STAGE3_REVIEW_TIMEOUT', '600')) * 1000,
-            'counts': {key: {'base': len(read_json(service.agent.ontology_root / pending['baseVersion'] / 'ontology.json').get(key, {})), 'candidate': len(proposal['candidate'].get(key, {}))} for key in ('classes', 'objectProperties', 'dataProperties', 'rules')},
+            'counts': _ontology_counts(service, pending, proposal),
             'fastCommitted': int((directory / 'fast_result.json').exists()), 'graphNodeCount': len(fast.get('nodes', {}))}

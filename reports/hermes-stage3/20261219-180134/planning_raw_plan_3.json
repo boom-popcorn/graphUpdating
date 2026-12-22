@@ -1,0 +1,55 @@
+{
+  "planId": "P-20261219-180134-01",
+  "baseOntologyVersion": "01",
+  "proposalId": "EP-1555ee3801924a51bd7fbb41ec142c62",
+  "createIndividuals": [
+    {
+      "id": "S-017-1",
+      "type": "CirclingLoiteringCandidate",
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "validFrom": "2026-11-11T10:06:00+08:00",
+        "validTo": "2026-11-11T10:19:00+08:00"
+      }
+    },
+    {
+      "id": "GCC-017-1",
+      "type": "GearConflictCandidate",
+      "properties": {
+        "declaredGearType": "拖网",
+        "hasFishingGear": "false"
+      }
+    }
+  ],
+  "assertTypes": [
+    {
+      "id": "S-017-1",
+      "type": "State"
+    }
+  ],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    }
+  ],
+  "closeStates": [
+    {
+      "id": "S-017-0",
+      "validTo": "2026-11-11T10:06:00+08:00"
+    }
+  ],
+  "temporalValues": [],
+  "evidenceRecords": [],
+  "attachEvidence": [],
+  "textFacts": [],
+  "expectedSubgraph": [
+    "V-017",
+    "S-017-1",
+    "GCC-017-1"
+  ],
+  "ruleHits": []
+}

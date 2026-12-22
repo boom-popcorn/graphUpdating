@@ -1,0 +1,165 @@
+{
+  "planId": "P-R-001-20261219-1010",
+  "proposalId": "EP-2cba2cbf824e4024aa2ea930edee4904",
+  "baseOntologyVersion": "01",
+  "createIndividuals": [
+    {
+      "id": "S-017-1",
+      "type": "State"
+    },
+    {
+      "id": "OBS-AIS-1006",
+      "type": "AISObservation",
+      "properties": {
+        "source": "AIS",
+        "trajectoryPattern": "circling"
+      }
+    },
+    {
+      "id": "OBS-AIS-1012",
+      "type": "AISObservation",
+      "properties": {
+        "source": "AIS",
+        "trajectoryPattern": "circling"
+      }
+    },
+    {
+      "id": "OBS-AIS-1019",
+      "type": "AISObservation",
+      "properties": {
+        "source": "AIS",
+        "trajectoryPattern": "circling"
+      }
+    },
+    {
+      "id": "OBS-RADAR-1006",
+      "type": "RadarObservation",
+      "properties": {
+        "source": "Radar"
+      }
+    },
+    {
+      "id": "OBS-RADAR-1012",
+      "type": "RadarObservation",
+      "properties": {
+        "source": "Radar"
+      }
+    },
+    {
+      "id": "OBS-RADAR-1019",
+      "type": "RadarObservation",
+      "properties": {
+        "source": "Radar"
+      }
+    }
+  ],
+  "assertTypes": [
+    {
+      "id": "S-017-1",
+      "type": "State"
+    },
+    {
+      "id": "OBS-AIS-1006",
+      "type": "CirclingObservation"
+    },
+    {
+      "id": "OBS-AIS-1012",
+      "type": "CirclingObservation"
+    },
+    {
+      "id": "OBS-AIS-1019",
+      "type": "CirclingObservation"
+    }
+  ],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    },
+    {
+      "s": "V-017",
+      "p": "hasEvidence",
+      "o": "OBS-AIS-1006"
+    },
+    {
+      "s": "V-017",
+      "p": "hasEvidence",
+      "o": "OBS-AIS-1012"
+    },
+    {
+      "s": "V-017",
+      "p": "hasEvidence",
+      "o": "OBS-AIS-1019"
+    },
+    {
+      "s": "V-017",
+      "p": "hasEvidence",
+      "o": "OBS-RADAR-1006"
+    },
+    {
+      "s": "V-017",
+      "p": "hasEvidence",
+      "o": "OBS-RADAR-1012"
+    },
+    {
+      "s": "V-017",
+      "p": "hasEvidence",
+      "o": "OBS-RADAR-1019"
+    }
+  ],
+  "closeStates": [
+    {
+      "id": "S-017-0",
+      "validTo": "2026-11-11T10:06:00+08:00"
+    }
+  ],
+  "temporalValues": [
+    {
+      "id": "T3",
+      "timestamp": "2026-11-11T10:19:00+08:00"
+    }
+  ],
+  "evidenceRecords": [],
+  "attachEvidence": [
+    {
+      "event": "OBS-AIS-1006",
+      "evidence": "EV-AIS-1006"
+    },
+    {
+      "event": "OBS-AIS-1012",
+      "evidence": "EV-AIS-1012"
+    },
+    {
+      "event": "OBS-AIS-1019",
+      "evidence": "EV-AIS-1019"
+    },
+    {
+      "event": "OBS-RADAR-1006",
+      "evidence": "EV-RADAR-1006"
+    },
+    {
+      "event": "OBS-RADAR-1012",
+      "evidence": "EV-RADAR-1012"
+    },
+    {
+      "event": "OBS-RADAR-1019",
+      "evidence": "EV-RADAR-1019"
+    }
+  ],
+  "textFacts": [],
+  "expectedSubgraph": [
+    "V-017",
+    "A-03",
+    "S-017-0",
+    "S-017-1",
+    "OBS-AIS-1006",
+    "OBS-AIS-1012",
+    "OBS-AIS-1019",
+    "OBS-RADAR-1006",
+    "OBS-RADAR-1012",
+    "OBS-RADAR-1019",
+    "T3"
+  ],
+  "ruleHits": []
+}

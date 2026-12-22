@@ -1,0 +1,28 @@
+{
+  "id": "3052f5d3-564d-48a6-b5a6-2435797d98c8",
+  "object": "chat.completion",
+  "created": 1797675424,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"P-20261219-181515-R1\",\"proposalId\":\"EP-98d9f9291eaa4263b4ae63aabc6143c1\",\"baseOntologyVersion\":\"01\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"State\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780}},{\"id\":\"S-017-2\",\"type\":\"CirclingState\",\"properties\":{\"speed\":0.7,\"travelDistance\":0.2,\"durationSeconds\":780}}],\"assertTypes\":[{\"id\":\"S-017-1\",\"type\":\"State\"},{\"id\":\"S-017-2\",\"type\":\"CirclingState\"}],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-2\"},{\"s\":\"S-017-2\",\"p\":\"dependsOn\",\"o\":\"A-03\"}],\"closeStates\":[{\"id\":\"S-017-0\",\"validTo\":\"2026-11-11T10:06:00+08:00\"}],\"temporalValues\":[],\"evidenceRecords\":[],\"attachEvidence\":[],\"textFacts\":[],\"expectedSubgraph\":[\"A-03\",\"S-017-0\",\"S-017-1\",\"S-017-2\",\"T3\",\"V-017\"],\"ruleHits\":[]},\"dependencies\":[{\"step\":\"closeStates\",\"dependsOn\":[\"S-017-0\"],\"reason\":\"Reconcile open UnderWayState before introducing the observed low-speed state.\"},{\"step\":\"createIndividuals\",\"dependsOn\":[\"proposedDeclarations\"],\"reason\":\"Create the supplied observed state using State and the proposed CirclingState subclass.\"},{\"step\":\"assertTypes\",\"dependsOn\":[\"createIndividuals\"],\"reason\":\"Type the new state individuals after creation.\"},{\"step\":\"assertRelations\",\"dependsOn\":[\"createIndividuals\"],\"reason\":\"Link V-017 to observed states; CirclingState dependsOn sensitive area A-03.\"}],\"rollbackChain\":[{\"target\":\"assertRelations\",\"action\":\"removeRelationsAddedByPlan\",\"restore\":\"prior graph relations\"},{\"target\":\"assertTypes\",\"action\":\"removeTypesAddedByPlan\",\"restore\":\"prior state individuals without new state types\"},{\"target\":\"createIndividuals\",\"action\":\"deleteCreatedIndividuals\",\"restore\":\"S-017-1 and S-017-2 removed\"},{\"target\":\"closeStates\",\"action\":\"reopenState\",\"restore\":\"S-017-0 validTo null\"}],\"rationale\":\"Plan is limited to the supplied observed state S-017-1 and the proposed CirclingState extension. Text-derived data properties are intentionally not attached because their declared domain is Plat; those facts remain in grounded textFacts for runtime/human review. No event, rule hit, alert, hostile identity, or unsupported FishingEvent is created. SWRL drafts remain non-executable and ruleHits stays empty. ExpectedSubgraph is an array of string IDs.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15870,
+    "completion_tokens": 653,
+    "total_tokens": 16523,
+    "prompt_tokens_details": {
+      "cached_tokens": 13184
+    },
+    "prompt_cache_hit_tokens": 13184,
+    "prompt_cache_miss_tokens": 2686
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

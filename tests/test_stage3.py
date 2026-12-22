@@ -17,6 +17,49 @@ class Stage3HelpersTests(unittest.TestCase):
 
     def test_body_accepts_plain_and_explanatory_json(self):
         self.assertEqual(self.stage3.body('{"a": 1}')['a'], 1)
+
+    def test_schema_feedback_identifies_nested_evidence_array(self):
+        from mvp.mcp_server import PLAN, validate
+        plan = {'planId': 'p', 'createIndividuals': [], 'assertTypes': [],
+                'assertRelations': [], 'closeStates': [], 'expectedSubgraph': [],
+                'attachEvidence': [{'event': 'event', 'evidence': ['e1', 'e2']}]}
+        problems = self.stage3.all_schema_problems(plan, PLAN, validate)
+        self.assertTrue(any('$.attachEvidence[0].evidence' in p and 'string' in p
+                            for p in problems))
+
+    def test_planning_preserves_source_records_and_expands_only_explicit_ids(self):
+        delta = {'evidence': [{'id': 'e1', 'source': 'AIS'}],
+                 'textFacts': [{'predicate': 'name', 'value': '原文', 'span': [0, 2]}]}
+        raw = {'evidenceRecords': [{'id': 'invented'}],
+               'textFacts': [], 'attachEvidence': [{'event': 'ev', 'evidence': ['e1', 'unknown']}]}
+        bound = self.stage3.bind_plan_inputs(raw, delta)
+        self.assertEqual(bound['evidenceRecords'], delta['evidence'])
+        self.assertEqual(bound['textFacts'], delta['textFacts'])
+        self.assertEqual(bound['attachEvidence'], [
+            {'event': 'ev', 'evidence': 'e1'}, {'event': 'ev', 'evidence': 'unknown'}])
+        self.assertEqual(bound['expectedSubgraph'], [])
+        self.assertEqual(raw['evidenceRecords'], [{'id': 'invented'}])
+
+    def test_zero_operator_proposal_is_valid(self):
+        from mvp.evolution import validate_document
+        validate_document({'baseOntologyVersion': '00',
+                           'rationale': 'Existing schema covers this round.',
+                           'operators': []})
+
+    def test_require_evolution_is_opt_in(self):
+        import os
+        self.assertNotEqual(os.environ.get('HERMES_STAGE3_REQUIRE_EVOLUTION'), '1')
+
+    def test_plan_aliases_are_normalized(self):
+        delta = {'evidence': [{'id': 'EV-AIS-1'}], 'textFacts': []}
+        raw = {'createIndividuals': [{'id': 'OBS-EV-AIS-1', 'type': 'Event'}],
+               'assertRelations': [
+                   {'s': 'OBS-EV-AIS-1', 'p': 'hasEvidence', 'o': 'EV-AIS-1'},
+                   {'s': 'OBS-EV-AIS-1', 'p': 'validFromInstant', 'o': 'T1'}],
+               'attachEvidence': [], 'expectedSubgraph': []}
+        bound = self.stage3.bind_plan_inputs(raw, delta)
+        self.assertEqual(bound['assertRelations'], [{'s': 'OBS-EV-AIS-1', 'p': 'hasInstant', 'o': 'T1'}])
+        self.assertIn({'event': 'OBS-EV-AIS-1', 'evidence': 'EV-AIS-1'}, bound['attachEvidence'])
         self.assertEqual(self.stage3.body('done: {"a": {"b": 2}}')['a']['b'], 2)
         self.assertEqual(self.stage3.body('```json\n{"a": 3}\n```')['a'], 3)
 

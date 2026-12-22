@@ -1,0 +1,28 @@
+{
+  "id": "debc3d30-e534-4b6b-9926-b8c7939d4b53",
+  "object": "chat.completion",
+  "created": 1797919643,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plan\": {\n    \"planId\": \"PLAN-R-001-EP-966a753bafb64a7c9655b862d4c0d9b3\",\n    \"proposalId\": \"EP-966a753bafb64a7c9655b862d4c0d9b3\",\n    \"baseOntologyVersion\": \"01\",\n    \"createIndividuals\": [\n      {\n        \"id\": \"S-017-1\",\n        \"type\": \"State\",\n        \"properties\": {\n          \"speed\": 0.7,\n          \"durationSeconds\": 780,\n          \"travelDistance\": 0.2,\n          \"trajectoryPattern\": \"circling\",\n          \"evidenceSource\": \"AIS/Radar\"\n        }\n      }\n    ],\n    \"assertTypes\": [],\n    \"assertRelations\": [\n      {\"s\": \"V-017\", \"p\": \"hasState\", \"o\": \"S-017-1\"},\n      {\"s\": \"S-017-1\", \"p\": \"hasInstant\", \"o\": \"T3\"}\n    ],\n    \"closeStates\": [],\n    \"temporalValues\": [],\n    \"evidenceRecords\": [],\n    \"attachEvidence\": [],\n    \"textFacts\": [],\n    \"ruleHits\": [],\n    \"expectedSubgraph\": [\n      \"V-017\",\n      \"A-03\",\n      \"S-017-1\",\n      \"T3\"\n    ]\n  },\n  \"dependencies\": [\n    \"候选提案 EP-966a753bafb64a7c9655b862d4c0d9b3 已通过一致性校验\",\n    \"行动执行 Agent 通过 executePlan 执行本计划；发布前须人工审核并发布新增类 Evidence、对象属性 supportedByEvidence 和数据属性\",\n    \"S-017-0 的关闭与 LoiteringState 类型推断不在本轮执行，待人工确认及规则显式激活后由确定性运行时派生\"\n  ],\n  \"rollbackChain\": [\n    \"若 executePlan 失败，事务回滚，不保留 S-017-1 及关系\",\n    \"若审核拒绝，回滚至基础本体版本 01，保留原 S-017-0、V-017、A-03 和证据来源\",\n    \"若规则激活后派生不一致，回滚至发布前版本并保留证据记录\"\n  ],\n  \"rationale\": \"本轮证据支持在 V-017 下新增一个待审状态快照 S-017-1，并附加有依据的速度、持续时间、航程和轨迹模式；未创建事件个体，因为“circling”映射和 LoiteringState 仍是候选，且不确定 S-017-0 的关闭。按计划使用 proposedDeclarations 中的 State、trajectoryPattern、evidenceSource 等声明，避免推断敌对身份。\"\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 13968,
+    "completion_tokens": 613,
+    "total_tokens": 14581,
+    "prompt_tokens_details": {
+      "cached_tokens": 1664
+    },
+    "prompt_cache_hit_tokens": 1664,
+    "prompt_cache_miss_tokens": 12304
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

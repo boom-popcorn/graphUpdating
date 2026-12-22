@@ -1,0 +1,360 @@
+{
+  "actionBindings": {
+    "A_RecordCirclingCandidate": {
+      "action": "recordCandidate",
+      "id": "A_RecordCirclingCandidate",
+      "rule": "R_CirclingState"
+    },
+    "A_RequestReviewNonCooperative": {
+      "action": "requestReview",
+      "id": "A_RequestReviewNonCooperative",
+      "rule": "R_PossibleNonCooperativeBehavior"
+    }
+  },
+  "changeLog": {
+    "newClasses": [
+      "CirclingState",
+      "PossibleNonCooperativeBehaviorIndicator"
+    ],
+    "newDataProperties": [
+      "vesselName",
+      "callSign",
+      "declaredVesselType",
+      "declaredGearType",
+      "hasFishingGear",
+      "hasDirectionalAntenna",
+      "callAttempts",
+      "responseStatus",
+      "encryptedMessageCount",
+      "foreignAddress",
+      "reportedSuspicion"
+    ],
+    "newObjectProperties": [],
+    "newRules": [
+      "R_CirclingState",
+      "R_PossibleNonCooperativeBehavior"
+    ],
+    "operators": [
+      {
+        "id": "CirclingState",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "State"
+      },
+      {
+        "id": "PossibleNonCooperativeBehaviorIndicator",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "State"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "vesselName",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "callSign",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "declaredVesselType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "declaredGearType",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "hasFishingGear",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "hasDirectionalAntenna",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "Plat",
+        "id": "callAttempts",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "responseStatus",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "integer",
+        "domain": "Plat",
+        "id": "encryptedMessageCount",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "foreignAddress",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "domain": "Plat",
+        "id": "reportedSuspicion",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "id": "R_CirclingState",
+        "kind": "rule",
+        "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ State(?s) ^ speed(?s, ?x) ^ swrlb:greaterThanOrEqual(?x, \"0.6\"^^xsd:decimal) ^ swrlb:lessThanOrEqual(?x, \"0.8\"^^xsd:decimal) ^ durationSeconds(?s, ?d) ^ swrlb:greaterThanOrEqual(?d, 780) ^ travelDistance(?s, ?t) ^ swrlb:lessThanOrEqual(?t, \"0.2\"^^xsd:decimal) ^ dependsOn(?s, ?a) ^ SensitiveArea(?a) -> CirclingState(?s)"
+      },
+      {
+        "id": "R_PossibleNonCooperativeBehavior",
+        "kind": "rule",
+        "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ CirclingState(?s) ^ hasFishingGear(?v, \"false\"^^xsd:string) ^ hasDirectionalAntenna(?v, \"true\"^^xsd:string) ^ callAttempts(?v, 3) ^ responseStatus(?v, \"no_response\"^^xsd:string) ^ encryptedMessageCount(?v, 25) ^ foreignAddress(?v, \"203.0.113.17\"^^xsd:string) ^ reportedSuspicion(?v, \"true\"^^xsd:string) -> PossibleNonCooperativeBehaviorIndicator(?s)"
+      },
+      {
+        "action": "recordCandidate",
+        "id": "A_RecordCirclingCandidate",
+        "kind": "action",
+        "rule": "R_CirclingState"
+      },
+      {
+        "action": "requestReview",
+        "id": "A_RequestReviewNonCooperative",
+        "kind": "action",
+        "rule": "R_PossibleNonCooperativeBehavior"
+      }
+    ],
+    "validationEngine": "HermiT"
+  },
+  "classes": {
+    "CirclingState": "State",
+    "Device": null,
+    "Env": null,
+    "Event": "TemporalEntity",
+    "FishingEvent": "Event",
+    "FishingVessel": "Plat",
+    "Image": null,
+    "Instant": null,
+    "LoiteringState": "State",
+    "Plat": null,
+    "PossibleNonCooperativeBehaviorIndicator": "State",
+    "SensitiveArea": "Env",
+    "State": "TemporalEntity",
+    "TemporalEntity": null,
+    "UnderWayState": "State",
+    "Video": null
+  },
+  "createdAt": "2026-12-19T10:17:53.295736+00:00",
+  "dataProperties": {
+    "callAttempts": {
+      "datatype": "integer",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "callSign": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "coordinate": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "declaredGearType": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "declaredVesselType": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "deviceNumber": {
+      "datatype": "string",
+      "domain": "Device"
+    },
+    "durationSeconds": {
+      "datatype": "integer",
+      "domain": "State",
+      "unit": "s"
+    },
+    "encryptedMessageCount": {
+      "datatype": "integer",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "foreignAddress": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "hasDirectionalAntenna": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "hasFishingGear": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "reportedSuspicion": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "responseStatus": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "speed": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "kn"
+    },
+    "timestamp": {
+      "datatype": "dateTime",
+      "domain": "Instant"
+    },
+    "travelDistance": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "nm"
+    },
+    "vesselName": {
+      "datatype": "string",
+      "domain": "Plat",
+      "unit": "none"
+    },
+    "vesselType": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "weather": {
+      "datatype": "string",
+      "domain": "Env"
+    }
+  },
+  "disjointClasses": [
+    [
+      "State",
+      "Env"
+    ]
+  ],
+  "expertReview": {
+    "reason": "通过并激活规则",
+    "reviewer": "cbh",
+    "status": "approved",
+    "timestamp": "2026-12-19T10:17:51.092089+00:00"
+  },
+  "inputFields": {},
+  "objectProperties": {
+    "dependsOn": {
+      "domain": "State",
+      "range": "Env"
+    },
+    "hasDevice": {
+      "domain": "Plat",
+      "range": "Device"
+    },
+    "hasImage": {
+      "domain": "Event",
+      "range": "Image"
+    },
+    "hasInstant": {
+      "domain": "TemporalEntity",
+      "range": "Instant"
+    },
+    "hasObject": {
+      "domain": "Event",
+      "range": "Env"
+    },
+    "hasState": {
+      "domain": "Plat",
+      "range": "State"
+    },
+    "hasSubject": {
+      "domain": "Event",
+      "range": "Plat"
+    },
+    "hasVideo": {
+      "domain": "Event",
+      "range": "Video"
+    },
+    "isEmitterOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "isReceiverOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "locatedIn": {
+      "domain": "Plat",
+      "range": "Env"
+    }
+  },
+  "parentVersion": "00",
+  "proposalId": "EP-98d9f9291eaa4263b4ae63aabc6143c1",
+  "rules": {
+    "R1": {
+      "id": "R1",
+      "name": "low_speed_loitering_state",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -> LoiteringState(?s)",
+      "then": {
+        "stateType": "LoiteringState"
+      },
+      "when": {
+        "speedLessThan": 5
+      }
+    },
+    "R_CirclingState": {
+      "executionStatus": "draft",
+      "id": "R_CirclingState",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ State(?s) ^ speed(?s, ?x) ^ swrlb:greaterThanOrEqual(?x, \"0.6\"^^xsd:decimal) ^ swrlb:lessThanOrEqual(?x, \"0.8\"^^xsd:decimal) ^ durationSeconds(?s, ?d) ^ swrlb:greaterThanOrEqual(?d, 780) ^ travelDistance(?s, ?t) ^ swrlb:lessThanOrEqual(?t, \"0.2\"^^xsd:decimal) ^ dependsOn(?s, ?a) ^ SensitiveArea(?a) -> CirclingState(?s)"
+    },
+    "R_PossibleNonCooperativeBehavior": {
+      "executionStatus": "draft",
+      "id": "R_PossibleNonCooperativeBehavior",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ CirclingState(?s) ^ hasFishingGear(?v, \"false\"^^xsd:string) ^ hasDirectionalAntenna(?v, \"true\"^^xsd:string) ^ callAttempts(?v, 3) ^ responseStatus(?v, \"no_response\"^^xsd:string) ^ encryptedMessageCount(?v, 25) ^ foreignAddress(?v, \"203.0.113.17\"^^xsd:string) ^ reportedSuspicion(?v, \"true\"^^xsd:string) -> PossibleNonCooperativeBehaviorIndicator(?s)"
+    }
+  },
+  "semanticMappings": {},
+  "versionId": "01"
+}

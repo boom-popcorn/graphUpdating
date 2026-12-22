@@ -1,0 +1,28 @@
+{
+  "id": "31f5b87e-68a6-40ba-894e-6b4db9de7281",
+  "object": "chat.completion",
+  "created": 1797919649,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"plan\":{\"planId\":\"P-20261222-140508\",\"baseOntologyVersion\":\"01\",\"proposalId\":\"EP-966a753bafb64a7c9655b862d4c0d9b3\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"State\"},{\"id\":\"T3\",\"type\":\"Instant\"}],\"assertTypes\":[],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"V-017\",\"p\":\"locatedIn\",\"o\":\"A-03\"},{\"s\":\"S-017-1\",\"p\":\"hasInstant\",\"o\":\"T3\"}],\"closeStates\":[],\"temporalValues\":[],\"evidenceRecords\":[],\"attachEvidence\":[],\"textFacts\":[],\"ruleHits\":[],\"expectedSubgraph\":[\"S-017-1\",\"T3\"]},\"dependencies\":[{\"id\":\"D1\",\"dependsOn\":\"EP-966a753bafb64a7c9655b862d4c0d9b3\",\"description\":\"human review and publication of the candidate ontology (classes Evidence, LoiteringState; object property supportedByEvidence; data properties trajectoryPattern, durationSeconds, speed, travelDistance, vesselName, callSign, declaredVesselType, declaredGearType, hasFishingGear, hasDirectionalAntenna, callAttempts, responseStatus, encryptedMessageCount, foreignAddress, reportedSuspicion) before this plan is executed\"},{\"id\":\"D2\",\"dependsOn\":\"A1/A2/A3\",\"description\":\"draft SWRL rules R1/R2 are not executable; LoiteringState typing and rule hits must be derived by the deterministic runtime only after explicit rule activation, so no LoiteringState assertion or ruleHit is included here\"},{\"id\":\"D3\",\"dependsOn\":\"S-017-0\",\"description\":\"S-017-0 remains open in the graph (validTo null); its closure at 2026-11-11T10:06:00+08:00 is a candidate_pending_human_review item and is deliberately not asserted in closeStates\"}],\"rollbackChain\":[\"R0: abort transaction before executePlan if human review or ontology publication fails (no graph writes)\",\"R1: rollback the S-017-1 and T3 individual creation if hasState/ locatedIn/ hasInstant assertions violate the published schema\",\"R2: on partial failure, the server transaction restores the pre-plan graph, leaving S-017-0 open with validTo null\",\"R3: any future state closure of S-017-0 is a separate reviewed plan and must not be inferred from this rollback\"],\"rationale\":\"Minimal, evidence-grounded plan for round R-001. The checked candidate adds only declarations (Evidence, supportedByEvidence, and text/trajectory data properties) and draft rules; it proposes no new event class, so no event individual or event evidence attachment is fabricated. The only grounded new individual is the supplied state snapshot S-017-1 (0.7 kn, 0.2 nm, 780 s, validFrom 2026-11-11T10:06:00+08:00, validTo null) with temporal instant T3, tied to V-017 via hasState and existing locatedIn A-03; these relations and the State typing reuse the published schema, and trajectoryPattern/evidence linkage will be available only after publication, so attachEvidence and ruleHits stay empty. Source evidenceRecords, textFacts and temporalValues remain server-bound and unchanged.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14138,
+    "completion_tokens": 765,
+    "total_tokens": 14903,
+    "prompt_tokens_details": {
+      "cached_tokens": 13952
+    },
+    "prompt_cache_hit_tokens": 13952,
+    "prompt_cache_miss_tokens": 186
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

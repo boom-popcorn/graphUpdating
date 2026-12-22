@@ -1,0 +1,218 @@
+{
+  "actionBindings": {
+    "A_record_circling_trajectory_candidate": {
+      "action": "recordCandidate",
+      "id": "A_record_circling_trajectory_candidate",
+      "rule": "R_circling_trajectory_pattern"
+    }
+  },
+  "changeLog": {
+    "newClasses": [
+      "CirclingTrajectoryEvent"
+    ],
+    "newDataProperties": [
+      "trajectoryPattern"
+    ],
+    "newObjectProperties": [],
+    "newRules": [
+      "R_circling_trajectory_pattern"
+    ],
+    "operators": [
+      {
+        "id": "CirclingTrajectoryEvent",
+        "kind": "ontology",
+        "operation": "addClass",
+        "parent": "Event"
+      },
+      {
+        "datatype": "string",
+        "domain": "Event",
+        "id": "trajectoryPattern",
+        "kind": "ontology",
+        "operation": "addDataProperty",
+        "unit": "none"
+      },
+      {
+        "datatype": "string",
+        "id": "trajectoryPattern",
+        "kind": "data"
+      },
+      {
+        "conversion": "identity",
+        "id": "M_trajectoryPattern_identity",
+        "kind": "mapping",
+        "sourceField": "trajectoryPattern",
+        "sourceUnit": "none",
+        "target": "trajectoryPattern",
+        "targetUnit": "none"
+      },
+      {
+        "id": "R_circling_trajectory_pattern",
+        "kind": "rule",
+        "swrl": "Event(?e) ^ trajectoryPattern(?e, ?p) ^ swrlb:stringEqualIgnoreCase(?p, \"circling\") -> CirclingTrajectoryEvent(?e)"
+      },
+      {
+        "action": "recordCandidate",
+        "id": "A_record_circling_trajectory_candidate",
+        "kind": "action",
+        "rule": "R_circling_trajectory_pattern"
+      }
+    ],
+    "validationEngine": "HermiT"
+  },
+  "classes": {
+    "CirclingTrajectoryEvent": "Event",
+    "Device": null,
+    "Env": null,
+    "Event": "TemporalEntity",
+    "FishingEvent": "Event",
+    "FishingVessel": "Plat",
+    "Image": null,
+    "Instant": null,
+    "LoiteringState": "State",
+    "Plat": null,
+    "SensitiveArea": "Env",
+    "State": "TemporalEntity",
+    "TemporalEntity": null,
+    "UnderWayState": "State",
+    "Video": null
+  },
+  "createdAt": "2026-12-22T06:49:47.227541+00:00",
+  "dataProperties": {
+    "coordinate": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "deviceNumber": {
+      "datatype": "string",
+      "domain": "Device"
+    },
+    "durationSeconds": {
+      "datatype": "integer",
+      "domain": "State",
+      "unit": "s"
+    },
+    "speed": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "kn"
+    },
+    "timestamp": {
+      "datatype": "dateTime",
+      "domain": "Instant"
+    },
+    "trajectoryPattern": {
+      "datatype": "string",
+      "domain": "Event",
+      "unit": "none"
+    },
+    "travelDistance": {
+      "datatype": "decimal",
+      "domain": "State",
+      "unit": "nm"
+    },
+    "vesselType": {
+      "datatype": "string",
+      "domain": "Plat"
+    },
+    "weather": {
+      "datatype": "string",
+      "domain": "Env"
+    }
+  },
+  "disjointClasses": [
+    [
+      "State",
+      "Env"
+    ]
+  ],
+  "expertReview": {
+    "reason": "好",
+    "reviewer": "cbh",
+    "status": "approved",
+    "timestamp": "2026-12-22T06:49:45.061994+00:00"
+  },
+  "inputFields": {
+    "trajectoryPattern": {
+      "datatype": "string",
+      "id": "trajectoryPattern"
+    }
+  },
+  "objectProperties": {
+    "dependsOn": {
+      "domain": "State",
+      "range": "Env"
+    },
+    "hasDevice": {
+      "domain": "Plat",
+      "range": "Device"
+    },
+    "hasImage": {
+      "domain": "Event",
+      "range": "Image"
+    },
+    "hasInstant": {
+      "domain": "TemporalEntity",
+      "range": "Instant"
+    },
+    "hasObject": {
+      "domain": "Event",
+      "range": "Env"
+    },
+    "hasState": {
+      "domain": "Plat",
+      "range": "State"
+    },
+    "hasSubject": {
+      "domain": "Event",
+      "range": "Plat"
+    },
+    "hasVideo": {
+      "domain": "Event",
+      "range": "Video"
+    },
+    "isEmitterOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "isReceiverOf": {
+      "domain": "Device",
+      "range": "Event"
+    },
+    "locatedIn": {
+      "domain": "Plat",
+      "range": "Env"
+    }
+  },
+  "parentVersion": "00",
+  "proposalId": "EP-fadaf24c72e642e7a684a71c7b6f9f84",
+  "rules": {
+    "R1": {
+      "id": "R1",
+      "name": "low_speed_loitering_state",
+      "swrl": "FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -> LoiteringState(?s)",
+      "then": {
+        "stateType": "LoiteringState"
+      },
+      "when": {
+        "speedLessThan": 5
+      }
+    },
+    "R_circling_trajectory_pattern": {
+      "executionStatus": "draft",
+      "id": "R_circling_trajectory_pattern",
+      "swrl": "Event(?e) ^ trajectoryPattern(?e, ?p) ^ swrlb:stringEqualIgnoreCase(?p, \"circling\") -> CirclingTrajectoryEvent(?e)"
+    }
+  },
+  "semanticMappings": {
+    "M_trajectoryPattern_identity": {
+      "conversion": "identity",
+      "id": "M_trajectoryPattern_identity",
+      "sourceField": "trajectoryPattern",
+      "sourceUnit": "none",
+      "target": "trajectoryPattern",
+      "targetUnit": "none"
+    }
+  },
+  "versionId": "01"
+}

@@ -85,6 +85,8 @@ class MCPToolbox:
             mutation_keys += ("streamInputDigest",)
         if "derivationUpdates" in plan:
             mutation_keys += ("derivationUpdates",)
+        if 'updateProperties' in plan:
+            mutation_keys += ('updateProperties',)
         digest = hashlib.sha256(json.dumps({key: plan.get(key, []) for key in mutation_keys},
                                           sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
         applied = self.graph.document.setdefault("appliedPlans", {})
@@ -94,7 +96,7 @@ class MCPToolbox:
                 raise ToolExecutionError(f"plan ID {plan['planId']} already exists with different content")
             result["idempotentReplay"] = True
             for key in ("createdNodes", "createdRelations", "createdTypeAssertions", "closedStates",
-                        "attachedEvidence", "registeredEvidence", "toolCalls"):
+                        "attachedEvidence", "registeredEvidence", "updatedProperties", "toolCalls"):
                 result[key] = 0
             return result
 
@@ -141,6 +143,11 @@ class MCPToolbox:
                     existing = staged["nodes"][entity_id]
                     if individual["type"] not in existing.get("types", []):
                         raise ToolExecutionError(f"individual {entity_id} already exists with another type")
+            for update in plan.get('updateProperties', []):
+                node = staged['nodes'].get(update['id'])
+                if node is None: raise ToolExecutionError('Cannot update unknown individual')
+                node.setdefault('properties', {}).update(deepcopy(update['properties']))
+                record('updateProperties', id=update['id'], properties=update['properties'])
             for assertion in plan.get("assertTypes", []):
                 node = staged["nodes"].get(assertion["id"])
                 if node is None:
@@ -148,6 +155,15 @@ class MCPToolbox:
                 if assertion["type"] not in node.setdefault("types", []):
                     node["types"].append(assertion["type"])
                     record("assertType", id=assertion["id"], type=assertion["type"])
+            # A createIndividuals entry declares its type, but the node above is created with an empty
+            # types list; only assertTypes used to land. Fill any still-untyped created node with its
+            # declared type so ontology-evolution new classes really type the graph node. assertTypes
+            # wins when present (it is the more precise/derived type), so we only fill empty types.
+            for individual in plan.get("createIndividuals", []):
+                node = staged["nodes"].get(individual["id"])
+                if node is not None and not node.get("types"):
+                    node["types"] = [individual["type"]]
+                    record("assertType", id=individual["id"], type=individual["type"])
             for relation in plan.get("assertRelations", []):
                 if relation["s"] not in staged["nodes"]:
                     raise ToolExecutionError(f"unknown relation subject {relation['s']}")
@@ -215,6 +231,8 @@ class MCPToolbox:
                 ),
                 "attachedEvidence": len(plan.get("attachEvidence", [])),
                 "registeredEvidence": len(staged.get("evidence", {})) - len(original.get("evidence", {})),
+                **({'updatedProperties': sum(1 for u in plan['updateProperties'] for k,v in u['properties'].items()
+                                         if original['nodes'].get(u['id'], {}).get('properties', {}).get(k) != v)} if 'updateProperties' in plan else {}),
                 "toolCalls": len(audit),
                 "failure": None,
             }

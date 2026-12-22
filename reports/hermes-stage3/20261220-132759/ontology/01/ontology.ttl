@@ -1,0 +1,134 @@
+@prefix maritime: <https://example.org/maritime#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/maritime/ontology/01> a owl:Ontology .
+
+maritime:AisObservation a owl:Class ; rdfs:subClassOf maritime:Observation .
+maritime:Device a owl:Class .
+maritime:Env a owl:Class .
+maritime:Event a owl:Class ; rdfs:subClassOf maritime:TemporalEntity .
+maritime:FishingEvent a owl:Class ; rdfs:subClassOf maritime:Event .
+maritime:FishingVessel a owl:Class ; rdfs:subClassOf maritime:Plat .
+maritime:Image a owl:Class .
+maritime:Instant a owl:Class .
+maritime:LoiteringState a owl:Class ; rdfs:subClassOf maritime:State .
+maritime:Observation a owl:Class ; rdfs:subClassOf maritime:Event .
+maritime:Plat a owl:Class .
+maritime:RadarObservation a owl:Class ; rdfs:subClassOf maritime:Observation .
+maritime:SensitiveArea a owl:Class ; rdfs:subClassOf maritime:Env .
+maritime:State a owl:Class ; rdfs:subClassOf maritime:TemporalEntity .
+maritime:TemporalEntity a owl:Class .
+maritime:TextObservation a owl:Class ; rdfs:subClassOf maritime:Observation .
+maritime:UnderWayState a owl:Class ; rdfs:subClassOf maritime:State .
+maritime:Video a owl:Class .
+maritime:State owl:disjointWith maritime:Env .
+
+maritime:dependsOn a owl:ObjectProperty ;
+    rdfs:domain maritime:State ;
+    rdfs:range maritime:Env .
+maritime:hasDevice a owl:ObjectProperty ;
+    rdfs:domain maritime:Plat ;
+    rdfs:range maritime:Device .
+maritime:hasImage a owl:ObjectProperty ;
+    rdfs:domain maritime:Event ;
+    rdfs:range maritime:Image .
+maritime:hasInstant a owl:ObjectProperty ;
+    rdfs:domain maritime:TemporalEntity ;
+    rdfs:range maritime:Instant .
+maritime:hasObject a owl:ObjectProperty ;
+    rdfs:domain maritime:Event ;
+    rdfs:range maritime:Env .
+maritime:hasObservation a owl:ObjectProperty ;
+    rdfs:domain maritime:Plat ;
+    rdfs:range maritime:Observation .
+maritime:hasState a owl:ObjectProperty ;
+    rdfs:domain maritime:Plat ;
+    rdfs:range maritime:State .
+maritime:hasSubject a owl:ObjectProperty ;
+    rdfs:domain maritime:Event ;
+    rdfs:range maritime:Plat .
+maritime:hasVideo a owl:ObjectProperty ;
+    rdfs:domain maritime:Event ;
+    rdfs:range maritime:Video .
+maritime:isEmitterOf a owl:ObjectProperty ;
+    rdfs:domain maritime:Device ;
+    rdfs:range maritime:Event .
+maritime:isReceiverOf a owl:ObjectProperty ;
+    rdfs:domain maritime:Device ;
+    rdfs:range maritime:Event .
+maritime:locatedIn a owl:ObjectProperty ;
+    rdfs:domain maritime:Plat ;
+    rdfs:range maritime:Env .
+
+maritime:areaSensitive a owl:DatatypeProperty ;
+    rdfs:domain maritime:SensitiveArea ;
+    rdfs:range xsd:string .
+maritime:callAttempts a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:integer .
+maritime:callSign a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:coordinate a owl:DatatypeProperty ;
+    rdfs:domain maritime:Plat ;
+    rdfs:range xsd:string .
+maritime:declaredGearType a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:declaredVesselType a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:deviceNumber a owl:DatatypeProperty ;
+    rdfs:domain maritime:Device ;
+    rdfs:range xsd:string .
+maritime:durationSeconds a owl:DatatypeProperty ;
+    rdfs:domain maritime:State ;
+    rdfs:range xsd:integer .
+maritime:encryptedMessageCount a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:integer .
+maritime:foreignAddress a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:hasDirectionalAntenna a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:hasFishingGear a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:reportedSuspicion a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:responseStatus a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:speed a owl:DatatypeProperty ;
+    rdfs:domain maritime:State ;
+    rdfs:range xsd:decimal .
+maritime:speedRangeKn a owl:DatatypeProperty ;
+    rdfs:domain maritime:Observation ;
+    rdfs:range xsd:string .
+maritime:timestamp a owl:DatatypeProperty ;
+    rdfs:domain maritime:Instant ;
+    rdfs:range xsd:dateTime .
+maritime:trajectoryPattern a owl:DatatypeProperty ;
+    rdfs:domain maritime:Observation ;
+    rdfs:range xsd:string .
+maritime:travelDistance a owl:DatatypeProperty ;
+    rdfs:domain maritime:State ;
+    rdfs:range xsd:decimal .
+maritime:vesselName a owl:DatatypeProperty ;
+    rdfs:domain maritime:FishingVessel ;
+    rdfs:range xsd:string .
+maritime:vesselType a owl:DatatypeProperty ;
+    rdfs:domain maritime:Plat ;
+    rdfs:range xsd:string .
+maritime:weather a owl:DatatypeProperty ;
+    rdfs:domain maritime:Env ;
+    rdfs:range xsd:string .
+
+maritime:R1 a maritime:Rule ; rdfs:label "FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -> LoiteringState(?s)" .
+maritime:R2_CirclingSensitiveLoiteringCandidate a maritime:Rule ; rdfs:label "FishingVessel(?v) ^ hasState(?v, ?s) ^ State(?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) ^ durationSeconds(?s, ?d) ^ swrlb:greaterThanOrEqual(?d, 780) ^ locatedIn(?v, ?a) ^ SensitiveArea(?a) ^ hasObservation(?v, ?o) ^ Observation(?o) ^ trajectoryPattern(?o, \"circling\") -> LoiteringState(?s)" .

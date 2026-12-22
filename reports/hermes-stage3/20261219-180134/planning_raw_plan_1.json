@@ -1,0 +1,111 @@
+{
+  "planId": "P-20261219-180134-01",
+  "baseOntologyVersion": "01",
+  "proposalId": "EP-1555ee3801924a51bd7fbb41ec142c62",
+  "createIndividuals": [
+    {
+      "id": "S-017-1",
+      "type": "State",
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "validFrom": "2026-11-11T10:06:00+08:00",
+        "validTo": "2026-11-11T10:19:00+08:00"
+      }
+    },
+    {
+      "id": "CIC-017-1",
+      "type": "CirclingLoiteringCandidate",
+      "properties": {
+        "trajectoryPattern": "circling",
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "validFrom": "2026-11-11T10:06:00+08:00",
+        "validTo": "2026-11-11T10:19:00+08:00"
+      }
+    },
+    {
+      "id": "GCC-017-1",
+      "type": "GearConflictCandidate",
+      "properties": {
+        "declaredGearType": "拖网",
+        "hasFishingGear": "false",
+        "vesselName": "海研017",
+        "callSign": "BXYZ7",
+        "declaredVesselType": "捕捞船",
+        "hasDirectionalAntenna": "true",
+        "callAttempts": 3,
+        "responseStatus": "no_response",
+        "encryptedMessageCount": 25,
+        "foreignAddress": "203.0.113.17",
+        "reportedSuspicion": "true"
+      }
+    }
+  ],
+  "assertTypes": [
+    {
+      "id": "V-017",
+      "type": "FishingVessel"
+    },
+    {
+      "id": "S-017-1",
+      "type": "State"
+    },
+    {
+      "id": "CIC-017-1",
+      "type": "CirclingLoiteringCandidate"
+    },
+    {
+      "id": "GCC-017-1",
+      "type": "GearConflictCandidate"
+    }
+  ],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    },
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "CIC-017-1"
+    },
+    {
+      "s": "V-017",
+      "p": "locatedIn",
+      "o": "A-03"
+    },
+    {
+      "s": "GCC-017-1",
+      "p": "hasState",
+      "o": "S-017-1"
+    }
+  ],
+  "closeStates": [
+    {
+      "id": "S-017-0",
+      "validTo": "2026-11-11T10:06:00+08:00"
+    }
+  ],
+  "temporalValues": [
+    {
+      "id": "T3",
+      "timestamp": "2026-11-11T10:19:00+08:00"
+    }
+  ],
+  "evidenceRecords": [],
+  "attachEvidence": [],
+  "textFacts": [],
+  "expectedSubgraph": [
+    "V-017",
+    "A-03",
+    "S-017-1",
+    "CIC-017-1",
+    "GCC-017-1",
+    "T3"
+  ],
+  "ruleHits": []
+}

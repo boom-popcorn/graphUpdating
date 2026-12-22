@@ -369,6 +369,18 @@ class OntologyAgent:
             "impactSubgraphCheck": True,
         }
         suggestions: list[str] = []
+        state_signatures = {}
+        for individual in plan.get('createIndividuals', []):
+            if not ontology.is_subclass(individual.get('type', ''), 'State'): continue
+            subjects = tuple(sorted(r['s'] for r in plan.get('assertRelations', [])
+                                    if r.get('p') == 'hasState' and r.get('o') == individual.get('id')))
+            properties = individual.get('properties', {})
+            if subjects and properties:
+                signature = (subjects, json.dumps(properties, sort_keys=True, ensure_ascii=False))
+                if signature in state_signatures:
+                    started_checks['typeCheck'] = False
+                    suggestions.append('Duplicate state for same subject and properties: use one individual with multiple assertTypes: ' + state_signatures[signature] + ', ' + individual['id'])
+                state_signatures[signature] = individual['id']
         if plan.get("baseOntologyVersion") != ontology.version:
             started_checks["ruleReferenceCheck"] = False
             suggestions.append(f"replan against ontology version {ontology.version}")
@@ -405,6 +417,35 @@ class OntologyAgent:
                     started_checks["typeCheck"] = False
                     suggestions.append(f"{property_id} value does not match declared datatype {datatype}")
 
+        for update in plan.get('updateProperties', []):
+            node_id = update.get('id')
+            props = update.get('properties', {})
+            if node_id not in graph.get('nodes', {}) or not isinstance(props, dict) or not props:
+                started_checks['typeCheck'] = False
+                suggestions.append('Property updates require an existing individual and properties')
+                continue
+            for key, value in props.items():
+                declaration = ontology.document.get('dataProperties', {}).get(key)
+                types = types_by_id.get(node_id, set())
+                if not declaration or not any(ontology.is_subclass(t, declaration['domain']) for t in types):
+                    started_checks['typeCheck'] = False
+                    suggestions.append(f'Invalid property/domain for {node_id}.{key}')
+                    continue
+                datatype = declaration['datatype']
+                if not ((datatype in ('string', 'dateTime') and isinstance(value, str)) or
+                        (datatype == 'integer' and type(value) is int) or
+                        (datatype == 'decimal' and type(value) in (int, float))):
+                    started_checks['typeCheck'] = False
+                    suggestions.append(f'Invalid property datatype for {node_id}.{key}')
+                support = [f for f in delta.get('textFacts', []) if f.get('subject') == node_id
+                           and f.get('predicate') == key and type(f.get('value')) is type(value)
+                           and f.get('value') == value]
+                if not support or any(f.get('evidence') not in {e['id'] for e in delta.get('evidence', [])} for f in support):
+                    started_checks['provenanceCheck'] = False
+                    suggestions.append(f'Property update must match grounded text fact: {node_id}.{key}')
+            if node_id not in plan.get('expectedSubgraph', []):
+                started_checks['impactSubgraphCheck'] = False
+                suggestions.append('Property update must be in expectedSubgraph')
         for assertion in plan.get("assertTypes", []):
             entity_id, class_id = assertion["id"], assertion["type"]
             if class_id not in ontology.classes or entity_id not in types_by_id:
@@ -448,6 +489,15 @@ class OntologyAgent:
             started_checks["temporalCheck"] = False
             suggestions.append("order the new state's validFrom and validTo")
 
+        # Two distinct scopes (do not merge them):
+        # - evidence_eligible: any individual created this round MAY receive evidence.
+        #   A derived State/Candidate conclusion is a round conclusion just like an
+        #   Event and needs the same provenance (option A). Existing entities are
+        #   never in createIndividuals, so the background graph stays unpolluted.
+        # - event_ids: only Event-subclass conclusions MUST carry evidence. This is
+        #   the provenance gate; widening it forces text/device/state nodes to attach
+        #   evidence and breaks planners that legitimately omit such attachments.
+        evidence_eligible = {item["id"] for item in plan.get("createIndividuals", [])}
         event_ids = {
             item["id"] for item in plan.get("createIndividuals", [])
             if "Event" in ontology.inferred_types(types_by_id.get(item["id"], set()))
@@ -467,7 +517,7 @@ class OntologyAgent:
         evidence_for_event: dict[str, list[dict[str, Any]]] = {}
         for attachment in plan.get("attachEvidence", []):
             evidence = evidence_by_id.get(attachment["evidence"])
-            if (attachment["event"] not in event_ids or evidence is None
+            if (attachment["event"] not in evidence_eligible or evidence is None
                     or registered_evidence.get(attachment["evidence"]) != evidence):
                 started_checks["provenanceCheck"] = False
                 suggestions.append("attach existing evidence to a planned event")

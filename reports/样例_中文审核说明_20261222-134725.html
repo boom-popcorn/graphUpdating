@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>本体变更审核说明 · 20261222-134725</title>
+<style>body{font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif;color:#1f2d27;max-width:1080px;margin:32px auto;padding:0 20px}h1,h2,h3{color:#174f47}h2{margin-top:34px;border-bottom:2px solid #d8e7df;padding-bottom:6px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}th,td{border:1px solid #d8e7df;padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef6f1}.zh{color:#176b54}.note{background:#fff8e8;border:1px solid #e3c68f;padding:14px 18px;border-radius:4px}code{background:#f1f5f3;padding:1px 4px;word-break:break-all}.small{font-size:12px;color:#5c6b62}</style></head><body>
+<h1>本体变更审核说明（中文）</h1>
+<p class="small">运行 20261222-134725 · 提案 EP-f192133b541741d7aaf635a944b12c66 · 版本 00 → 01</p>
+<div class="note">本说明为人工审核辅助，由审核界面依据本轮提案的算子与校验结果自动生成，未再次调用大模型。中文译名为逐词翻译，英文原名与 SWRL 原文为准；"为什么改"是依据算子类型给出的通用解释，具体理由见下方"模型原始理由"。</div>
+<h2>一、先看结论：本轮改了什么</h2>
+<table><tr><th>类别</th><th>数量变化</th><th>新增（中文名）</th><th>移除</th></tr><tr><td>类</td><td>11 → 12</td><td>CirclingState（盘旋状态）</td><td>无</td></tr><tr><td>对象属性</td><td>6 → 6</td><td>无</td><td>无</td></tr><tr><td>数据属性</td><td>7 → 8</td><td>trajectoryPattern（轨迹模式）</td><td>无</td></tr><tr><td>规则</td><td>1 → 2</td><td>R2（规则R2·盘旋状态判定）</td><td>无</td></tr></table>
+<h2>二、逐项解读：每一项改了什么、为什么改</h2>
+<table><tr><th>#</th><th>变更类型</th><th>英文原名</th><th>中文译名</th><th>改了什么</th><th>为什么改</th></tr><tr><td>1</td><td>新增类</td><td>CirclingState</td><td>盘旋状态</td><td>父类：游荡状态（LoiteringState）</td><td>语义感知发现现有本体缺少能表达本轮观测的类型，新增此类以承载新出现的实体/状态，供后续规则与图谱引用。</td></tr><tr><td>2</td><td>新增数据属性</td><td>trajectoryPattern</td><td>轨迹模式</td><td>定义域：状态（State）<br>数据类型：string<br>单位：pattern</td><td>观测中出现现有本体无法记录的量化/定性特征，新增此数据属性以把该特征写入图谱并供规则判断使用。</td></tr><tr><td>3</td><td>rule</td><td>R2</td><td>规则R2·盘旋状态判定</td><td>SWRL：State(?s) ^ trajectoryPattern(?s, &quot;circling&quot;) ^ speed(?s, ?v) ^ swrlb:greaterThanOrEqual(?v, 0.6) ^ swrlb:lessThanOrEqual(?v, 0.8) ^ durationSeconds(?s, 780) ^ travelDistance(?s, 0.2) -&gt; CirclingState(?s)<br><span class="zh">白话：若 状态(变量s)，并且 轨迹模式(变量s、&quot;circling&quot;)，并且 航速(变量s、变量v)，并且 变量v 不小于 0.6，并且 变量v 不大于 0.8，并且 持续秒数(变量s、780)，并且 航行距离(变量s、0.2)，则 盘旋状态(变量s)</span></td><td>为把新类型的判定条件固化为可复用推理，新增此规则；命中后自动为符合条件的实体推断类型或关系。</td></tr><tr><td>4</td><td>action</td><td>A_CirclingCandidate</td><td>A·盘旋·候选</td><td>动作：recordCandidate<br>绑定规则：R2</td><td>规则命中后需要留痕或记录候选，新增此动作绑定，使推理结果可追溯。</td></tr></table>
+<h2>三、规则清单与白话解读</h2>
+<table><tr><th>规则</th><th>中文名</th><th>激活状态</th><th>SWRL 原文</th><th>白话解读</th></tr><tr><td>R1</td><td>内置规则R1·低速游荡判定</td><td>内置·默认生效</td><td><code>FishingVessel(?v) ^ hasState(?v, ?s) ^ speed(?s, ?x) ^ swrlb:lessThan(?x, 5) -&gt; LoiteringState(?s)</code></td><td>若 渔船(变量v)，并且 具有状态(变量v、变量s)，并且 航速(变量s、变量x)，并且 变量x 小于 5，则 游荡状态(变量s)</td></tr><tr><td>R2</td><td>规则R2·盘旋状态判定</td><td>可勾选激活</td><td><code>State(?s) ^ trajectoryPattern(?s, &quot;circling&quot;) ^ speed(?s, ?v) ^ swrlb:greaterThanOrEqual(?v, 0.6) ^ swrlb:lessThanOrEqual(?v, 0.8) ^ durationSeconds(?s, 780) ^ travelDistance(?s, 0.2) -&gt; CirclingState(?s)</code></td><td>若 状态(变量s)，并且 轨迹模式(变量s、&quot;circling&quot;)，并且 航速(变量s、变量v)，并且 变量v 不小于 0.6，并且 变量v 不大于 0.8，并且 持续秒数(变量s、780)，并且 航行距离(变量s、0.2)，则 盘旋状态(变量s)</td></tr></table>
+<h2>四、模型原始理由（英文原文）</h2>
+<p>The gaps identify an unmapped AIS observation pattern &#39;circling&#39; for EV-AIS-1006/1012/1019, an unmapped trajectoryPattern predicate, and S-017-1 declared only as State despite the existing LoiteringState subclass. Add CirclingState as a LoiteringState subclass, add the qualitative trajectoryPattern data property to State, and add R2 to classify circling states with the supplied speed range (0.6-0.8 kn), duration (780 s), and travel distance (0.2 nm). Existing speed, durationSeconds, and travelDistance properties already carry the numeric bounds in ontology units, so no unit mapping is needed. The action records the resulting classification as a candidate rather than committing it.</p>
+<h2>五、HermiT 校验与影响范围</h2>
+<pre>{
+  &quot;validation&quot;: {
+    &quot;consistent&quot;: true,
+    &quot;hermitResultUsed&quot;: true,
+    &quot;durationMs&quot;: 1801
+  },
+  &quot;impact&quot;: {
+    &quot;affectedNodeIds&quot;: [
+      &quot;A-03&quot;,
+      &quot;AIS-017&quot;,
+      &quot;Radar-017&quot;,
+      &quot;S-017-0&quot;,
+      &quot;V-017&quot;
+    ],
+    &quot;domains&quot;: [
+      &quot;LoiteringState&quot;,
+      &quot;State&quot;
+    ],
+    &quot;graphNodesExamined&quot;: 5,
+    &quot;note&quot;: &quot;Conservative review scope: all supplied graph nodes; no existing data is rewritten.&quot;,
+    &quot;operatorCount&quot;: 4,
+    &quot;rollback&quot;: &quot;retain immutable parent version; no graph writes before approval&quot;
+  }
+}</pre>
+<p class="small">影响范围摘要：受影响节点 A-03、AIS-017、Radar-017、S-017-0、V-017；涉及领域 游荡状态、状态。</p>
+</body></html>

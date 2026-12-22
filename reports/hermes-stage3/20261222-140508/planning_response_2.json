@@ -1,0 +1,28 @@
+{
+  "id": "c86b1013-a80e-4ba2-9274-1823d188a683",
+  "object": "chat.completion",
+  "created": 1797919646,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"planId\":\"PLAN-R-001-EP-966a753bafb64a7c9655b862d4c0d9b3\",\"proposalId\":\"EP-966a753bafb64a7c9655b862d4c0d9b3\",\"baseOntologyVersion\":\"01\",\"createIndividuals\":[{\"id\":\"S-017-1\",\"type\":\"State\",\"properties\":{\"speed\":0.7,\"durationSeconds\":780,\"travelDistance\":0.2,\"trajectoryPattern\":\"circling\"}}],\"assertTypes\":[],\"assertRelations\":[{\"s\":\"V-017\",\"p\":\"hasState\",\"o\":\"S-017-1\"},{\"s\":\"S-017-1\",\"p\":\"hasInstant\",\"o\":\"T3\"}],\"closeStates\":[],\"temporalValues\":[{\"id\":\"T3\",\"timestamp\":\"2026-11-11T10:19:00+08:00\"}],\"evidenceRecords\":[],\"attachEvidence\":[],\"textFacts\":[{\"subject\":\"V-017\",\"predicate\":\"vesselName\",\"value\":\"海研017\",\"evidence\":\"TX-AIS-017\",\"span\":[0,8],\"quote\":\"船名：海研017\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"callSign\",\"value\":\"BXYZ7\",\"evidence\":\"TX-AIS-017\",\"span\":[9,17],\"quote\":\"呼号：BXYZ7\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"declaredVesselType\",\"value\":\"捕捞船\",\"evidence\":\"TX-AIS-017\",\"span\":[18,26],\"quote\":\"申报船型：捕捞船\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"declaredGearType\",\"value\":\"拖网\",\"evidence\":\"TX-AIS-017\",\"span\":[27,34],\"quote\":\"申报渔具：拖网\",\"source\":\"AISStatic\",\"confidence\":0.95,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"hasFishingGear\",\"value\":false,\"evidence\":\"TX-EO-017\",\"span\":[3,6],\"quote\":\"无渔具\",\"source\":\"EOAnnotation\",\"confidence\":0.92,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"hasDirectionalAntenna\",\"value\":true,\"evidence\":\"TX-EO-017\",\"span\":[7,13],\"quote\":\"发现定向天线\",\"source\":\"EOAnnotation\",\"confidence\":0.92,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"callAttempts\",\"value\":3,\"evidence\":\"TX-VHF-017\",\"span\":[0,4],\"quote\":\"呼叫3次\",\"source\":\"VHFTranscript\",\"confidence\":0.94,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"responseStatus\",\"value\":\"no_response\",\"evidence\":\"TX-VHF-017\",\"span\":[6,9],\"quote\":\"无应答\",\"source\":\"VHFTranscript\",\"confidence\":0.94,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"encryptedMessageCount\",\"value\":25,\"evidence\":\"TX-COMM-017\",\"span\":[6,14],\"quote\":\"加密短报文25条\",\"source\":\"CommunicationMonitor\",\"confidence\":0.93,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"foreignAddress\",\"value\":\"203.0.113.17\",\"evidence\":\"TX-COMM-017\",\"span\":[15,32],\"quote\":\"境外地址：203.0.113.17\",\"source\":\"CommunicationMonitor\",\"confidence\":0.93,\"extractor\":\"regex\"},{\"subject\":\"V-017\",\"predicate\":\"reportedSuspicion\",\"value\":true,\"evidence\":\"TX-REPORT-017\",\"span\":[0,9],\"quote\":\"举报：疑似非法捕捞\",\"source\":\"PublicReport\",\"confidence\":0.9,\"extractor\":\"regex\"}],\"ruleHits\":[],\"expectedSubgraph\":[\"A-03\",\"S-017-1\",\"T3\",\"V-017\"],\"dependencies\":[\"EP-966a753bafb64a7c9655b862d4c0d9b3\",\"V-017\",\"A-03\",\"T3\"],\"rollbackChain\":[\"S-017-1\",\"V-017.hasState:S-017-1\",\"S-017-1.hasInstant:T3\"],\"rationale\":\"Creates only the grounded candidate state snapshot S-017-1 with low speed, duration, travel distance, and the proposed trajectoryPattern 'circling', linked to V-017 and temporal instant T3; no Evidence individual is created in this plan, so evidenceSource is not asserted and evidence/provenance remains server-bound. No event or hostile identity is asserted, no state closure is presumed, and SWRL/rule hits remain empty until human publication and activation.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 16264,
+    "completion_tokens": 1060,
+    "total_tokens": 17324,
+    "prompt_tokens_details": {
+      "cached_tokens": 13952
+    },
+    "prompt_cache_hit_tokens": 13952,
+    "prompt_cache_miss_tokens": 2312
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}
