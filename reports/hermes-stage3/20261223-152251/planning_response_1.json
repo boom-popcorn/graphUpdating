@@ -1,0 +1,32 @@
+{
+  "id": "28b5ba54-6801-4a85-8b5b-5392ad379527",
+  "object": "chat.completion",
+  "created": 1798011167,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plan\": {\n    \"planId\": \"P-20261223-152251-R1\",\n    \"proposalId\": \"EP-ac9b30dc56c448438a0abc2598dd2bc6\",\n    \"baseOntologyVersion\": \"01\",\n    \"createIndividuals\": [\n      {\n        \"id\": \"S-017-1\",\n        \"type\": \"CirclingState\",\n        \"properties\": {\n          \"speed\": 0.7,\n          \"travelDistance\": 0.2,\n          \"durationSeconds\": 780,\n          \"trajectoryPattern\": \"circling\",\n          \"validFrom\": \"2026-11-11T10:06:00+08:00\",\n          \"validTo\": \"2026-11-11T10:19:00+08:00\"\n        }\n      }\n    ],\n    \"assertTypes\": [],\n    \"assertRelations\": [\n      {\n        \"s\": \"V-017\",\n        \"p\": \"hasState\",\n        \"o\": \"S-017-1\"\n      }\n    ],\n    \"closeStates\": [],\n    \"expectedSubgraph\": [\n      \"S-017-1\",\n      \"V-017\",\n      \"A-03\",\n      \"T3\"\n    ],\n    \"evidenceRecords\": [],\n    \"attachEvidence\": [\n      {\n        \"event\": \"S-017-1\",\n        \"evidence\": \"EV-AIS-1006\"\n      },\n      {\n        \"event\": \"S-017-1\",\n        \"evidence\": \"EV-RADAR-1006\"\n      },\n      {\n        \"event\": \"S-017-1\",\n        \"evidence\": \"EV-AIS-1012\"\n      },\n      {\n        \"event\": \"S-017-1\",\n        \"evidence\": \"EV-RADAR-1012\"\n      },\n      {\n        \"event\": \"S-017-1\",\n        \"evidence\": \"EV-AIS-1019\"\n      },\n      {\n        \"event\": \"S-017-1\",\n        \"evidence\": \"EV-RADAR-1019\"\n      }\n    ],\n    \"temporalValues\": [],\n    \"textFacts\": [],\n    \"updateProperties\": [\n      {\n        \"id\": \"V-017\",\n        \"properties\": {\n          \"vesselName\": \"海研017\",\n          \"callSign\": \"BXYZ7\",\n          \"declaredVesselType\": \"捕捞船\",\n          \"declaredGearType\": \"拖网\",\n          \"hasFishingGear\": \"false\",\n          \"hasDirectionalAntenna\": \"true\",\n          \"callAttempts\": 3,\n          \"responseStatus\": \"no_response\",\n          \"encryptedMessageCount\": 25,\n          \"foreignAddress\": \"203.0.113.17\",\n          \"reportedSuspicion\": \"true\"\n        }\n      }\n    ],\n    \"ruleHits\": []\n  },\n  \"dependencies\": [\n    {\n      \"id\": \"D1\",\n      \"description\": \"Create grounded CirclingState S-017-1 with copied state properties before asserting hasState or attaching evidence.\"\n    },\n    {\n      \"id\": \"D2\",\n      \"description\": \"Assert hasState(V-017, S-017-1) after S-017-1 exists and V-017 is already typed FishingVessel.\"\n    },\n    {\n      \"id\": \"D3\",\n      \"description\": \"Attach all six trajectory evidence records to S-017-1 after the individual exists; repeated circling observations are evidence on one state node.\"\n    },\n    {\n      \"id\": \"D4\",\n      \"description\": \"Carry the supplied textFacts onto existing V-017 updateProperties using exact declared property names and string booleans; do not assert SuspectedIllegalFishingVessel or any rule hit.\"\n    }\n  ],\n  \"rollbackChain\": [\n    {\n      \"step\": 1,\n      \"action\": \"removeEvidenceLinks\",\n      \"target\": \"S-017-1\",\n      \"description\": \"Detach all evidence records attached to S-017-1.\"\n    },\n    {\n      \"step\": 2,\n      \"action\": \"removeRelation\",\n      \"target\": \"V-017 hasState S-017-1\",\n      \"description\": \"Remove the hasState relation created this round.\"\n    },\n    {\n      \"step\": 3,\n      \"action\": \"removeIndividual\",\n      \"target\": \"S-017-1\",\n      \"description\": \"Remove the candidate CirclingState individual created this round; retain original evidence and parent ontology version.\"\n    },\n    {\n      \"step\": 4,\n      \"action\": \"restoreProperties\",\n      \"target\": \"V-017\",\n      \"description\": \"Restore V-017 to its prior property state if updateProperties was applied; preserve base ontology version 01.\"\n    }\n  ],\n  \"rationale\": \"The proposal introduces CirclingState as a subclass of LoiteringState and trajectoryPattern plus text-related data properties. One grounded S-017-1 CirclingState captures the single circling pattern with speed 0.7 kn, travelDistance 0.2 nm, durationSeconds 780, trajectoryPattern 'circling', and the supplied validity interval. All six AIS/Radar observations are attached as evidence to that one node rather than creating separate nodes. The supplied textFacts are carried onto V-017 as updateProperties with exact declared names and string booleans because candidateOntology declares hasFishingGear, hasDirectionalAntenna, and reportedSuspicion as xsd:string. No SuspectedIllegalFishingVessel type, rule hits, hostile identity, or unprovided measurements are asserted; SWRL drafts remain non-executable until human publication and explicit rule activation.\"\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15659,
+    "completion_tokens": 1224,
+    "total_tokens": 16883,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 1920,
+    "prompt_cache_miss_tokens": 13739
+  },
+  "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+}

@@ -1,0 +1,35 @@
+{
+  "ruleHits": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "assertTypes": [
+    {
+      "id": "V-017",
+      "type": "SuspectedIllegalFishingVessel"
+    }
+  ],
+  "assertRelations": [],
+  "proof": [
+    {
+      "rule": "R3",
+      "assertion": {
+        "id": "V-017",
+        "type": "SuspectedIllegalFishingVessel"
+      },
+      "bindings": {
+        "?v": "V-017",
+        "?a": "A-03",
+        "?s": "S-017-1"
+      }
+    }
+  ],
+  "builtinRules": [
+    "R1"
+  ],
+  "humanActivatedRules": [
+    "R2",
+    "R3"
+  ]
+}

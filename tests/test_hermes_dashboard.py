@@ -17,7 +17,7 @@ class HermesDashboardTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.run = self.root / 'reports/hermes-stage3/20261209-170157'
+        self.run = self.root / 'reports/hermes-stage3/20261222-162244'
         self.run.mkdir(parents=True)
 
     def test_missing_empty_partial_and_malformed_artifacts(self):
@@ -32,7 +32,7 @@ class HermesDashboardTests(unittest.TestCase):
             read_run(self.root, '20261209-000000')
 
     def test_traversal_absolute_and_encoded_ids_rejected(self):
-        for run_id in ('../private', 'C:/Windows', '20261209-170157/..', '%2e%2e', '20261209170157', ''):
+        for run_id in ('../private', 'C:/Windows', '20261222-162244/..', '%2e%2e', '20261209170157', ''):
             with self.subTest(run_id=run_id), self.assertRaises(ValueError):
                 read_run(self.root, run_id)
 
@@ -49,7 +49,7 @@ class HermesDashboardTests(unittest.TestCase):
         thread.start()
         try:
             with patch('mvp.web_server.JOBS.start', side_effect=AssertionError('GET requests must stay read-only')):
-                for path, status in [('/api/hermes/runs',200),('/api/hermes/run?id=20261209-170157',200),
+                for path, status in [('/api/hermes/runs',200),('/api/hermes/run?id=20261222-162244',200),
                                      ('/api/hermes/run?id=%2e%2e%2f',400),('/api/hermes/run?id=%252e%252e',400),
                                      ('/hermes.css',200),('/hermes.js',200),('/narrative-case.json',200),('/',200)]:
                     with self.subTest(path=path):

@@ -13,10 +13,11 @@ from copy import deepcopy
 from pathlib import Path
 
 from .evolution import CompatibleModel, EvolutionService, OPERATORS, PROPOSAL_SCHEMA, digest, validate_document
-from .graph import ActionExecutionAgent, MCPToolbox
+from .graph import ActionExecutionAgent, GraphStore, MCPToolbox
 from .io import read_json, write_json
-from .jena import JenaGraphStore, ROOT
 from .ontology import OntologyModel
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def schema(properties, required):
@@ -285,8 +286,6 @@ class Server:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset-dir", required=True)
-    parser.add_argument("--keep-open", action="store_true", help="Keep the Jena bridge alive for a streaming client")
     parser.add_argument("--evolution-dir", type=Path,
                         help="Enable model-facing ontology evolution tools and store proposals here")
     parser.add_argument("--allow-admin-tools", action="store_true",
@@ -295,8 +294,8 @@ def main():
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     evolution = EvolutionService(args.evolution_dir, ROOT) if args.evolution_dir else None
-    server = Server(JenaGraphStore(read_json(ROOT / "data" / "initial_graph.json"), args.dataset_dir,
-                                  keep_open=args.keep_open), evolution, args.allow_admin_tools)
+    server = Server(GraphStore(read_json(ROOT / "data" / "initial_graph.json")),
+                    evolution, args.allow_admin_tools)
     for line in sys.stdin:
         request = None
         try:

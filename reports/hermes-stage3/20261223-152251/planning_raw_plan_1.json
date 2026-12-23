@@ -1,0 +1,82 @@
+{
+  "planId": "P-20261223-152251-R1",
+  "proposalId": "EP-ac9b30dc56c448438a0abc2598dd2bc6",
+  "baseOntologyVersion": "01",
+  "createIndividuals": [
+    {
+      "id": "S-017-1",
+      "type": "CirclingState",
+      "properties": {
+        "speed": 0.7,
+        "travelDistance": 0.2,
+        "durationSeconds": 780,
+        "trajectoryPattern": "circling",
+        "validFrom": "2026-11-11T10:06:00+08:00",
+        "validTo": "2026-11-11T10:19:00+08:00"
+      }
+    }
+  ],
+  "assertTypes": [],
+  "assertRelations": [
+    {
+      "s": "V-017",
+      "p": "hasState",
+      "o": "S-017-1"
+    }
+  ],
+  "closeStates": [],
+  "expectedSubgraph": [
+    "S-017-1",
+    "V-017",
+    "A-03",
+    "T3"
+  ],
+  "evidenceRecords": [],
+  "attachEvidence": [
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1006"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-RADAR-1006"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1012"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-RADAR-1012"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-AIS-1019"
+    },
+    {
+      "event": "S-017-1",
+      "evidence": "EV-RADAR-1019"
+    }
+  ],
+  "temporalValues": [],
+  "textFacts": [],
+  "updateProperties": [
+    {
+      "id": "V-017",
+      "properties": {
+        "vesselName": "海研017",
+        "callSign": "BXYZ7",
+        "declaredVesselType": "捕捞船",
+        "declaredGearType": "拖网",
+        "hasFishingGear": "false",
+        "hasDirectionalAntenna": "true",
+        "callAttempts": 3,
+        "responseStatus": "no_response",
+        "encryptedMessageCount": 25,
+        "foreignAddress": "203.0.113.17",
+        "reportedSuspicion": "true"
+      }
+    }
+  ],
+  "ruleHits": []
+}
